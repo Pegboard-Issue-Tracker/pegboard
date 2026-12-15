@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Features · Pegboard</title>
+  <meta name="description" content="A practical guide to Pegboard. Track issues, plan work in lanes, customize fields and sections, sync with Git or GitHub, and work with Markdown.">
+  <link rel="canonical" href="https://gwn.github.io/pegboard/features/">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../"><img src="../icon.png" width="32" height="32" alt="">Pegboard</a>
+      <nav aria-label="Main navigation">
+        <a href="../features/" aria-current="page">Features</a>
+        <a href="../manifesto/">Manifesto</a>
+        <a href="../#downloads">Downloads</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell guide">
+    <nav class="topics desktop-topics" aria-label="Guide topics">
+<p class="eyebrow">Getting started</p>
+<ul>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#issues">Issues</a></li>
+<li><a href="#fields-and-sections">Fields and sections</a></li>
+<li><a href="#filtering-and-sorting">Filtering and sorting</a></li>
+<li><a href="#archive">Archive</a></li>
+</ul>
+<p class="eyebrow">Planning and teamwork</p>
+<ul>
+<li><a href="#dependencies-and-lanes">Dependencies and lanes</a></li>
+<li><a href="#statistics">Statistics</a></li>
+<li><a href="#rank-and-next-steps">Rank and next steps</a></li>
+<li><a href="#comments-and-inbox">Comments and inbox</a></li>
+<li><a href="#attachments">Attachments</a></li>
+<li><a href="#notes-and-roadmap">Notes and roadmap</a></li>
+</ul>
+<p class="eyebrow">Project setup</p>
+<ul>
+<li><a href="#project-settings">Project settings</a></li>
+<li><a href="#custom-fields-and-sections">Custom fields and sections</a></li>
+<li><a href="#markdown-formatting">Markdown formatting</a></li>
+<li><a href="#git-sync">Git sync</a></li>
+<li><a href="#github-issues">GitHub Issues</a></li>
+</ul>
+<p class="eyebrow">Tools and reference</p>
+<ul>
+<li><a href="#reading-and-editing">Reading and editing</a></li>
+<li><a href="#search-and-navigation">Search and navigation</a></li>
+<li><a href="#files-and-validation">Files and validation</a></li>
+<li><a href="#command-line-and-agents">Command line and agents</a></li>
+</ul>
+    </nav>
+    <article class="guide-body">
+      <header>
+        <p class="eyebrow">User guide</p>
+        <h1>Pegboard features</h1>
+        <p>Two cameras save different photos as <code>IMG_0001.JPG</code>. Importing
+the second photo erases the first. Follow that bug through the
+Photo Library project to see how to file an issue, trace what
+it depends on and decide when it's safe to ship.</p>
+        <details class="mobile-topics" id="topics">
+          <summary>Browse all 20 topics</summary>
+          <nav class="topics" aria-label="Guide topics">
+<p class="eyebrow">Getting started</p>
+<ul>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#issues">Issues</a></li>
+<li><a href="#fields-and-sections">Fields and sections</a></li>
+<li><a href="#filtering-and-sorting">Filtering and sorting</a></li>
+<li><a href="#archive">Archive</a></li>
+</ul>
+<p class="eyebrow">Planning and teamwork</p>
+<ul>
+<li><a href="#dependencies-and-lanes">Dependencies and lanes</a></li>
+<li><a href="#statistics">Statistics</a></li>
+<li><a href="#rank-and-next-steps">Rank and next steps</a></li>
+<li><a href="#comments-and-inbox">Comments and inbox</a></li>
+<li><a href="#attachments">Attachments</a></li>
+<li><a href="#notes-and-roadmap">Notes and roadmap</a></li>
+</ul>
+<p class="eyebrow">Project setup</p>
+<ul>
+<li><a href="#project-settings">Project settings</a></li>
+<li><a href="#custom-fields-and-sections">Custom fields and sections</a></li>
+<li><a href="#markdown-formatting">Markdown formatting</a></li>
+<li><a href="#git-sync">Git sync</a></li>
+<li><a href="#github-issues">GitHub Issues</a></li>
+</ul>
+<p class="eyebrow">Tools and reference</p>
+<ul>
+<li><a href="#reading-and-editing">Reading and editing</a></li>
+<li><a href="#search-and-navigation">Search and navigation</a></li>
+<li><a href="#files-and-validation">Files and validation</a></li>
+<li><a href="#command-line-and-agents">Command line and agents</a></li>
+</ul>
+          </nav>
+        </details>
+        <figure class="screenshot"><a href="../screenshots/issues-list.png"><img src="../screenshots/issues-list.png" alt="Nine Photo Library issues in rank order" width="1080" height="450" fetchpriority="high"></a></figure>
+      </header>
+<section aria-labelledby="projects">
+<h2 id="projects"><a href="#projects">Projects</a></h2>
+<p>Pegboard runs on Windows, macOS on Apple Silicon and Linux
+with X11 or Wayland. A project lives in a folder on your
+computer. You can work offline, open several projects side by
+side or use Pegboard to read a single Markdown file.</p>
+<h3 id="start-a-tracker"><a href="#start-a-tracker">Start a tracker</a></h3>
+<ol>
+<li>
+<p>Open <strong>File → New Project</strong> from the <strong>…</strong> menu at the
+right end of the tab bar. Choose a dedicated folder with
+any name you like. Pegboard looks in subfolders for issues
+too.</p>
+</li>
+<li>
+<p>Name the project or leave the name blank to use the folder
+name. Keep <strong>Sync to</strong> set to <strong>Nowhere</strong> for local work.</p>
+</li>
+<li>
+<p>Start with the suggested fields and sections or choose
+<strong>Use Blank Template</strong> for a single required status field
+with <code>open</code> and <code>closed</code>. Use <strong>Restore Default Template</strong>
+to bring back the suggested setup before creating the
+project. When ready, choose <strong>Create Project</strong>.</p>
+</li>
+</ol>
+<p>You can also run <code>pegboard init photo-library</code>. It adds the
+starter settings, a local reference and contributor guides.
+Existing files stay in place.</p>
+<h3 id="open-an-existing-project"><a href="#open-an-existing-project">Open an existing project</a></h3>
+<p>Choose <strong>Open Project</strong> on the welcome screen or press
+<kbd>Ctrl+O</kbd> and select the folder containing <code>pegboard.yaml</code>.
+To download a project for the first time, use <strong>Join Shared
+Project</strong> for <a href="#git-sync">Git</a> or <a href="#github-issues">GitHub</a>.</p>
+<p>Pegboard remembers open projects, tabs, zoom and sidebar
+state between sessions. On the welcome screen, <strong>×</strong> removes
+one recent project and <strong>Clear History</strong> clears the list.
+Your files and saved tabs stay where they are.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="issues">
+<h2 id="issues"><a href="#issues">Issues</a></h2>
+<p>The Issues tab shows one row per issue. Photo Library has
+nine open issues. The extra <strong>Risk To Originals</strong> column lets
+a reviewer spot work that could destroy a photo.</p>
+<h3 id="file-a-problem"><a href="#file-a-problem">File a problem</a></h3>
+<p>Press <kbd>Ctrl+N</kbd> or click <strong>+</strong> in the Issues toolbar. The
+draft starts with your project's defaults and prompts. Give
+it a title such as “Second camera erases the first photo”.
+In <strong>Problem</strong>, describe the two cameras, the matching names
+and the missing picture. You can file it before you know the
+fix.</p>
+<p>Press <kbd>Ctrl+S</kbd> to create the file. The first issue is #1.
+After that Pegboard takes the highest number across open and
+archived issues and adds one. Saving a new title renames the
+file and keeps the number.</p>
+<h3 id="read-and-edit"><a href="#read-and-edit">Read and edit</a></h3>
+<p>Hover over a number or title for a preview. Click it, or select
+a row with <kbd>J</kbd> and <kbd>K</kbd> or the arrow keys and press <kbd>Enter</kbd>.
+Middle-click or Ctrl-click to open in the background. Drag
+column dividers to give a long title more room.</p>
+<p>Edit the fields at the top of an issue. Click the pencil
+beside a heading to write Markdown, then click it again to
+preview the result. Press <kbd>Ctrl+S</kbd> to save. You can keep
+typing in the same editor. Closing a tab with unsaved work
+gives you a chance to save it.</p>
+<figure class="screenshot"><a href="../screenshots/issue-page.png"><img src="../screenshots/issue-page.png" alt="An issue with its fields, description and outline" width="1400" height="1060" loading="lazy"></a></figure>
+<h3 id="update-the-list-directly"><a href="#update-the-list-directly">Update the list directly</a></h3>
+<p>Right-click a row or lane card and point to a field to
+choose a new value. <strong>A single change saves immediately.</strong></p>
+<p>To move several issues into review, drag a rectangle across
+the rows. Right-click a selected row, choose <strong>Status</strong> and
+<code>qa</code>, then confirm the update. For a field that accepts
+several values, a mixed checkbox means only some selected
+issues have that value. Click it to add the value wherever
+it's missing. Press <kbd>Esc</kbd> to clear the selection.</p>
+<p><strong>Delete</strong> asks for confirmation and permanently removes the
+issue, its discussion and attachments. To keep that record,
+<a href="#archive">archive the issue</a>.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="fields-and-sections">
+<h2 id="fields-and-sections"><a href="#fields-and-sections">Fields and sections</a></h2>
+<h3 id="what-every-issue-carries"><a href="#what-every-issue-carries">What every issue carries</a></h3>
+<ul>
+<li>
+<p><strong>ID</strong> (<code>id</code>) is the issue number. It must be a unique
+whole number of zero or more within the project. Use the
+number to refer to an issue even if the title changes.</p>
+</li>
+<li>
+<p><strong>Title</strong> (<code>title</code>) is a short, nonblank description.
+It appears in the list, on cards and in the filename.</p>
+</li>
+<li>
+<p><strong>Created</strong> (<code>created_at</code>) is the original creation time.
+Rank uses it to calculate age.</p>
+</li>
+<li>
+<p><strong>Updated</strong> (<code>updated_at</code>) is the last issue save, at or
+after creation. Adding a comment or an attachment alone
+leaves it unchanged. Both timestamps use UTC.</p>
+</li>
+<li>
+<p><strong>Blocked By</strong> (<code>blocked_by</code>) lists other issues that have
+to finish first. Use their numbers, for example <code>[2, 3, 6]</code>.
+Use <code>[]</code> or <code>null</code> when there are no prerequisites.</p>
+</li>
+<li>
+<p><strong>UUID</strong> (<code>uuid</code>) lets Git sync recognize the same issue
+across machines. Leave it in place if present. Pegboard
+supplies it when needed.</p>
+</li>
+</ul>
+<p>Pegboard calculates <strong>Blocks</strong> from the other issues'
+prerequisites and <strong>Rank</strong> from the project's ordering rules.
+You never have to maintain the reverse links or renumber
+the list yourself.</p>
+<h3 id="the-six-starter-fields"><a href="#the-six-starter-fields">The six starter fields</a></h3>
+<p>You can replace any of these in <a href="#project-settings">Project
+Settings</a>. The screenshots show a project
+that has already changed some choices and added a field.</p>
+<ul>
+<li>
+<p><strong>Type</strong> (<code>type</code>) describes the work. Choose <code>bug</code> for a
+defect, <code>feat</code> for a feature, <code>perf</code> for performance work,
+<code>refactor</code> to reorganize an implementation, <code>test</code> for
+coverage or <code>docs</code> for documentation.</p>
+</li>
+<li>
+<p><strong>Status</strong> (<code>status</code>) is required. A new report starts as
+<code>draft</code>. Use <code>new</code> once someone can take a concrete next
+step, <code>wip</code> while they work and <code>qa</code> when they ask for
+review. Return it to <code>wip</code> for more work. Once the owner
+accepts the outcomes, <code>closed</code> archives it.</p>
+</li>
+<li>
+<p><strong>Priority</strong> (<code>priority</code>) compares urgency within a project.
+Choose <code>low</code>, <code>mid</code>, <code>high</code> or <code>critical</code>. It starts at <code>mid</code>.</p>
+</li>
+<li>
+<p><strong>Domain</strong> (<code>domain</code>) accepts multiple areas. Replace the
+sample choices <code>a</code>, <code>b</code> and <code>c</code> with your own. The camera bug
+affects import. The naming fix touches import and storage.</p>
+</li>
+<li>
+<p><strong>Milestone</strong> (<code>milestone</code>) marks work for the <code>next</code>
+milestone, the default, or for <code>later</code>.</p>
+</li>
+<li>
+<p><strong>Assignee</strong> (<code>assignee</code>) names the person or agent taking
+responsibility. The initial choices are <code>owner</code>, <code>codex</code>,
+<code>claude</code> and <code>grok</code>. Selecting an agent records the
+assignment. You start the agent separately.</p>
+</li>
+</ul>
+<p>Type, domain and assignee start empty. Hover over a column
+heading, field label or section heading to read the project's
+descriptions and instructions.</p>
+<h3 id="the-five-starter-sections"><a href="#the-five-starter-sections">The five starter sections</a></h3>
+<ul>
+<li>
+<p><strong>Problem</strong> is the only required section for an open issue.
+Explain who is affected, what happens and why it matters.</p>
+</li>
+<li>
+<p><strong>Proposed solution</strong> records the approach and any choices
+still open. Should the importer add a suffix or create a
+folder per camera?</p>
+</li>
+<li>
+<p><strong>Done when</strong> gives the reviewer observable outcomes. Write
+one task per line, for example <code>- [ ] Both photos open after the second import.</code> Tick each outcome when ready for review.</p>
+</li>
+<li>
+<p><strong>Where we stand</strong> tells the next reader what is true now
+and whose turn it is. “The Mac import passed. Jack is
+checking the same pair of photos on Windows.”</p>
+</li>
+<li>
+<p><strong>Decisions</strong> keeps choices that still apply, with their
+reasons. “Add a suffix to the second filename so existing
+links to the first photo keep working.”</p>
+</li>
+</ul>
+<p>Keep the last two sections current. Use comments to preserve
+the discussion, earlier decisions and review results.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="filtering-and-sorting">
+<h2 id="filtering-and-sorting"><a href="#filtering-and-sorting">Filtering and sorting</a></h2>
+<h3 id="find-a-subset"><a href="#find-a-subset">Find a subset</a></h3>
+<p>Type into <strong>Filter issues</strong>. The counter shows matches over
+the total in the current view. A plain fragment searches
+titles and issue numbers without regard to letter case.
+Try these filters in Photo Library.</p>
+<table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>What it finds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>camera</code></td>
+<td>Titles containing camera</td>
+</tr>
+<tr>
+<td><code>title:"camera erases"</code></td>
+<td>That phrase in a title</td>
+</tr>
+<tr>
+<td><code>id:7</code></td>
+<td>Issue #7</td>
+</tr>
+<tr>
+<td><code>blocked_by:0</code></td>
+<td>No open prerequisites</td>
+</tr>
+<tr>
+<td><code>blocks:5</code></td>
+<td>Five dependents, including indirect ones</td>
+</tr>
+<tr>
+<td><code>rank:1</code></td>
+<td>The top-ranked issue when ranking is on</td>
+</tr>
+<tr>
+<td><code>priority:high,critical</code></td>
+<td>High or critical priority</td>
+</tr>
+<tr>
+<td><code>status:-draft,qa</code></td>
+<td>Neither draft nor review</td>
+</tr>
+<tr>
+<td><code>domain:import AND priority:high</code></td>
+<td>High-priority imports</td>
+</tr>
+</tbody>
+</table>
+<p>Use one term per field. A comma means any of the listed
+values. One leading minus excludes the whole list. Join
+different fields with <code>AND</code>. Quote values with spaces,
+punctuation or a literal leading minus.</p>
+<h3 id="filter-with-the-mouse"><a href="#filter-with-the-mouse">Filter with the mouse</a></h3>
+<p>Right-click a column heading and tick values. <strong>All</strong> selects
+every choice. <strong>None</strong> clears that column's filter, including
+the restriction on issues with no value. If you leave out
+at most 40% of the choices, the filter bar lists the omitted
+ones with a minus. The marker beside a heading shows which
+columns are filtering the list.</p>
+<p>Ctrl-right-click a value in a row to add it to the filter or
+take it out. Ctrl-right-click the heading to clear that field.</p>
+<h3 id="sort-and-break-ties"><a href="#sort-and-break-ties">Sort and break ties</a></h3>
+<p>Click a heading to sort. Title and rank start in ascending
+order. Other columns start in descending order. Click again
+to reverse it. Middle-click a second heading to break ties, then
+middle-click it again to reverse just that order. For example,
+sort by milestone and break ties by priority.</p>
+<p>The heavier arrow marks the main sort. Click the secondary
+heading to promote it. Ctrl-click a heading to remove its sort.
+Sorting the table leaves the project's rank rules intact.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="archive">
+<h2 id="archive"><a href="#archive">Archive</a></h2>
+<p>Click the archive box in the Issues toolbar to switch between
+open and archived work. Your filters follow you. Archive hides
+the field used to archive issues and ignores its filter, so
+you can keep <code>status:wip</code> ready for when you return.</p>
+<p>Under <strong>Project Settings → Fields</strong>, choose a single-choice
+field and the value that means finished. In the starter
+project the rule is <code>status: closed</code>. Saving an exact match
+moves the file into <code>archive/</code>. This also applies to a new
+issue whose default matches the rule.</p>
+<p>To reopen an issue, change that value or clear it if the
+field is optional. Fill in any sections required for open
+issues and save. The file returns to the project root with
+its number, comments and attachments intact. Disabling the
+archive rule brings all archived issues back with their
+current field values.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="dependencies-and-lanes">
+<h2 id="dependencies-and-lanes"><a href="#dependencies-and-lanes">Dependencies and lanes</a></h2>
+<h3 id="record-what-must-happen-first"><a href="#record-what-must-happen-first">Record what must happen first</a></h3>
+<p>Open the camera bug (#2). In <strong>Blocked By</strong>, search for #1,
+“Name imported files without collisions”, select it and save.
+The naming work now lists #2 under <strong>Blocks</strong>. Hover over
+a number to see its title or click to open the issue.</p>
+<ul>
+<li>
+<p><strong>⇠</strong> counts direct prerequisites still open. Once #1
+closes, #2 has one fewer reason to wait.</p>
+</li>
+<li>
+<p><strong>⇢</strong> counts distinct open issues downstream, including
+those reached through other open issues. Archive includes
+archived dependents in this count. On the issue page,
+<strong>Blocks</strong> links to direct dependents and shows how many
+more depend on the issue indirectly.</p>
+</li>
+</ul>
+<h3 id="read-a-lane"><a href="#read-a-lane">Read a lane</a></h3>
+<p>Press <kbd>Ctrl+Shift+L</kbd> in Issues to switch between the table
+and <strong>Lanes</strong>. Pegboard groups open issues connected by
+dependencies, even if they have different assignees or
+statuses. Pick a group from the lane selector. Each lane gets
+a letter. Where a field distinguishes one group from another,
+Pegboard suggests a name. Hover to see how it was chosen.
+<strong>Independent issues</strong> shows the remaining cards in a grid.</p>
+<figure class="screenshot"><a href="../screenshots/lanes.png"><img src="../screenshots/lanes.png" alt="Lane A with status on each card and field totals" width="1400" height="900" loading="lazy"></a></figure>
+<p>Follow an arrow from the work that comes first to the work
+that waits for it. Release 1.0 (#7) needs the camera fix (#2),
+duplicate detection (#3) and faster thumbnails (#6). Both #2
+and #3 depend on #1. The release counts only once among the
+five issues downstream of #1.</p>
+<p>Use the archive box to include finished work for context.
+An archived card can appear in two lanes without joining
+them. From an individual issue, open <strong>Dependency graph</strong>
+in the outline to explore its connections.</p>
+<h3 id="work-on-the-graph"><a href="#work-on-the-graph">Work on the graph</a></h3>
+<ul>
+<li>
+<p>Hover over a card to preview the issue and trace its
+connections. Click to open it or right-click for actions.</p>
+</li>
+<li>
+<p>Ctrl-click cards or Shift-drag a box around them. Choose
+<strong>New Issue</strong> or press <kbd>Ctrl+N</kbd> to start a draft with those
+prerequisites already filled in. <kbd>Esc</kbd> clears the selection.</p>
+</li>
+<li>
+<p>Drag the background or use the arrow keys or <kbd>H J K L</kbd>
+to pan. Zoom with the wheel or <code>+</code> and <code>-</code>. Press <code>0</code> for
+<strong>Fit to screen</strong>. Pegboard remembers your view.</p>
+</li>
+</ul>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="statistics">
+<h2 id="statistics"><a href="#statistics">Statistics</a></h2>
+<p>Open the outline with <kbd>Ctrl+Shift+O</kbd>. In Issues the charts
+count only rows that match the current filters, including
+when you're in Archive. Filter by <code>domain:import</code> and look
+at <strong>Assignee</strong> to see who is working on import and how much
+work is still unassigned.</p>
+<p>In Lanes the charts count open issues in the selected lane.
+Photo Library has nine open issues but only seven in Lane A.
+The sharing link and dark theme have no dependencies.
+Showing archived cards leaves the lane totals unchanged.</p>
+<p>A pie chart gives each issue one place, including <strong>Not set</strong>
+for an empty field. A bar chart counts each selected value
+of a field that allows several. The seven issues in Lane A
+contribute four import, five storage and one sharing selection.
+Those add up to ten because one issue can affect several areas.</p>
+<p>Hover to highlight a value. In Lanes, tick <strong>Status</strong> or
+another field in the outline to show its value on the cards.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="rank-and-next-steps">
+<h2 id="rank-and-next-steps"><a href="#rank-and-next-steps">Rank and next steps</a></h2>
+<p>Open <strong>Project Settings → Rank</strong>. Choose <strong>Simple</strong> to compare
+criteria in order or <strong>Weighted</strong> to add up points. Save the
+project and click the crown in Issues to put rank 1 first.
+<strong>Off</strong> removes the rules and the crown column.</p>
+<p>In either mode, open prerequisites come before the work
+that depends on them. Lower issue numbers break remaining
+ties. Archived issues have no rank. If A waits for B and B
+waits for A, remove the mistaken dependency to make ranking
+possible again.</p>
+<h3 id="simple-ranking"><a href="#simple-ranking">Simple ranking</a></h3>
+<p>Drag the most important criterion to the top. Each later
+criterion breaks a tie. The starter project uses this order.</p>
+<pre><code class="language-yaml">rank: [blocked_by, milestone, priority, blocks, status, age]
+</code></pre>
+<p>Fewer open prerequisites come first. Within that group,
+<code>next</code> beats <code>later</code>, then higher priority wins. If those tie,
+prefer the issue that unblocks more work, then compare status,
+then prefer the older creation day in UTC.</p>
+<p>Click a field to put particular choices first. For example,
+<code>{status: [qa, wip]}</code> puts reviews ahead of work in progress.
+Remaining choices follow the field list from last to first.
+An issue with several values uses its best one. Empty fields
+come last. If you have a custom field called <code>age</code>, use
+<code>{age: oldest}</code> for creation date.</p>
+<h3 id="weighted-ranking"><a href="#weighted-ranking">Weighted ranking</a></h3>
+<p>Give each choice an integer score. Each selected choice adds
+its points once. Omitted choices earn zero. The highest total
+wins. Here a critical issue earns 20 points, each open
+prerequisite costs 10, each distinct open dependent adds 5
+and each full week since creation adds 1.</p>
+<pre><code class="language-yaml">rank:
+  priority: {critical: 20, high: 10}
+  blocked_by: -10
+  blocks: 5
+  age: 1
+</code></pre>
+<h3 id="find-work-you-can-start"><a href="#find-work-you-can-start">Find work you can start</a></h3>
+<p>Run <code>pegboard next --why --limit 5</code> in the project folder.
+It shows up to five available open issues and explains their
+order. With rank off, it uses issue number. It skips work
+with open or uncertain prerequisites and unresolved conflicts.
+It can still show assigned work or a draft. Check the status
+and assignee before starting. The command makes no changes.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="comments-and-inbox">
+<h2 id="comments-and-inbox"><a href="#comments-and-inbox">Comments and inbox</a></h2>
+<h3 id="leave-a-comment"><a href="#leave-a-comment">Leave a comment</a></h3>
+<p>Set <strong>Project Settings → General → Your handle</strong> for this
+project on this device. A blank handle posts as <strong>Anonymous</strong>.
+Comment names are self-reported. Anyone can be mentioned,
+including someone outside the assignee list.</p>
+<p>Open <strong>Comments</strong> in a saved issue's outline, or press
+<kbd>Ctrl+C</kbd> while you're neither typing nor copying selected
+text. The count includes comments added outside the app.
+Write Markdown and choose <strong>Comment</strong> or press <kbd>Ctrl+Enter</kbd>.
+You can discuss archived issues too if you have write access.</p>
+<p>Comments form one conversation in time order. To ask for
+review, write “@Jack Both photos survived the import. Should
+we skip an exact duplicate?” Match the handle's case and
+quote a name with spaces, as in <code>@"Jack Smith"</code>. Email
+addresses, code and quoted Markdown passages do not send
+mentions.</p>
+<h3 id="catch-up"><a href="#catch-up">Catch up</a></h3>
+<p>Open the inbox tray on the project toolbar. <strong>Mentions</strong>
+collects unread comments addressed to your handle. <strong>All
+comments</strong> shows the other unread comments. Two mentions of
+you in one comment count once.</p>
+<figure class="screenshot"><a href="../screenshots/inbox.png"><img src="../screenshots/inbox.png" alt="Jack's two unread review requests" width="1400" height="400" loading="lazy"></a></figure>
+<p>Follow an entry to read the discussion, or choose <strong>Mark as
+read</strong>. Read status belongs to the device, project and handle.
+Marking a request as read leaves the team's files and the
+issue's review status unchanged.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="attachments">
+<h2 id="attachments"><a href="#attachments">Attachments</a></h2>
+<h3 id="add-evidence-to-a-saved-issue"><a href="#add-evidence-to-a-saved-issue">Add evidence to a saved issue</a></h3>
+<p>In the outline, click <strong>+</strong> next to <strong>Attachments</strong> to pick
+one or more files, or drop files onto the attachment area.
+On Linux, file drops need X11. The picker works on Wayland.
+With no text field focused, paste a clipboard image using
+<kbd>Ctrl+V</kbd> or <kbd>Cmd+V</kbd> on macOS to attach a PNG.</p>
+<p>Pegboard copies the file and chooses a fresh name if one
+already exists. The original stays in place. Drag an
+attachment from the outline into the Markdown editor to
+insert a relative link, or right-click and choose <strong>Copy
+Markdown Link</strong>. The same menu offers <strong>Copy Path</strong>, <strong>Show
+in Folder</strong> and <strong>Remove</strong> with confirmation.</p>
+<h3 id="inspect-an-attachment"><a href="#inspect-an-attachment">Inspect an attachment</a></h3>
+<p>Click a file for a read-only tab. View pictures, Markdown,
+text and highlighted source files. For other formats use
+<strong>Open in Default App</strong>.</p>
+<ul>
+<li>
+<p>PDF tabs have page navigation and a fit control. They
+require Poppler's <code>pdfinfo</code> and <code>pdftoppm</code> on your path.</p>
+</li>
+<li>
+<p>Audio and video tabs support play, pause and seeking with
+libmpv installed (client API 2).</p>
+</li>
+</ul>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="notes-and-roadmap">
+<h2 id="notes-and-roadmap"><a href="#notes-and-roadmap">Notes and roadmap</a></h2>
+<p>Open either from Issues or Lanes and press <kbd>Ctrl+S</kbd> to save.
+Both live at the top of the project and follow its Markdown
+formatting rules. Git sync shares both files with the team.</p>
+<ul>
+<li>
+<p><strong>Project Notes</strong> opens with the notebook or <kbd>Ctrl+Shift+N</kbd>.
+<code>NOTES.md</code> always opens for writing. Keep the two camera
+models, sample filenames and questions for your next call
+here. In a shared project, keep private material elsewhere.</p>
+</li>
+<li>
+<p><strong>Roadmap</strong> opens with the folded map or <kbd>Ctrl+Shift+R</kbd>.
+Start writing in <code>ROADMAP.md</code>, then use section pencils to
+revise the plan. Record decisions across issues, link the
+relevant files and explain why the order matters.</p>
+</li>
+</ul>
+<p>“Test imports from two cameras before building album export”
+is a useful roadmap decision. If export actually has to wait
+for the import fix, add that fix to <strong>Blocked By</strong> on the
+export issue. Roadmap prose has no effect on rank or which
+issues are available.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="project-settings">
+<h2 id="project-settings"><a href="#project-settings">Project settings</a></h2>
+<p>Click the gear or press <kbd>Ctrl+Shift+S</kbd>. <strong>Save Project</strong>
+or <kbd>Ctrl+S</kbd> checks the settings against existing issues.
+<strong>Edit File</strong> opens the highlighted <code>pegboard.yaml</code> in the
+same tab. Use <strong>Back to Form</strong> to continue with the controls.</p>
+<h3 id="where-to-change-a-setting"><a href="#where-to-change-a-setting">Where to change a setting</a></h3>
+<ul>
+<li>
+<p><strong>General</strong> shows the project folder, opens it in your
+file manager and links to the integration guide. Set the
+shared <code>project_name</code> and your local comment handle here.</p>
+</li>
+<li>
+<p><strong>Fields</strong> controls the columns, choices, colors and
+defaults under <code>fields</code>. Set the <code>archives</code> rule below
+the field list.</p>
+</li>
+<li>
+<p><strong>Sections</strong> defines the headings and writing prompts
+under <code>sections</code>.</p>
+</li>
+<li>
+<p><strong>Agents</strong> edits project-wide instructions in <code>AGENTS.md</code>.
+Choose <strong>Read Pegboard MD</strong> for the local reference.</p>
+</li>
+<li>
+<p><strong>Rank</strong> sets the <code>rank</code> rules for open issues.</p>
+</li>
+<li>
+<p><strong>Sync</strong> selects a <code>remote</code> and schedules exchanges.
+Omit it for a local project. Choose one target at a time.</p>
+</li>
+<li>
+<p><strong>Format</strong> controls wrapping and blank lines under <code>format</code>.</p>
+</li>
+</ul>
+<p>The file starts with <code>version: 1</code>. Use the number 1 without
+quotes. Unknown top-level keys fail validation. A nonempty
+<code>fields</code> definition turns on issue tracking. Leave it out
+to use just the formatting rules for ordinary documents.</p>
+<h3 id="change-a-project-already-in-use"><a href="#change-a-project-already-in-use">Change a project already in use</a></h3>
+<p>Suppose you replace <code>domain: a</code> with <code>domain: import</code>.
+Rename the choice in <strong>Fields</strong>. If you edit the YAML and
+Pegboard asks whether a change is a rename or a deletion,
+choose the matching action. Reassign any archive rule before
+removing a field or choice it uses.</p>
+<p>Review the affected open and archived issues, including
+file moves. Choose replacements for removed values. You can
+clear an optional field, but a required one needs a value.
+Choose <strong>Update preview</strong> after changing replacements.</p>
+<p>Save outstanding edits and pause work by people and agents
+on every device before <strong>Apply migration</strong>. For renamed
+sections, update the matching headings in existing files too.
+Keep any text you still need before removing a heading.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="custom-fields-and-sections">
+<h2 id="custom-fields-and-sections"><a href="#custom-fields-and-sections">Custom fields and sections</a></h2>
+<h3 id="add-a-field"><a href="#add-a-field">Add a field</a></h3>
+<p>In <strong>Fields</strong>, click <strong>+ Add Field</strong>. Give it a name such as
+<code>risk_to_originals</code>. Use <strong>+ Add Choice</strong> for <code>Yes</code>, <code>No</code> and
+<code>Unknown</code>. Start at <code>Unknown</code> so nobody mistakes an unchecked
+import for a safe one. Drag fields into the order you want
+in the table and form.</p>
+<ul>
+<li>
+<p><strong>Description</strong> (<code>description</code>) explains the meaning.
+<strong>Instructions</strong> (<code>instructions</code>) tell contributors when
+to change the value. Both accept several lines. Pegboard
+checks the structure and choices. People interpret the
+written instructions.</p>
+</li>
+<li>
+<p><strong>Choices</strong> (<code>choices</code>) lists the distinct, nonempty
+strings a field accepts. Use a list or map each choice to
+a CSS color name, quoted <code>"#RGB"</code> or <code>"#RRGGBB"</code>, or <code>null</code>
+for the usual color. Quote words and numbers that YAML
+might read as booleans or numbers.</p>
+</li>
+<li>
+<p><strong>Allow multiple choices</strong> (<code>multi</code>) defaults to <code>false</code>.
+Turn it on to allow a list of distinct choices, such as
+<code>[import, storage]</code>.</p>
+</li>
+<li>
+<p><strong>Default</strong> (<code>default</code>) fills in a new draft. Use one choice
+or a list for a multi-choice field. Omit it or use <code>null</code>
+to start empty. An optional multi-choice field can also
+hold an empty list.</p>
+</li>
+<li>
+<p><strong>Required</strong> (<code>required</code>) defaults to <code>false</code>. Turn it on to
+require at least one choice on open and archived issues.
+Give every required field a valid default so the new issue
+form can create a draft.</p>
+</li>
+</ul>
+<p>Keep field names distinct from Pegboard's reserved names
+<code>id</code>, <code>uuid</code>, <code>title</code>, <code>created_at</code>, <code>updated_at</code>, <code>blocked_by</code>,
+<code>closed_at</code>, <code>created</code>, <code>updated</code>, <code>closed</code>, <code>assigned_until</code>
+and <code>approved</code>.</p>
+<h3 id="design-the-issue-body"><a href="#design-the-issue-body">Design the issue body</a></h3>
+<p>Choose <strong>Sections → + Add Section</strong>. Give each section a
+name and arrange the headings in the order new issues should
+use. Photo Library uses <strong>Background</strong> and <strong>Plan</strong> and adds
+<strong>Open questions</strong> for choices a reviewer needs to make.</p>
+<ul>
+<li>
+<p><strong>Description</strong> and <strong>Instructions</strong> have the same roles
+as on a field. For <strong>Open questions</strong>, you could ask the
+writer to give the options and recommend one.</p>
+</li>
+<li>
+<p><strong>Required</strong> means an open issue must have this heading
+and content. A blank section or an HTML comment alone
+won't do. Archived issues can omit required content.</p>
+</li>
+<li>
+<p><strong>Placeholder</strong> (<code>placeholder</code>) is Markdown copied into
+the draft. Replace it with the actual report. Required
+sections without a prompt start with “Add content here.”
+Optional ones start empty.</p>
+</li>
+</ul>
+<p>When sections are configured, each <code>#</code> heading must match
+a declared name exactly, including case, and occur at most
+once. This applies in Archive too. Use <code>##</code> through <code>######</code>
+for subheadings, including inside prompts.</p>
+<h3 id="a-small-working-project"><a href="#a-small-working-project">A small working project</a></h3>
+<p>These two files make a separate example you can open in an
+empty folder. Save the first as <code>pegboard.yaml</code>. It combines
+a two-step workflow, an archive rule, a field for potential
+data loss and a field for all the areas affected.</p>
+<pre><code class="language-yaml">version: 1
+project_name: Photo Library
+fields:
+  status:
+    choices: [open, closed]
+    required: true
+    default: open
+  risk_to_originals:
+    description: Could this change destroy an original?
+    instructions: Choose No only after checking both photos.
+    choices:
+      'Yes': '#B04020'
+      'No': green
+      'Unknown': null
+    default: 'Unknown'
+  domain:
+    choices: [import, storage, sharing]
+    multi: true
+archives:
+  field: status
+  value: closed
+rank: [blocked_by, {risk_to_originals: ['Yes']}, age]
+sections:
+  Problem:
+    required: true
+    placeholder: Describe what happened to the original.
+  Done when:
+    placeholder: |
+      - [ ] Check the original after import.
+</code></pre>
+<p>Save the second file as <code>1-second-camera-erases-the.md</code>.
+The opening block holds the values for this issue. Everything
+below the second <code>---</code> is ordinary Markdown.</p>
+<pre><code class="language-markdown">---
+id: 1
+title: Second camera erases the first photo
+created_at: 2026-05-03T12:00:00Z
+updated_at: 2026-05-03T12:00:00Z
+blocked_by: []
+status: open
+risk_to_originals: 'Yes'
+domain: [import, storage]
+---
+
+# Problem
+
+Two cameras used the same name for different pictures.
+Importing the second picture erased the first.
+
+# Done when
+
+- [ ] Both photos open after the second import.
+</code></pre>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="markdown-formatting">
+<h2 id="markdown-formatting"><a href="#markdown-formatting">Markdown formatting</a></h2>
+<p><strong>Project Settings → Format</strong> controls how Pegboard writes
+Markdown to disk. Each rule works independently. Here are
+the starter settings.</p>
+<pre><code class="language-yaml">format:
+  width: 66
+  blank_around_headings: true
+  blank_between_list_items: true
+</code></pre>
+<ul>
+<li>
+<p><strong>Width</strong> (<code>width</code>) wraps prose at a column from 1 to
+65535. Omit it or use <code>null</code> to leave wrapping off.
+An unbreakable word or link can extend past the limit.</p>
+</li>
+<li>
+<p><strong>Blank lines around headings</strong> (<code>blank_around_headings</code>)
+separates headings from neighboring content. Adjacent
+headings share a blank line.</p>
+</li>
+<li>
+<p><strong>Blank lines between list items</strong>
+(<code>blank_between_list_items</code>) puts a blank line between
+siblings in a top-level list. Nested spacing stays as
+written. Both spacing options default to <code>false</code>.</p>
+</li>
+</ul>
+<p>With a width set, typing past it moves the word onto a new
+line. Saving formats pasted prose and applies the spacing
+rules. Front matter, code blocks, tables and block quotes
+keep their layout. <strong>Wrap Editor Lines</strong> (<kbd>Ctrl+Alt+W</kbd>)
+controls only how text fits on screen.</p>
+<h3 id="format-files-from-a-terminal"><a href="#format-files-from-a-terminal">Format files from a terminal</a></h3>
+<pre><code class="language-sh">pegboard fmt --check ROADMAP.md NOTES.md
+pegboard fmt ROADMAP.md NOTES.md
+pegboard fmt --width 72 guides/
+</code></pre>
+<p>The first command reports the first line out of form in each
+file without writing. The second applies the nearest project's
+settings. The third overrides the width for this run. Folders
+are scanned recursively, skipping hidden folders, <code>node_modules</code>,
+<code>dist</code> and <code>target</code>.</p>
+<p>The formatter only writes whitespace changes that preserve
+the rendered document and give the same result on a second
+pass. It names files it cannot safely format and leaves
+them alone.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="git-sync">
+<h2 id="git-sync"><a href="#git-sync">Git sync</a></h2>
+<p>Use Git when several people or computers need the same
+Pegboard project, including custom settings, roadmap, notes,
+comments and attachments. To follow issues that already live
+on GitHub, see <a href="#github-issues">GitHub Issues</a>.</p>
+<h3 id="connect-a-project"><a href="#connect-a-project">Connect a project</a></h3>
+<p><strong>Check the destination and the entire repository before
+connecting.</strong> Git sync shares history, tracked files and
+new files outside the ignore rules. That can include files
+unrelated to any issue. Keep source code, credentials and
+private notes out of a tracker you plan to share publicly.
+Your Git host controls who can read and write the repository.</p>
+<ol>
+<li>
+<p>Install Git and give the tracker its own repository.
+Pegboard can initialize a standalone folder. If the
+tracker sits inside a code repository, ignore the tracker
+folder in its parent and initialize Git inside the tracker
+before connecting.</p>
+</li>
+<li>
+<p>For a new shared project, create an empty remote. In
+<strong>New Project</strong> or <strong>Project Settings → Sync</strong>, select
+<strong>Git remote</strong>. Enter its clone address.</p>
+</li>
+<li>
+<p>For HTTPS, leave the access fields empty to use configured
+Git credentials or enter a username and password or token.
+For SSH, use your configured key and agent. Scheduled
+exchanges need access without an interactive prompt.</p>
+</li>
+<li>
+<p>Choose <strong>Connect and sync</strong>. Under <strong>Sharing</strong>, use
+<strong>Copy join instructions</strong> to give a teammate the project
+name, clone address and steps. Grant access on the Git host.</p>
+</li>
+</ol>
+<h3 id="join-and-stay-current"><a href="#join-and-stay-current">Join and stay current</a></h3>
+<p>On another computer, choose <strong>File → Join Shared Project →
+Git remote</strong>. Enter the address, accept the suggested folder
+or choose an empty or new one, then select <strong>Join Project</strong>.
+Each contributor uses their own Git access.</p>
+<p>Set <strong>Sync every</strong> in minutes for the active project. New
+schedules start at five minutes. Click <strong>Sync now</strong> on the
+Issues toolbar for an immediate exchange. Right-click for
+options, progress and review. <strong>Disconnect sync</strong> keeps the
+local project. Commits left pending after a failed exchange
+can still go out when you reconnect.</p>
+<p>In YAML, <code>remote.git.every</code> sets the shared interval in
+seconds. The minimum is 5 and the default when omitted is 60.
+The address and automatic sync preference stay on each device.</p>
+<h3 id="review-changes"><a href="#review-changes">Review changes</a></h3>
+<ul>
+<li>
+<p><strong>Two edits to one issue.</strong> Open <strong>Review changes</strong> in the
+banner. Compare the original with versions A and B. Pick a
+field value, combine the text or decide whether to keep an
+issue another contributor deleted. Save and sync to share
+the result. A successful sync can still leave decisions
+pending. <code>pegboard conflicts</code> lists them.</p>
+</li>
+<li>
+<p><strong>Two issues with the same number.</strong> Git sync uses UUIDs
+to tell them apart. The shared issue keeps the number.
+The local issue gets another. Review references in prose
+after a number changes.</p>
+</li>
+<li>
+<p><strong>Two copies of an attachment.</strong> The shared file keeps
+its name. Look for the local copy under a name such as
+<code>sample (recovered 1).png</code>.</p>
+</li>
+<li>
+<p><strong>Competing project settings.</strong> Sync pauses. Choose
+<strong>Review changes → Show settings files</strong>. Compare
+<code>local.yaml</code> with <code>incoming.yaml</code>. Save the agreed settings
+beside them as <code>resolved.yaml</code> and run a manual sync to
+validate them against the merged issues.</p>
+</li>
+</ul>
+<p>For an unexpected change, right-click Sync and choose
+<strong>Review previous versions</strong>. Compare an issue with its state
+before the last incoming sync. <strong>Restore previous issue as a
+new edit</strong> lets you share the correction on the next sync.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="github-issues">
+<h2 id="github-issues"><a href="#github-issues">GitHub Issues</a></h2>
+<h3 id="join-a-repository"><a href="#join-a-repository">Join a repository</a></h3>
+<p>Select <strong>File → Join Shared Project → GitHub Issues</strong>.
+Enter a GitHub repository URL or <code>owner/repository</code>. Choose
+a separate destination. For read-only access to public issues,
+select <strong>Join Project</strong> without signing in. Each
+person joins on their own device. GitHub holds the shared
+issues. This connection does not upload an existing local
+tracker's backlog.</p>
+<p>Recently updated open issues appear first. Leave the project
+active to download the remaining issues, closed work, comments
+and available attachments. Large projects can take several
+sessions. Open saved items offline. Right-click Sync for
+progress and lists of incomplete discussions. Use <strong>Sync now</strong>
+to retry missing comments.</p>
+<h3 id="choose-what-goes-back-to-github"><a href="#choose-what-goes-back-to-github">Choose what goes back to GitHub</a></h3>
+<p>In builds with <strong>Manage GitHub access</strong>, you can use your
+own account to join private repositories and contribute.
+Enter a personal access token for the repository when
+joining or under <strong>Project Settings → Sync → Manage GitHub
+access</strong>. Pegboard stores it in the operating system's
+credential store. Choose the access you need.</p>
+<ul>
+<li>
+<p><strong>Read only</strong> downloads a copy for browsing. The token
+needs read access to Issues.</p>
+</li>
+<li>
+<p><strong>Comments only</strong> adds replies under your GitHub account.
+Your token needs read and write access to Issues.</p>
+</li>
+<li>
+<p><strong>Two-way sync</strong> also sends new issues, edits, prerequisites
+and supported attachments. You can start with a repository
+that has no issues. GitHub checks the permissions of the
+account and token for each operation.</p>
+</li>
+</ul>
+<p><strong>Both the timer and Sync now send queued changes.</strong> Saving
+an issue in Pegboard, posting a comment or adding a file
+queues the change. Check the account and destination first.
+Editing a local file in another program does not queue a
+GitHub update. Review those changes and save in Pegboard.</p>
+<p>A new offline issue has a temporary number. When GitHub
+assigns its number, the discussion and files follow it.
+Changes to different fields can coexist. If two people
+change the same field, right-click Sync, open <strong>Sync options</strong>
+and compare the local draft with GitHub. Make the values
+agree on either side, then sync again.</p>
+<p>Use <strong>Sign in</strong> to replace an expired token. <strong>Sign out</strong>
+pauses sync and keeps downloads and pending work on disk.
+Sign in with the same account to resume. Use another folder
+for a different account.</p>
+<h3 id="read-the-github-fields"><a href="#read-the-github-fields">Read the GitHub fields</a></h3>
+<p>GitHub supplies the choices and archive rule. The issue
+number and title identify the report. Open the link in the
+report to see the original discussion on GitHub.</p>
+<ul>
+<li>
+<p><strong>State</strong> (<code>state</code>) is <code>open</code> or <code>closed</code>. Closed issues
+appear in Archive.</p>
+</li>
+<li>
+<p><strong>Labels</strong> (<code>labels</code>) are the repository's categories.
+<strong>Assignees</strong> (<code>assignees</code>) are GitHub logins. Both
+fields can contain several values.</p>
+</li>
+<li>
+<p><strong>Milestone</strong> (<code>milestone</code>) is the GitHub milestone title.
+<strong>Updated (UTC)</strong> (<code>updated_at</code>) shows the update time.</p>
+</li>
+<li>
+<p><strong>Links</strong> (<code>links</code>) tells you how complete the dependency
+data is. <strong>Checked</strong> means both directions were checked.
+<strong>Check blockers</strong>, <strong>Check dependents</strong> and <strong>Check both</strong>
+identify missing information. A <code>?</code> for prerequisites means
+you cannot yet assume the issue is free to start. In Lanes,
+<strong>No loaded links</strong> can include issues whose dependencies
+have yet to arrive.</p>
+</li>
+</ul>
+<h3 id="manage-the-local-copy"><a href="#manage-the-local-copy">Manage the local copy</a></h3>
+<p>Set the interval and per-file transfer limit under <strong>Sync</strong>.
+Under <code>remote.github_issues</code>, <code>repository</code> holds the lowercase
+<code>owner/repository</code>. The <code>every</code> setting uses seconds, with the
+same minimum and default as Git. <code>attachment_limit_mib</code> is
+a size per file in MiB. Zero skips new transfers and keeps
+files already saved.</p>
+<p>With two-way sync the maximum setting is 25, capped at
+25,000,000 bytes per file. Uploading images and videos needs
+push access. To send documents and archives such as PDFs and
+ZIPs, enable the <code>pegboard-attachments</code> branch option and
+grant Contents read and write access. Each file revision
+stays in Git history. You can also attach the file on GitHub
+and sync to read it in Pegboard.</p>
+<p>You can change local settings and write notes and a roadmap.
+These documents stay local with a direct GitHub connection.
+To keep only what you've downloaded as an independent
+project, choose <strong>Nowhere</strong> and save. Use a different folder
+if you join the repository again.</p>
+<h3 id="connect-a-shared-tracker-through-the-github-bridge"><a href="#connect-a-shared-tracker-through-the-github-bridge">Connect a shared tracker through the GitHub bridge</a></h3>
+<p>The separate <code>pegboard-bridge</code> tool lets a team keep its own
+Pegboard template in Git and exchange issues in both directions
+with a GitHub repository. One trusted computer runs the
+bridge. Other contributors use ordinary Git sync.</p>
+<p><strong>Review the full project before enabling the bridge.</strong>
+Everyone who can read the destination repository can read
+the issues you send, including archived issues, sections,
+mapped fields, past and future comments and attachments.
+A private Git project can feed a public issue tracker.</p>
+<ol>
+<li>
+<p>Start with a dedicated Git project on the default branch.
+The bridge host needs unattended Git access. The operator
+sets up the GitHub App with issue write access and supplies
+the trusted service address and a pairing code. Use
+<code>pegboard-bridge PROJECT join ADDRESS</code> if the host needs
+to download its own copy of the Git project.</p>
+</li>
+<li>
+<p>Map every project field to a distinct GitHub field.
+Titles, bodies, open or closed state and dependencies
+travel automatically. Use <code>state</code> for a two-choice archive
+field. For longer workflows use a status or another field
+and keep an archive rule.</p>
+</li>
+<li>
+<p>Supply the mapping to <code>pegboard-bridge PROJECT connect</code>
+with the repository name, <code>--mapping FILE</code> and <code>--full-sync</code>.
+Use <code>--service URL</code> for a service on another host.
+Pass the pairing code on standard input. Keep credentials
+outside the project. Run <code>pegboard-bridge PROJECT once</code>
+for a real exchange and check both sides.</p>
+</li>
+<li>
+<p>Run <code>pegboard-bridge PROJECT</code> to exchange changes every
+minute. Use <code>status</code>, <code>pause</code>, <code>resume</code> or <code>disconnect</code>
+after the project path to manage the pairing. Review new
+mappings with <code>confirm-full-sync --mapping FILE</code>.</p>
+</li>
+</ol>
+<p>To move the bridge, disconnect the previous host first.
+If it's unavailable, the operator can rotate the pairing
+code. Use <code>connect</code> with <code>--take-over</code> to replace that host.
+Use <code>forget</code> on the former host to remove the old pairing.</p>
+<p>In the mapping file, <code>fields</code> pairs local keys with GitHub
+fields. The optional <code>values</code> map translates choice names in
+both directions. Give each choice a unique counterpart. Use
+GitHub logins for <code>assignees</code>, names for <code>labels</code>, <code>type</code> and
+<code>status</code>, and numbers for <code>milestone</code>. For GitHub issue fields
+use <code>field:ID</code> for text, dates and single choices, <code>multi:ID</code>
+for multiple choices and <code>number:ID</code> for numbers.</p>
+<p>Incoming plain reports start in the first section. Required
+fields use project defaults. Comments sent through the app
+carry their authors' self-reported names. If the same field
+changed differently on both sides, reconcile it and retry.</p>
+<p>The bridge supports files up to 25 MB each. Images and videos
+can use native uploads when configured. Other files need a
+<code>pegboard-attachments</code> branch and Contents write access.
+An exchange can stop after earlier changes have reached
+GitHub. Check what arrived before retrying.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="reading-and-editing">
+<h2 id="reading-and-editing"><a href="#reading-and-editing">Reading and editing</a></h2>
+<p>Open a Markdown file directly, follow a link or drop a file
+onto an open project. You can use Pegboard as a reader without
+creating an issue tracker.</p>
+<h3 id="documents-and-images"><a href="#documents-and-images">Documents and images</a></h3>
+<ul>
+<li>
+<p>Read GitHub Flavored Markdown with tables, task lists,
+footnotes, alerts and emoji such as <code>:pushpin:</code>. A leading
+YAML block appears as a table of keys and values.</p>
+</li>
+<li>
+<p>Markdown tables fit the available space and wrap cell
+text as the window changes. Drag dividers to adjust column
+widths. HTML tables also render as grids.</p>
+</li>
+<li>
+<p>Use fenced code blocks for syntax highlighting, a
+<code>mermaid</code> fence for diagrams, <code>$…$</code> for inline LaTeX and
+<code>$$…$$</code> for display math.</p>
+</li>
+<li>
+<p>Read Arabic, Hebrew and mixed-direction text in paragraphs,
+headings, lists and tables. Pegboard uses installed fonts
+for Chinese, Japanese, Korean and other scripts.</p>
+</li>
+<li>
+<p>Click an image or diagram to enlarge it. Zoom with the
+wheel, drag to pan and double-click to reset. Use the left
+and right arrows to browse the images. Press <kbd>Esc</kbd> to
+return. PNG, JPEG, GIF and SVG are supported.</p>
+</li>
+<li>
+<p>In <strong>View → Remote Images</strong> choose <strong>Load automatically</strong>,
+<strong>Ask per document</strong> or <strong>Block</strong>. If a document refers to
+an external server, loading that image contacts the server.</p>
+</li>
+</ul>
+<h3 id="edit-one-part-and-follow-changes"><a href="#edit-one-part-and-follow-changes">Edit one part and follow changes</a></h3>
+<p>Use the pencil next to a heading to edit the text up to the
+next heading. Text above the first heading has its own pencil.
+Preview with the pencil and save with <kbd>Ctrl+S</kbd>. Use <strong>File →
+Open in Default App</strong> (<kbd>Ctrl+Shift+Enter</kbd>) for an external
+editor.</p>
+<p>When a file changes outside Pegboard, the view refreshes and
+keeps your place. At the end of a growing file it follows
+appended text. Look for marks in the margin, tab bar and
+outline. Press <kbd>F7</kbd> for the next change or <kbd>Shift+F7</kbd> for
+the previous one.</p>
+<h3 id="adjust-the-view"><a href="#adjust-the-view">Adjust the view</a></h3>
+<ul>
+<li>
+<p><kbd>Ctrl+D</kbd> switches between light and dark. <kbd>Ctrl+Shift+W</kbd>
+toggles <strong>Full Width</strong> for prose and tables, including
+the issue list.</p>
+</li>
+<li>
+<p>Zoom from 50% to 300% with <kbd>Ctrl++</kbd>, <kbd>Ctrl+-</kbd> or Ctrl and
+the wheel. <kbd>Ctrl+0</kbd> resets the zoom. <strong>View → Formula Size</strong>
+scales equations separately from 100% to 150%.</p>
+</li>
+<li>
+<p>Under <strong>View</strong>, use <strong>Fonts</strong> to search installed families,
+<strong>Colors</strong> for links and highlights and <strong>Smooth Text
+Rendering</strong> to soften text at fractional zoom levels.</p>
+</li>
+<li>
+<p>Toggle <strong>Code Line Numbers</strong> and choose <strong>Code Theme</strong>
+for each appearance. Add <code>.tmTheme</code> files to the folder
+shown in that menu to use your own themes.</p>
+</li>
+</ul>
+<h3 id="export-and-print"><a href="#export-and-print">Export and print</a></h3>
+<p><strong>File → Export as HTML</strong> makes a page with embedded local
+pictures, highlighted code and SVG versions of formulas and
+diagrams. <strong>Export as PDF</strong> needs a Chromium-based browser
+such as Chrome, Chromium, Edge or Brave. <strong>Print</strong>
+(<kbd>Ctrl+Shift+P</kbd>) opens your default browser's print dialog.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="search-and-navigation">
+<h2 id="search-and-navigation"><a href="#search-and-navigation">Search and navigation</a></h2>
+<h3 id="find-a-file-heading-or-passage"><a href="#find-a-file-heading-or-passage">Find a file, heading or passage</a></h3>
+<ul>
+<li>
+<p><strong>Quick Open</strong> (<kbd>Ctrl+P</kbd> or the tab bar's <strong>+</strong>) shows
+recent files. Type a few letters of a filename across
+open projects, or begin with <code>#</code> to find a heading.
+Move with the arrows or <kbd>Ctrl+N</kbd> and <kbd>Ctrl+P</kbd>.
+<kbd>Enter</kbd> opens the result and <kbd>Esc</kbd> dismisses the palette.</p>
+</li>
+<li>
+<p><strong>Find</strong> (<kbd>Ctrl+F</kbd> or <code>/</code> in a document) highlights matches
+and shows your position in the results. Use <kbd>Enter</kbd> and
+<kbd>Shift+Enter</kbd> or the down and up arrows to cycle through
+them. Press <kbd>Esc</kbd> to close Find. In Issues, <code>/</code> focuses
+the <a href="#filtering-and-sorting">list filter</a>.</p>
+</li>
+<li>
+<p><strong>Search in Folder</strong> (<kbd>Ctrl+Shift+F</kbd>) finds passages across
+the active project. Results show filenames, line numbers
+and excerpts. Press <kbd>Enter</kbd> to jump to a match or
+<kbd>Ctrl+Enter</kbd> to open it in a new tab.</p>
+</li>
+</ul>
+<p>Both text searches support <strong>Match case</strong> (<kbd>Alt+C</kbd>), <strong>Whole
+word</strong> (<kbd>Alt+W</kbd>) and <strong>Regular expression</strong> (<kbd>Alt+R</kbd>).</p>
+<h3 id="move-through-a-document"><a href="#move-through-a-document">Move through a document</a></h3>
+<p>Use <kbd>J</kbd> and <kbd>K</kbd> or the arrow keys to scroll. Page with
+<kbd>Space</kbd> and <kbd>Shift+Space</kbd> or <kbd>Page Down</kbd> and <kbd>Page Up</kbd>.
+Use <kbd>Home</kbd> and <kbd>End</kbd> for the ends of the document. In the
+issue list, paging with Space keeps the selected row.</p>
+<p>Jump between headings with <kbd>Ctrl+J</kbd> and <kbd>Ctrl+K</kbd> or
+<kbd>Ctrl+↓</kbd> and <kbd>Ctrl+↑</kbd>. Toggle the resizable outline with
+<kbd>Ctrl+Shift+O</kbd> and click a heading to go there. Fold a
+section with the arrow beside it or use <strong>Navigate</strong> to
+fold or unfold all sections.</p>
+<p>Right-click an outline heading to copy the section as
+Markdown, copy a link to the heading or include the file in
+the link. Press <kbd>Ctrl+B</kbd> to bookmark the line at the top
+of the view. Return through <strong>Navigate → Bookmarks</strong> or the
+outline. Right-click a bookmark in the outline to remove it.</p>
+<h3 id="follow-links-in-both-directions"><a href="#follow-links-in-both-directions">Follow links in both directions</a></h3>
+<p>Use relative Markdown links, <code>[[note]]</code> for another note,
+<code>[[note|label]]</code> for custom link text and <code>[[note#Heading]]</code>
+for a section. Use <code>[[#Heading]]</code> within the same document.
+Pegboard looks beside the current document
+first, then in the open folder. Hover for previews of linked
+headings and footnotes. <strong>Linked from</strong> in the outline shows
+the documents that point here.</p>
+<h3 id="manage-tabs"><a href="#manage-tabs">Manage tabs</a></h3>
+<p>Drag a tab to reorder it. <kbd>Ctrl+Tab</kbd> moves forward,
+<kbd>Ctrl+Shift+Tab</kbd> goes back and <kbd>Ctrl+1</kbd> through <kbd>Ctrl+9</kbd>
+select tabs by position. Right-click a tab to close others,
+copy a path or file URI, reveal the file in its folder or
+open it with the system app. Middle-click or press <kbd>Ctrl+W</kbd>
+to close a tab. <kbd>Ctrl+Q</kbd> quits.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="files-and-validation">
+<h2 id="files-and-validation"><a href="#files-and-validation">Files and validation</a></h2>
+<h3 id="what-belongs-in-the-folder"><a href="#what-belongs-in-the-folder">What belongs in the folder</a></h3>
+<p>When <code>fields</code> is present, Pegboard treats Markdown files
+under the project root as issues, including in subfolders.
+It skips symbolic links and hidden directories. These files
+and locations have special roles.</p>
+<ul>
+<li>
+<p><code>pegboard.yaml</code> holds project settings. <code>AGENTS.md</code>,
+<code>CLAUDE.md</code>, <code>pegboard.md</code> and <code>README.md</code> are excluded
+from the issue list at any depth.</p>
+</li>
+<li>
+<p><code>ROADMAP.md</code>, <code>NOTES.md</code>, <code>attachments/</code> and the old
+<code>roadmap/</code> directory are excluded at the project root.</p>
+</li>
+<li>
+<p>Open issues normally sit at the root. Archived ones live
+in <code>archive/</code>. Write UTF-8 Markdown with LF line endings
+and no byte-order mark. Start with YAML between two <code>---</code>
+lines as in the <a href="#a-small-working-project">example</a>.</p>
+</li>
+<li>
+<p><code>comments/2/</code> holds one JSON file per comment on issue #2.
+Its filename is a fresh lowercase, hyphenated UUID v4
+followed by <code>.json</code>. Each record has a nonblank <code>author</code>,
+a UTC timestamp <code>created_at</code> and a nonblank Markdown <code>body</code>.
+Relative links start in the comment's folder.</p>
+</li>
+<li>
+<p><code>attachments/2/</code> holds the files for #2. Any regular file
+directly in the folder counts. Subfolders and symbolic
+links are ignored. Both comments and attachments stay with
+the issue through title changes and archiving.</p>
+</li>
+</ul>
+<h3 id="edit-a-file-by-hand"><a href="#edit-a-file-by-hand">Edit a file by hand</a></h3>
+<p>Use the issue number followed by up to four lowercase words
+from the title, separated by hyphens, then <code>.md</code>. For example,
+issue #7 “Release 1.0” uses <code>7-release-1-0.md</code>. A title with
+no letters or digits uses just the number and extension.
+Keep a valid existing filename until the title changes.</p>
+<p>Preserve the original creation time and any UUID. Update
+<code>updated_at</code> in UTC, keep dependencies in the same project
+and avoid self-references. If you change the archive field,
+move the file to match the rule. Run <code>pegboard spec</code> for
+the exact naming limits and file rules.</p>
+<h3 id="find-and-correct-a-problem"><a href="#find-and-correct-a-problem">Find and correct a problem</a></h3>
+<p>Pegboard refreshes Issues as files change. A message above
+the list names the file and what needs attention. An issue
+with a usable ID, title and prerequisite list can still
+appear with a warning. Scanning leaves its text intact.</p>
+<p>Run <code>pegboard check</code> on the folder or pass a single issue
+path. Look for duplicate IDs, incorrect filenames, invalid
+choices, missing required content and dependency errors.
+If a link points outside the project, copy the file inside
+or attach it to the issue and update the link. Fix the named
+files and check again. Reopen the folder after adding or
+removing <code>fields</code>.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="command-line-and-agents">
+<h2 id="command-line-and-agents"><a href="#command-line-and-agents">Command line and agents</a></h2>
+<h3 id="open-a-document"><a href="#open-a-document">Open a document</a></h3>
+<p>Run <code>pegboard</code> alone to restore the session. Pass a folder,
+file, HTTP or HTTPS address, or <code>-</code> for standard input.
+GitHub file pages and gists open as raw Markdown rendered
+for reading. Web links resolve relative to the page. Piped
+documents use the current folder and open read-only.</p>
+<pre><code class="language-sh">pegboard photo-library/
+pegboard ROADMAP.md
+printf '# Report\n\nBoth photos survived.\n' | pegboard -
+</code></pre>
+<p>Use <code>--foreground</code> to keep the window attached to the terminal
+for logs. <code>pegboard --version</code> prints the installed version.
+Use <code>--help</code> after a command for its arguments. Inside the
+app, <strong>File → Help</strong> opens the tracker guide.</p>
+<h3 id="work-with-a-contributor-or-agent"><a href="#work-with-a-contributor-or-agent">Work with a contributor or agent</a></h3>
+<p>The starter project includes <code>AGENTS.md</code> for project rules,
+<code>pegboard.md</code> for the offline guide and <code>CLAUDE.md</code> for
+contributors who start there. Point a separate project's
+contributors to the tracker folder. Put field-specific
+directions on the field and writing guidance on the section.
+When Pegboard offers <strong>Update Guide</strong>, it replaces local
+edits to <code>pegboard.md</code> and preserves your <code>AGENTS.md</code>.</p>
+<p>A person or an agent can use the same commands. If you run
+an agent on a schedule, set that up in the agent's own
+scheduler. Ask it to check the current assignment and
+project instructions before taking work.</p>
+<ul>
+<li>
+<p><code>pegboard init FOLDER</code> starts a project. <code>pegboard agents</code>
+prints the bundled guide. Run <code>pegboard agents --refresh</code>
+in a project after upgrading to refresh <code>pegboard.md</code>.
+<code>pegboard spec</code> prints the file format reference.</p>
+</li>
+<li>
+<p><code>pegboard next --limit 5 --why</code> lists available work.
+Check the discussion and dependencies before taking an
+issue. Record the assignment and status in the issue.</p>
+</li>
+<li>
+<p><code>pegboard comment 2 "Both photos open." --author Jack</code>
+adds a comment to issue #2. Use <code>--folder PATH</code> from
+outside the tracker. Update the issue separately if its
+summary has changed.</p>
+</li>
+<li>
+<p><code>pegboard fmt --check FILE</code> checks layout. <code>pegboard fmt FILE</code> applies it. <code>pegboard check</code> validates the project.
+Check and format commands return 0 on success, 1 for
+outstanding problems and 2 if they could not run.</p>
+</li>
+<li>
+<p><code>pegboard sync</code> exchanges changes with the configured
+remote. Use <code>pegboard sync --remote ADDRESS</code> to connect
+a Git remote. Run sync before starting shared work and
+again when ready to share. An exchange returns 0 on success
+and 2 on failure. Even after a successful exchange, check
+<code>pegboard conflicts</code> or <code>pegboard conflicts --json</code> for
+decisions still pending.</p>
+</li>
+</ul>
+<h3 id="early-access"><a href="#early-access">Early Access</a></h3>
+<p>Early Access is free and temporary. Open <strong>File → License</strong>
+for license information. <code>pegboard status</code> checks the local
+license offline. Builds configured for automatic renewal
+look for a fresh license when one is missing, expired or
+within a day of expiry.</p>
+<p>For offline import, use <code>pegboard import-licence latest.json</code>
+with a signed license file. Where online activation is
+available, <code>pegboard activate</code> starts access and <code>pegboard renew</code>
+requests a new license. A project command that cannot run
+because of a license problem returns 3. Your Markdown files
+remain readable in other applications.</p>
+</section>
+      <p class="guide-top"><a href="#main">Back to the top ↑</a></p>
+    </article>
+  </main>
+  <footer class="shell site-footer">
+    <a class="brand" href="../"><img src="../icon.png" width="24" height="24" alt="">Pegboard</a>
+    <a href="https://github.com/gwn/pegboard/releases">GitHub Releases</a>
+  </footer>
+</body>
+</html>
