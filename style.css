@@ -145,8 +145,7 @@ p { margin: 0 0 1em; }
 }
 
 .hero-shot {
-  max-width: none;
-  margin: clamp(2rem, 5vw, 4rem) 0 0;
+  margin: clamp(2rem, 5vw, 4rem) auto 0;
 }
 
 .screenshot a {
