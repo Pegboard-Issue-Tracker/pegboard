@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why we work this way · Pegboard</title>
+  <meta name="description" content="The reasoning behind Pegboard’s starter template and how we keep delegated work understandable.">
+  <link rel="canonical" href="https://gwn.github.io/pegboard/manifesto/">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../"><img src="../icon.png" width="32" height="32" alt="">Pegboard</a>
+      <nav aria-label="Main navigation">
+        <a href="../manifesto/" aria-current="page">Manifesto</a>
+        <a href="../#downloads">Downloads</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <article class="shell manifesto article">
+      <header>
+        <p class="eyebrow">Manifesto</p>
+        <h1>Why we work this way</h1>
+      </header>
+<p>Pegboard has no workflow of its own. A new project can start
+from our template,
+which is how we work with our own agents. This page gives the
+reasons behind it. Take what is useful and change the rest.</p>
+<h2>What delegation takes away</h2>
+<p>One of the quiet advantages of doing the work yourself is that
+you are there for every decision.</p>
+<p>Pegboard grew out of experiments in giving AI agents more
+responsibility. Some agents settled questions directly with
+each other. Others reported to an agent that coordinated the
+work of a whole team. The better these arrangements worked,
+the harder it became for us to keep up.</p>
+<p>Every question the agents settled on their own saved us an
+interruption. It also took away a moment when we would have
+learned something about the project. The interruptions, it
+turned out, were how we had been keeping up.</p>
+<p>You can be the only person on a project and still find
+yourself asking, <em>When did we decide that?</em></p>
+<h2>Two answers we didn't want</h2>
+<p>The first is to stay in every loop. Approve each step and read
+each change. Then nothing moves faster than you can read, and
+the agents spend their time waiting for you.</p>
+<p>The second is to step out and judge by results. That works
+until a release is late, a decision has to be reversed or
+something breaks. Then you are in charge of a project you no
+longer know.</p>
+<p>We wanted to keep delegating. We needed a better way to catch
+up.</p>
+<h2>Access is not understanding</h2>
+<p>Keeping every conversation on file does not solve this. Making
+sense of one decision can mean piecing together a dozen
+messages across several chats, each dense with shorthand. A
+complete record of what the agents said can take longer to
+read than the work took to do. Much of it makes sense only to
+someone who already knows the history of the problem.</p>
+<p>A record tells you what was said. What you need to know is
+what was decided, and why.</p>
+<h2>Explaining the work is part of doing it</h2>
+<p>Software teams have long had to make their work understandable
+to someone who missed a meeting or joined months later. The
+practice worth carrying forward is to keep the explanation
+with the work itself.</p>
+<p>In our projects, whoever makes a decision, person or agent,
+explains it on the issue while the reasons are fresh. Agents
+can use whatever shorthand helps them work together. Part of
+their job is to turn that exchange into a plain account: what
+changed, who made the call and why, what else it affects, what
+was checked and what still needs a person.</p>
+<p>The rule we give every contributor is short. Whoever reads an
+issue has only the page.</p>
+<h2>The reader who wasn't there</h2>
+<p>That reader is often not a person. Every new agent session
+starts with no memory of the last one. The account written for
+you on Monday is the same one the next agent starts from on
+Tuesday. An issue can change hands a dozen times, and without
+the page every handover starts from a guess.</p>
+<p>So the explanation is not a tax that agents pay for the
+benefit of people. The work needs it in order to continue.</p>
+<p>It is not only about agents either. A teammate goes on leave
+halfway through a release. A volunteer takes over a project
+from its original author. You return to a side project after
+six months and wonder why you ruled out a solution that now
+seems obvious. In each case someone needs to understand a
+decision long after the conversation has ended. Sometimes that
+person is the one who made it.</p>
+<h2>What the template asks for</h2>
+<p>A person who has just lost a photo during an import can tell
+us what happened. They may have no idea how to fix it. That is
+enough to file the issue. Of the five sections, only the first
+needs an answer at that point.</p>
+<ul>
+<li>
+<p><strong>Problem.</strong> Who runs into the problem, what happens to them
+and why does it matter?</p>
+</li>
+<li>
+<p><strong>Proposed solution.</strong> What will change for them? Which
+choices still need an answer before we can go ahead?</p>
+</li>
+<li>
+<p><strong>Done when.</strong> What can a reviewer try, and what should
+happen? Each outcome gets a checkbox.</p>
+</li>
+<li>
+<p><strong>Where we stand.</strong> How far have we got and whose turn is it?</p>
+</li>
+<li>
+<p><strong>Decisions.</strong> Which choices still apply, who made them and
+why?</p>
+</li>
+</ul>
+<p>The last two start empty. Whoever reports a development writes
+a comment and updates either summary if it would now mislead
+the reader. If we reverse a decision, the discussion keeps
+the earlier choice and the reason we changed our minds. The
+page tells the next contributor which choice to follow.</p>
+<h2>Look as closely as you like</h2>
+<p>A project can grow far beyond what one person can hold in
+mind. The way the work is written down should respect that
+limit.</p>
+<p>Imagine coming back to find that a release is waiting on an
+installation check. You remember it passing yesterday. You
+open the issue and read this under <strong>Where we stand</strong>.</p>
+<blockquote>
+<p>Yesterday's package passed. This morning we added a missing
+notice and rebuilt the package. Claude and Codex agreed to
+run the check again so we test the exact file people will
+download. Once it passes, publishing is still your call.</p>
+</blockquote>
+<p>That might be all you came to find out. You can stop reading.</p>
+<p>Or you might want to know what changed between the two builds.
+The handoff comment names the commit that added the notice. Or
+you might doubt the check itself. The attached report says
+which file was tested and how.</p>
+<p>You should be able to follow each question all the way to the
+evidence, even when the people or agents who did the work are
+gone.</p>
+<h2>An account can be wrong</h2>
+<p>It can also be missing, or kinder to the work than the work
+deserves. We don't ask anyone to take it on trust. We ask that
+it be cheap to check.</p>
+<p>When the contributor ticks a box, they are saying that part
+is complete. Each time they ask for review, they post a
+comment naming the changes, what they checked and what they
+still need someone to try. They can attach a report if the
+evidence takes more space.</p>
+<p>The reviewer says what passed and clears the ticks on anything
+that failed. Sometimes the team needs approval of the first
+part before it can start the second. In that case, a successful
+review sends the issue back to the contributor. The owner
+closes the issue once all the work has been accepted.</p>
+<h2>What it costs</h2>
+<p>Writing all this down takes time, and with agents it takes
+tokens. For a personal to-do list it is far too much. That is
+why it is a template and not built into Pegboard. Start from a
+blank one if you want none of it.</p>
+<p>We think it pays for itself the first time an issue changes
+hands, or the first time you come back after a week away and
+are up to date in a few minutes.</p>
+<h2>Staying in charge</h2>
+<p>None of this is understanding for its own sake. We have
+projects to run, and we want to keep running them while we
+hand over more of the work.</p>
+<p>As more work happens without us in the room, we want to keep
+one freedom intact. We should be able to step away, come back
+and question any decision made on our behalf.</p>
+<p>The freedom to delegate a decision should always come with the
+freedom to question it later.</p>
+    </article>
+  </main>
+  <footer class="shell site-footer">
+    <a class="brand" href="../"><img src="../icon.png" width="24" height="24" alt="">Pegboard</a>
+    <a href="https://github.com/gwn/pegboard/releases">GitHub Releases</a>
+  </footer>
+</body>
+</html>
