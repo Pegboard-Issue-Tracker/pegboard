@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pegboard · Desktop issue tracker and Markdown reader</title>
-  <meta name="description" content="Stay in charge of your project. Pegboard is a desktop issue tracker and Markdown reader that works on your own files.">
+  <meta name="description" content="Track issues in plain Markdown on your computer. See what’s blocked, rank the next tasks and work offline or sync with Git or GitHub Issues.">
   <link rel="canonical" href="https://pegboard-issue-tracker.github.io/pegboard/">
   <link rel="icon" href="./icon.png" type="image/png">
   <link rel="stylesheet" href="./style.css">
@@ -13,11 +13,11 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="./"><img src="./icon.png" width="32" height="32" alt="">Pegboard</a>
+      <a class="brand" href="./" aria-label="Pegboard home"><img src="./icon.png" width="32" height="32" alt=""><span>Pegboard</span></a>
       <nav aria-label="Main navigation">
         <a href="./features/">Features</a>
         <a href="./manifesto/">Manifesto</a>
-        <a href="./#downloads">Downloads</a>
+        <a href="#downloads">Downloads</a>
       </nav>
     </div>
   </header>
@@ -25,188 +25,184 @@
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Stay in charge of your project.</h1>
-        <p>AI is here. Making software got easier. Managing it did not. Pegboard is a desktop issue tracker and Markdown reader that works with plain files on your computer. Use it on your own with a few Markdown files, or to keep track of work across a team of people and AI agents.</p>
-        <a class="button" href="#downloads">Early Access <span aria-hidden="true">↓</span></a>
+        <p>Pegboard is a desktop issue tracker and Markdown reader.
+        See what’s blocking a release, decide what comes next and
+        keep the reasons behind each decision in plain files on your computer.</p>
       </div>
       <figure class="hero-shot screenshot">
-        <a href="screenshots/issues-list.png"><img src="screenshots/issues-list.png" alt="Pegboard showing a ranked issue list for a photo library project, with a Risk to originals field" width="1080" height="450" fetchpriority="high"></a>
-        <figcaption>Pegboard showing a ranked issue list for a photo library project, with a Risk to originals field</figcaption>
+        <a href="screenshots/issues-list.png"><img src="screenshots/issues-list.png" alt="Nine Photo Library issues in rank order, with a Risk To Originals column and a breakdown by type, status and priority" width="1112" height="475" fetchpriority="high"></a>
+        <figcaption>Photo Library has nine open issues. Three are flagged as risks to original photos.</figcaption>
       </figure>
     </section>
     <div class="shell article">
       <div class="intro">
-<p>Keeping track of a large project was always hard. Companies
-with hundreds of people run heavy tools to do it. Now one
-person can put a hundred agents to work and face the same
-problem without the company.</p>
-<p>Visionaries say code will go away. Maybe. The project won't.
-Someone still has to know what is going on, what matters most
-and why a decision was made.</p>
-<p>We built Pegboard around one belief.</p>
-<p><strong>You should be able to understand any part of your project
-without having to follow all of it.</strong></p>
+        <p>You can work on your own or put a hundred AI agents to
+        work. Either way, you still need to know what’s changed
+        and which decisions need your attention.</p>
+        <p>We built Pegboard around one belief.</p>
+        <p><strong>You should be able to understand any part of your project
+        without having to follow all of it.</strong></p>
       </div>
       <section aria-labelledby="your-work">
         <h2 id="your-work">Your work</h2>
-<p>Being in charge means you can answer five questions without
-asking anyone.</p>
-<ul>
-<li>
-<p><strong>What is going on?</strong> The issue list shows every piece of
-work with the fields you chose. Filter it down to one
-release, one person or one kind of risk.</p>
-</li>
-<li>
-<p><strong>What comes next?</strong> <strong>Rank</strong> orders the work by rules you
-set. Work that other work is waiting on moves ahead. People
-and agents take the next issue from the same order.</p>
-</li>
-<li>
-<p><strong>What blocks what?</strong> <strong>Lanes</strong> draws the work as a graph of
-what depends on what. You can trace a late release back to
-the one issue holding it up.</p>
-</li>
-<li>
-<p><strong>Why did we decide that?</strong> Every issue is a page that stays
-with the work as it changes hands. The problem, the plan,
-the decisions and the evidence are in one place.</p>
-</li>
-<li>
-<p><strong>What needs me now?</strong> When someone needs your answer, they
-mention you in a comment. Your inbox gathers those mentions
-from the whole project.</p>
-</li>
-</ul>
-<figure class="screenshot"><a href="screenshots/lanes.png"><img src="screenshots/lanes.png" alt="Lanes showing what blocks the release, with statuses on cards and field statistics in the outline" width="1400" height="900" loading="lazy"></a><figcaption>Lanes showing what blocks the release, with statuses on cards and field statistics in the outline</figcaption></figure>
-<figure class="screenshot"><a href="screenshots/inbox.png"><img src="screenshots/inbox.png" alt="The inbox with two comments that mention the reader" width="1400" height="400" loading="lazy"></a><figcaption>The inbox with two comments that mention the reader</figcaption></figure>
-<p>Here is what such a page can tell you. Say you are building a
-photo library, and you come back on Monday to this update.</p>
-<blockquote>
-<p><strong>12 May.</strong> Two cameras gave different photos the same name.
-Importing the second photo erased the first.</p>
-<p>The agents working on imports and storage agreed to keep
-both photos and add a number to the second file's name.
-The attached report shows both photos after the fix.</p>
-<p>We still need your advice. If someone imports the exact
-same photo twice, should we keep a second copy?</p>
-</blockquote>
-<p>You can answer straight away. You can also open the report,
-look at the original files or challenge the decision to rename
-one of them. How closely you look is up to you.</p>
-<figure class="screenshot"><a href="screenshots/issue-page.png"><img src="screenshots/issue-page.png" alt="An issue page with its fields, plan, open question and decision" width="1400" height="1060" loading="lazy"></a><figcaption>An issue page with its fields, plan, open question and decision</figcaption></figure>
-<p>Being in charge also means you can change the answer. Reorder
-the work, reopen a decision or take an issue back.</p>
+        <p>Imagine you’re building a photo library. It’s Monday morning
+        and you need to decide whether it’s safe to ship.</p>
+        <ul>
+          <li><strong>What’s going on?</strong> Filter the issue table by
+          clicking a value in the outline. Pick <strong>Yes</strong> under
+          <strong>Risk To Originals</strong> to see the issues that could
+          cost someone a photo.</li>
+          <li><strong>What comes next?</strong> <a href="features/#rank-and-next-steps">Rank</a>
+          orders issues by your rules. A fix that five other issues
+          depend on can go first. People and agents see the same order.</li>
+          <li><strong>What’s holding up the release?</strong>
+          <a href="features/#dependencies-and-lanes">Lanes</a> draws the
+          dependencies. Follow the arrows back from the release to
+          find the work that needs to happen first.</li>
+        </ul>
+        <figure class="screenshot">
+          <a href="screenshots/lanes.png"><img src="screenshots/lanes.png" alt="Lane A shows seven connected issues with status and priority on each card. Issues 2, 3 and 6 block release 1.0." width="1096" height="551" loading="lazy"></a>
+          <figcaption>Both the camera fix and duplicate detection depend on the same change to file naming.</figcaption>
+        </figure>
+        <p><strong>What needs my attention?</strong> Your
+        <a href="features/#comments-and-inbox">Inbox</a> separates mentions,
+        new issues and other comments. Open a mention to go straight
+        to the question.</p>
+        <figure class="screenshot">
+          <a href="screenshots/inbox.png"><img src="screenshots/inbox.png" alt="Jack’s Inbox with two highlighted mentions about duplicate photos and thumbnail speed" width="944" height="452" loading="lazy"></a>
+          <figcaption>Jack has two requests for review. The first asks what to do with identical photos.</figcaption>
+        </figure>
+        <p><strong>Why did we decide that?</strong> Each issue keeps the
+        problem, proposed solution, review checklist and decisions
+        together. Here’s what happened with the two cameras.</p>
+        <blockquote>
+          <p>Two cameras saved different photos as <code>IMG_0001.JPG</code>.
+          Importing the second photo erased the first.</p>
+          <p>We now keep both photos and add a number to the second
+          filename. The attached report shows that both originals
+          survived the import.</p>
+          <p>One question remains. If someone imports the exact same
+          photo twice, should we keep a second copy?</p>
+        </blockquote>
+        <p>You can answer straight away. You can also open the report,
+        look at the original files or challenge the decision to rename
+        one of them. How closely you look is up to you.</p>
+        <figure class="screenshot">
+          <a href="screenshots/issue-page.png"><img src="screenshots/issue-page.png" alt="Issue 2 shows the import bug, a proposed filename, two checklist items, an open question and the decision to preserve originals" width="984" height="920" loading="lazy"></a>
+          <figcaption>The import report sits alongside the issue. One of the two checks is complete.</figcaption>
+        </figure>
       </section>
       <section aria-labelledby="your-files">
         <h2 id="your-files">Your files</h2>
-<p>A project is a folder on your computer. Each issue is one
-Markdown file, and its screenshots and reports sit beside it.
-Search them with your own tools, back them up or open them in
-another editor. If you ever leave Pegboard, there is nothing
-to export.</p>
-<p>Sometimes all you want is a good place to read. Open any
-Markdown file in Pegboard and follow the outline of a long
-proposal, explore a diagram or edit a section right where you
-are reading. There is no project to set up.</p>
-<p>You always work on your own files. Where they go from there is
-your choice.</p>
-<ul>
-<li>
-<p><strong>Nowhere.</strong> New projects start with sync turned off. You
-can keep the whole project on your computer and work
-offline.</p>
-</li>
-<li>
-<p><strong>A Git remote.</strong> Teammates work in their own copies, as
-fast as local files allow, and sync when they are ready.</p>
-</li>
-<li>
-<p><strong>The tracker people already use.</strong> In a project shared
-through Git, Pegboard's bridge can join like one more
-teammate. It keeps GitHub Issues up to date and brings back
-what people write there. You can also open any public GitHub
-repository to read its issues and discussions offline. That
-view is read-only.</p>
-</li>
-</ul>
-<p>The app is ours. The project is yours. Pegboard is proprietary,
-and during Early Access it needs a free licence. Your files need nothing. They open in any
-editor, with or without us.</p>
+        <p>A tracker lives in a folder on your computer. Each issue is
+        one Markdown file, and its screenshots and reports sit beside it.
+        Search the files with your own tools, back them up or open them
+        in another editor. If you ever leave Pegboard, there’s nothing to export.</p>
+        <p>Sometimes all you want is a good place to read. Open any
+        <a href="features/#reading-and-editing">Markdown file</a> to follow
+        the outline of a long proposal, explore a diagram or edit a
+        section where you’re reading. There’s no tracker to set up.</p>
+        <p>You choose where to share your work.</p>
+        <ul>
+          <li><strong>Local only.</strong> New trackers start with sync off.
+          Keep the whole tracker on your computer and work offline.</li>
+          <li><a href="features/#git-sync"><strong>Git</strong></a>. Share
+          the tracker folder, including notes, attachments and settings.
+          Each teammate works in a local copy and syncs when ready.</li>
+          <li><a href="features/#github-issues"><strong>GitHub Issues</strong></a>.
+          Connect directly from Pegboard. People can report bugs on
+          GitHub using a form built from your issue sections. Read
+          and reply in Pegboard, or download public issues to read
+          offline without signing in.</li>
+        </ul>
+        <p>The app is ours. The project is yours. Pegboard is proprietary
+        and requires a free license during Early Access. Your files
+        open in any editor, with or without us.</p>
       </section>
       <section aria-labelledby="your-agents">
         <h2 id="your-agents">Your agents</h2>
-<p>A teammate can be a person or an agent. Pegboard treats them
-the same way. Both read the same rules and change the same
-files.</p>
-<p>Pegboard doesn't launch or supervise agents, and it doesn't
-judge their work. You choose where they run, which models they
-use and how their sessions are managed. Pegboard keeps to the
-work and leaves the workers to the tools built for them.</p>
-<p>An assignment in Pegboard tells you who is responsible. Your
-agent tool tells you whether the agent is running. The issue
-tells you what it did.</p>
-<p>Connecting the two can be as small as a scheduled task. Every
-hour, an agent asks <code>pegboard next</code> for the work that nothing
-blocks, takes the highest-ranked issue assigned to it and
-follows the project's rules until the work is ready for
-review.</p>
-<p>Agents can use whatever shorthand helps them work together.
-What they leave on the issue should make sense to someone who
-wasn't there. Often that someone is the next agent, which
-starts with no memory of the last conversation.</p>
+        <p>A teammate can be a person or an agent. Both read the same
+        rules and change the same files. You choose where your agents
+        run, which models they use and how you manage their sessions.</p>
+        <p>An assignment in Pegboard tells you who is responsible.
+        Your agent tool tells you whether the agent is running.
+        The issue tells you what it did.</p>
+        <p>A scheduled task can connect the two. Every hour, an agent
+        asks <a href="features/#work-with-a-contributor-or-agent"><code>pegboard next</code></a>
+        for work that nothing blocks, takes the highest-ranked issue
+        assigned to it and follows your rules until the work is ready
+        for review.</p>
+        <p>Agents can use whatever shorthand helps them work together.
+        What they leave on the issue should make sense to someone who
+        wasn’t there. Often that someone is the next agent, starting
+        with no memory of the last conversation.</p>
       </section>
       <section aria-labelledby="your-rules">
         <h2 id="your-rules">Your rules</h2>
-<p>Pegboard has no workflow of its own. How your project works is
-written in <code>pegboard.yaml</code>, a plain text file kept with the
-project. It names the fields, the sections of an issue and how
-work is ranked.</p>
-<p>The same words reach people and agents. Say that before every
-release of your photo library, the first thing you ask is
-<em>Could anyone lose a photo?</em> Add a field called <strong>Risk to
-originals</strong> and write down what it means.</p>
-<blockquote>
-<p>Could this bug delete or overwrite an original photo?
-Choose <strong>Yes</strong>, <strong>No</strong> or <strong>Unknown</strong>. If you choose <strong>Yes</strong>,
-include the steps that put the photo at risk.</p>
-</blockquote>
-<p>A teammate reads that by hovering over the field. An agent
-reads it in the file before it starts. <code>pegboard check</code> tells
-either of them whether the project still follows its rules.</p>
-<p>New projects can start from our template. It is how we work
-with our own agents. You can start with just the problem.
-As work progresses, the issue shows the proposed solution,
-how to check it, where things stand and which decisions still
-apply. The discussion keeps the history. You can read
-<a href="manifesto/">why we work this way</a>. Then change the
-template, replace it or start from a blank one.</p>
-<p>A way of working is now a file, so it can be shared. This one
-is ours. We'd like to see yours.</p>
+        <p>You define your workflow in <code>pegboard.yaml</code>, a plain
+        text file kept with the tracker. It names the fields, the
+        sections of an issue and how work is ranked.</p>
+        <p>Before every release of your photo library, the first thing
+        you ask is <em>Could anyone lose a photo?</em> Add a
+        <a href="features/#add-a-field">field</a> called <strong>Risk To
+        Originals</strong> and write down what it means.</p>
+        <blockquote>
+          <p>Could this bug delete or overwrite an original photo?
+          Choose <strong>Yes</strong>, <strong>No</strong> or <strong>Unknown</strong>.
+          If you choose <strong>Yes</strong>, include the steps that put
+          the photo at risk.</p>
+        </blockquote>
+        <p>A teammate reads that by hovering over the field. An agent
+        reads it in the file before it starts. <code>pegboard check</code>
+        tells either of them whether the tracker follows its rules.</p>
+        <p>Our starter template lets you file an issue with just the
+        problem. As work progresses, add a proposed solution, a
+        checklist of outcomes, where things stand and which decisions
+        still apply. The discussion keeps the history.</p>
+        <p>Read <a href="manifesto/">why we work this way</a>, then
+        change the template, replace it or start with a blank one.</p>
       </section>
     </div>
     <section class="download shell" id="downloads" aria-labelledby="download-title">
-      <div>
-        <p class="eyebrow">Early Access</p>
-        <h2 id="download-title">Download Pegboard</h2>
-<p>Pegboard runs on Linux, Windows and macOS. Early Access is
-free, with no account and no card.</p>
-<p>Today the bridge works with GitHub Issues. GitLab Issues and
-Jira are planned.</p>
+      <p class="eyebrow">Free Early Access</p>
+      <h2 id="download-title">Download Pegboard</h2>
+      <p>No account or credit card required.</p>
+      <!-- Keep the same asset names on each release so these URLs always fetch the latest build. -->
+      <div class="platforms">
+        <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases/latest/download/pegboard-macos-arm64.tar.gz"
+           aria-label="Download Pegboard for macOS (Apple silicon, .tar.gz)">
+          <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+            <path d="M16.1 8c-.2-3.5 2.7-6.8 6.2-7-.1 3.5-2.8 6.8-6.2 7ZM24.5 17.1c0-2.6 1.3-4.7 3.4-6.1-1.6-2.2-3.8-3.3-6.3-3.3-2.4 0-4.2 1.5-5.6 1.5-1.5 0-3.3-1.4-5.3-1.4-4.1 0-7.8 3.4-7.8 9.1 0 5.6 4.6 13.6 8 13.6 1.9 0 2.8-1.3 5.4-1.3 2.5 0 3.2 1.3 5.3 1.3 2.8 0 5.6-4.9 6.9-7.8-2.5-1.1-4-3-4-5.6Z"/>
+          </svg>
+          <span>macOS<small>Apple silicon · .tar.gz</small></span>
+        </a>
+        <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases/latest/download/pegboard-windows-x86_64.zip"
+           aria-label="Download Pegboard for Windows (x86-64, .zip)">
+          <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+            <path d="M2 2h13v13H2zm15 0h13v13H17zM2 17h13v13H2zm15 0h13v13H17z"/>
+          </svg>
+          <span>Windows<small>x86-64 · .zip</small></span>
+        </a>
+        <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases/latest/download/pegboard-linux-x86_64.tar.gz"
+           aria-label="Download Pegboard for Linux (x86-64, .tar.gz)">
+          <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+            <path fill-rule="evenodd" d="M16 1c-4.7 0-7 3.3-7 8 0 4-5 7.2-5.3 13.2L2 24.5l-.5 3.2c-.1 1.1.5 1.6 1.7 1.8l6.1 1.2c2 .4 3.1-.2 3.9-1.6h5.6c.8 1.4 1.9 2 3.9 1.6l6.1-1.2c1.2-.2 1.8-.7 1.7-1.8l-.5-3.2-1.7-2.3C28 16 23 13 23 9c0-4.7-2.3-8-7-8Zm-3.6 11.7 3.6 2 3.6-2c2.2 2.2 4 5.4 4 9-2-1.5-3.1-.5-4.8 5a10 10 0 0 1-5.6 0c-1.7-5.5-2.8-6.5-4.8-5 0-3.6 1.8-6.8 4-9ZM11.7 8a1.8 2.5 0 1 1 3.6 0 1.8 2.5 0 1 1-3.6 0Zm5 0a1.8 2.5 0 1 1 3.6 0 1.8 2.5 0 1 1-3.6 0ZM13 11.3l3-1.4 3 1.4-3 1.7Z"/>
+            <circle cx="14" cy="8.4" r="1"/><circle cx="18" cy="8.4" r="1"/>
+          </svg>
+          <span>Linux<small>x86-64 · .tar.gz</small></span>
+        </a>
       </div>
-      <div class="download-status">
-        <p>Public builds will be posted on GitHub Releases.</p>
-        <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases" class="button">View releases <span aria-hidden="true">↗</span></a>
-      </div>
+      <p class="feedback">Found a bug? <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/issues">Visit our public issue tracker</a>.</p>
     </section>
     <div class="shell closing">
-<p>The freedom to delegate a decision should always come with the
-freedom to question it later.</p>
-<p><strong>Your work, your files, your agents, your rules.</strong></p>
+      <p>The freedom to delegate a decision should always come with the
+      freedom to question it later.</p>
+      <p><strong>Your work, your files, your agents, your rules.</strong></p>
     </div>
   </main>
   <footer class="shell site-footer">
     <a class="brand" href="./"><img src="./icon.png" width="24" height="24" alt="">Pegboard</a>
-    <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases">GitHub Releases</a>
+    <a href="mailto:hello@pegboard.example">hello@pegboard.example</a>
   </footer>
 </body>
 </html>

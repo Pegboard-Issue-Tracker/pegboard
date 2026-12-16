@@ -9,11 +9,11 @@
   <link rel="icon" href="../icon.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
 </head>
-<body>
+<body class="guide-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="../"><img src="../icon.png" width="32" height="32" alt="">Pegboard</a>
+      <a class="brand" href="../" aria-label="Pegboard home"><img src="../icon.png" width="32" height="32" alt=""><span>Pegboard</span></a>
       <nav aria-label="Main navigation">
         <a href="../features/" aria-current="page">Features</a>
         <a href="../manifesto/">Manifesto</a>
@@ -25,7 +25,7 @@
     <nav class="topics desktop-topics" aria-label="Guide topics">
 <p class="eyebrow">Getting started</p>
 <ul>
-<li><a href="#projects">Projects</a></li>
+<li><a href="#issue-trackers">Issue trackers</a></li>
 <li><a href="#issues">Issues</a></li>
 <li><a href="#fields-and-sections">Fields and sections</a></li>
 <li><a href="#filtering-and-sorting">Filtering and sorting</a></li>
@@ -40,9 +40,9 @@
 <li><a href="#attachments">Attachments</a></li>
 <li><a href="#notes-and-roadmap">Notes and roadmap</a></li>
 </ul>
-<p class="eyebrow">Project setup</p>
+<p class="eyebrow">Tracker setup</p>
 <ul>
-<li><a href="#project-settings">Project settings</a></li>
+<li><a href="#tracker-settings">Tracker settings</a></li>
 <li><a href="#custom-fields-and-sections">Custom fields and sections</a></li>
 <li><a href="#markdown-formatting">Markdown formatting</a></li>
 <li><a href="#git-sync">Git sync</a></li>
@@ -69,7 +69,7 @@ it depends on and decide when it's safe to ship.</p>
           <nav class="topics" aria-label="Guide topics">
 <p class="eyebrow">Getting started</p>
 <ul>
-<li><a href="#projects">Projects</a></li>
+<li><a href="#issue-trackers">Issue trackers</a></li>
 <li><a href="#issues">Issues</a></li>
 <li><a href="#fields-and-sections">Fields and sections</a></li>
 <li><a href="#filtering-and-sorting">Filtering and sorting</a></li>
@@ -84,9 +84,9 @@ it depends on and decide when it's safe to ship.</p>
 <li><a href="#attachments">Attachments</a></li>
 <li><a href="#notes-and-roadmap">Notes and roadmap</a></li>
 </ul>
-<p class="eyebrow">Project setup</p>
+<p class="eyebrow">Tracker setup</p>
 <ul>
-<li><a href="#project-settings">Project settings</a></li>
+<li><a href="#tracker-settings">Tracker settings</a></li>
 <li><a href="#custom-fields-and-sections">Custom fields and sections</a></li>
 <li><a href="#markdown-formatting">Markdown formatting</a></li>
 <li><a href="#git-sync">Git sync</a></li>
@@ -101,56 +101,56 @@ it depends on and decide when it's safe to ship.</p>
 </ul>
           </nav>
         </details>
-        <figure class="screenshot"><a href="../screenshots/issues-list.png"><img src="../screenshots/issues-list.png" alt="Nine Photo Library issues in rank order" width="1080" height="450" fetchpriority="high"></a></figure>
+        <figure class="screenshot"><a href="../screenshots/issues-list.png"><img src="../screenshots/issues-list.png" alt="Nine Photo Library issues ranked in the table with counts by type, status and priority in the outline" width="1112" height="475" fetchpriority="high"></a></figure>
       </header>
-<section aria-labelledby="projects">
-<h2 id="projects"><a href="#projects">Projects</a></h2>
-<p>Pegboard runs on Windows, macOS on Apple Silicon and Linux
-with X11 or Wayland. A project lives in a folder on your
-computer. You can work offline, open several projects side by
+<section aria-labelledby="issue-trackers">
+<h2 id="issue-trackers"><a id="projects" href="#issue-trackers">Issue trackers</a></h2>
+<p>Pegboard runs on macOS (Apple silicon), Windows and Linux
+with X11 or Wayland. A tracker lives in a folder on your
+computer. You can work offline, open several trackers side by
 side or use Pegboard to read a single Markdown file.</p>
 <h3 id="start-a-tracker"><a href="#start-a-tracker">Start a tracker</a></h3>
 <ol>
 <li>
-<p>Open <strong>File → New Project</strong> from the <strong>…</strong> menu at the
-right end of the tab bar. Choose a dedicated folder with
-any name you like. Pegboard looks in subfolders for issues
-too.</p>
+<p>Open <strong>File → New Issue Tracker</strong> from the <strong>…</strong> menu at the
+right end of the tab bar. Choose a dedicated folder, such as
+<code>issues/</code> inside your project. Pegboard saves files directly
+there and also looks in subfolders for issues.</p>
 </li>
 <li>
-<p>Name the project or leave the name blank to use the folder
-name. Keep <strong>Sync to</strong> set to <strong>Nowhere</strong> for local work.</p>
+<p>Enter a tracker name. Keep <strong>Sync destination</strong> set to <strong>Local
+only</strong> for local work.</p>
 </li>
 <li>
 <p>Start with the suggested fields and sections or choose
 <strong>Use Blank Template</strong> for a single required status field
 with <code>open</code> and <code>closed</code>. Use <strong>Restore Default Template</strong>
 to bring back the suggested setup before creating the
-project. When ready, choose <strong>Create Project</strong>.</p>
+tracker. When ready, choose <strong>Create Tracker</strong>.</p>
 </li>
 </ol>
 <p>You can also run <code>pegboard init photo-library</code>. It adds the
 starter settings, a local reference and contributor guides.
 Existing files stay in place.</p>
-<h3 id="open-an-existing-project"><a href="#open-an-existing-project">Open an existing project</a></h3>
-<p>Choose <strong>Open Project</strong> on the welcome screen or press
+<h3 id="open-an-existing-tracker"><a id="open-an-existing-project" href="#open-an-existing-tracker">Open an existing tracker</a></h3>
+<p>Choose <strong>Open Issue Tracker</strong> on the welcome screen or press
 <kbd>Ctrl+O</kbd> and select the folder containing <code>pegboard.yaml</code>.
-To download a project for the first time, use <strong>Join Shared
-Project</strong> for <a href="#git-sync">Git</a> or <a href="#github-issues">GitHub</a>.</p>
-<p>Pegboard remembers open projects, tabs, zoom and sidebar
+To download a tracker for the first time, use <strong>Join Shared
+Tracker</strong> for <a href="#git-sync">Git</a> or <a href="#github-issues">GitHub</a>.</p>
+<p>Pegboard remembers open trackers, tabs, zoom and sidebar
 state between sessions. On the welcome screen, <strong>×</strong> removes
-one recent project and <strong>Clear History</strong> clears the list.
+one recent tracker and <strong>Clear History</strong> clears the list.
 Your files and saved tabs stay where they are.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="issues">
 <h2 id="issues"><a href="#issues">Issues</a></h2>
-<p>The Issues tab shows one row per issue. Photo Library has
-nine open issues. The extra <strong>Risk To Originals</strong> column lets
-a reviewer spot work that could destroy a photo.</p>
+<p>Table view shows one row per issue. Photo
+Library has nine open issues. The custom <strong>Risk To Originals</strong>
+column lets a reviewer spot work that could destroy a photo.</p>
 <h3 id="file-a-problem"><a href="#file-a-problem">File a problem</a></h3>
-<p>Press <kbd>Ctrl+N</kbd> or click <strong>+</strong> in the Issues toolbar. The
-draft starts with your project's defaults and prompts. Give
+<p>Press <kbd>Ctrl+N</kbd> or click <strong>+</strong> next to the issue filter. The
+draft starts with your tracker's defaults and prompts. Give
 it a title such as “Second camera erases the first photo”.
 In <strong>Problem</strong>, describe the two cameras, the matching names
 and the missing picture. You can file it before you know the
@@ -163,13 +163,18 @@ file and keeps the number.</p>
 <p>Hover over a number or title for a preview. Click it, or select
 a row with <kbd>J</kbd> and <kbd>K</kbd> or the arrow keys and press <kbd>Enter</kbd>.
 Middle-click or Ctrl-click to open in the background. Drag
-column dividers to give a long title more room.</p>
-<p>Edit the fields at the top of an issue. Click the pencil
-beside a heading to write Markdown, then click it again to
-preview the result. Press <kbd>Ctrl+S</kbd> to save. You can keep
-typing in the same editor. Closing a tab with unsaved work
-gives you a chance to save it.</p>
-<figure class="screenshot"><a href="../screenshots/issue-page.png"><img src="../screenshots/issue-page.png" alt="An issue with its fields, description and outline" width="1400" height="1060" loading="lazy"></a></figure>
+column dividers to give a long title more room. In a narrow
+window, scroll the table sideways to see the other columns.
+The filter and outline stay in place.</p>
+<p>Edit fields at the top of the issue. Click the pencil beside
+a heading to write Markdown and click it again to preview.
+Use <strong>Add item</strong> in a checklist, drag its handle to move it
+and click the checkbox to mark it complete.</p>
+<p>Press <kbd>Ctrl+S</kbd> or click the disk at the bottom right to save.
+You can keep typing in the same editor. Save stays disabled
+until something changes. If you close the tab with unsaved
+work, Pegboard gives you a chance to save it.</p>
+<figure class="screenshot"><a href="../screenshots/issue-page.png"><img src="../screenshots/issue-page.png" alt="The camera issue with fields, a review checklist, an attached report and the latest comment in the outline" width="984" height="920" loading="lazy"></a></figure>
 <h3 id="update-the-list-directly"><a href="#update-the-list-directly">Update the list directly</a></h3>
 <p>Right-click a row or lane card and point to a field to
 choose a new value. <strong>A single change saves immediately.</strong></p>
@@ -180,8 +185,9 @@ several values, a mixed checkbox means only some selected
 issues have that value. Click it to add the value wherever
 it's missing. Press <kbd>Esc</kbd> to clear the selection.</p>
 <p><strong>Delete</strong> asks for confirmation and permanently removes the
-issue, its discussion and attachments. To keep that record,
-<a href="#archive">archive the issue</a>.</p>
+issue, its discussion and attachments. For a linked issue, check
+<a href="#delete-a-github-issue">what happens on GitHub</a>. To keep that
+record, <a href="#archive">archive the issue</a>.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="fields-and-sections">
@@ -190,7 +196,7 @@ issue, its discussion and attachments. To keep that record,
 <ul>
 <li>
 <p><strong>ID</strong> (<code>id</code>) is the issue number. It must be a unique
-whole number of zero or more within the project. Use the
+whole number of zero or more within the tracker. Use the
 number to refer to an issue even if the title changes.</p>
 </li>
 <li>
@@ -202,9 +208,10 @@ It appears in the list, on cards and in the filename.</p>
 Rank uses it to calculate age.</p>
 </li>
 <li>
-<p><strong>Updated</strong> (<code>updated_at</code>) is the last issue save, at or
-after creation. Adding a comment or an attachment alone
-leaves it unchanged. Both timestamps use UTC.</p>
+<p><strong>Updated</strong> (<code>updated_at</code>) is the last issue save, at or after
+creation. Adding a comment or an attachment alone leaves it
+unchanged. The files store both timestamps in UTC. The app
+displays them in local time.</p>
 </li>
 <li>
 <p><strong>Blocked By</strong> (<code>blocked_by</code>) lists other issues that have
@@ -218,12 +225,12 @@ supplies it when needed.</p>
 </li>
 </ul>
 <p>Pegboard calculates <strong>Blocks</strong> from the other issues'
-prerequisites and <strong>Rank</strong> from the project's ordering rules.
+prerequisites and <strong>Rank</strong> from the tracker's ordering rules.
 You never have to maintain the reverse links or renumber
 the list yourself.</p>
 <h3 id="the-six-starter-fields"><a href="#the-six-starter-fields">The six starter fields</a></h3>
-<p>You can replace any of these in <a href="#project-settings">Project
-Settings</a>. The screenshots show a project
+<p>You can replace any of these in <a href="#tracker-settings">Tracker
+Settings</a>. The screenshots show a tracker
 that has already changed some choices and added a field.</p>
 <ul>
 <li>
@@ -240,7 +247,7 @@ review. Return it to <code>wip</code> for more work. Once the owner
 accepts the outcomes, <code>closed</code> archives it.</p>
 </li>
 <li>
-<p><strong>Priority</strong> (<code>priority</code>) compares urgency within a project.
+<p><strong>Priority</strong> (<code>priority</code>) compares urgency within a tracker.
 Choose <code>low</code>, <code>mid</code>, <code>high</code> or <code>critical</code>. It starts at <code>mid</code>.</p>
 </li>
 <li>
@@ -260,7 +267,7 @@ assignment. You start the agent separately.</p>
 </li>
 </ul>
 <p>Type, domain and assignee start empty. Hover over a column
-heading, field label or section heading to read the project's
+heading, field label or section heading to read the tracker's
 descriptions and instructions.</p>
 <h3 id="the-five-starter-sections"><a href="#the-five-starter-sections">The five starter sections</a></h3>
 <ul>
@@ -294,6 +301,17 @@ the discussion, earlier decisions and review results.</p>
 </section>
 <section aria-labelledby="filtering-and-sorting">
 <h2 id="filtering-and-sorting"><a href="#filtering-and-sorting">Filtering and sorting</a></h2>
+<h3 id="choose-columns-in-the-outline"><a href="#choose-columns-in-the-outline">Choose columns in the outline</a></h3>
+<p>Press <kbd>Ctrl+Shift+O</kbd> or use the arrow beside the toolbar.
+Click a field heading or its checkbox to show or hide that
+column. Hide <strong>Domain</strong> and <strong>Milestone</strong> to give titles more
+room without changing any issue.</p>
+<p>Scroll past the custom fields to find <strong>ID</strong>, <strong>Created</strong>,
+<strong>Updated</strong>, <strong>Blocked By</strong> and <strong>Blocks</strong>. Both dates start
+hidden. The outline shows the most recent date among the
+matching issues even when its column is hidden. Dates use
+your local time zone. Pegboard remembers the column choices
+for this tracker on this device, including in Archive.</p>
 <h3 id="find-a-subset"><a href="#find-a-subset">Find a subset</a></h3>
 <p>Type into <strong>Filter issues</strong>. The counter shows matches over
 the total in the current view. A plain fragment searches
@@ -350,6 +368,11 @@ values. One leading minus excludes the whole list. Join
 different fields with <code>AND</code>. Quote values with spaces,
 punctuation or a literal leading minus.</p>
 <h3 id="filter-with-the-mouse"><a href="#filter-with-the-mouse">Filter with the mouse</a></h3>
+<p>In the outline, click <strong>critical</strong> under <strong>Priority</strong> to see
+the two issues that could overwrite photos during import.
+Click it again to remove the filter. The outline only lists
+values with matches. To bring a missing value back, change
+the filter in the toolbar or open the column menu.</p>
 <p>Right-click a column heading and tick values. <strong>All</strong> selects
 every choice. <strong>None</strong> clears that column's filter, including
 the restriction on issues with no value. If you leave out
@@ -359,6 +382,10 @@ columns are filtering the list.</p>
 <p>Ctrl-right-click a value in a row to add it to the filter or
 take it out. Ctrl-right-click the heading to clear that field.</p>
 <h3 id="sort-and-break-ties"><a href="#sort-and-break-ties">Sort and break ties</a></h3>
+<p>A saved sort takes precedence. Otherwise, the table starts
+in rank order when ranking is on. With ranking off, GitHub
+trackers start with the latest updates and other trackers
+start with the highest issue number.</p>
 <p>Click a heading to sort. Title and rank start in ascending
 order. Other columns start in descending order. Click again
 to reverse it. Middle-click a second heading to break ties, then
@@ -366,23 +393,23 @@ middle-click it again to reverse just that order. For example,
 sort by milestone and break ties by priority.</p>
 <p>The heavier arrow marks the main sort. Click the secondary
 heading to promote it. Ctrl-click a heading to remove its sort.
-Sorting the table leaves the project's rank rules intact.</p>
+Sorting the table leaves the tracker's rank rules intact.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="archive">
 <h2 id="archive"><a href="#archive">Archive</a></h2>
-<p>Click the archive box in the Issues toolbar to switch between
-open and archived work. Your filters follow you. Archive hides
-the field used to archive issues and ignores its filter, so
-you can keep <code>status:wip</code> ready for when you return.</p>
-<p>Under <strong>Project Settings → Fields</strong>, choose a single-choice
+<p>Click the archive box or press <kbd>Ctrl+Shift+A</kbd> to switch between
+open and archived work. Your filters follow you. Archive hides the
+field used to archive issues and ignores its filter, so you can
+keep <code>status:wip</code> ready for when you return.</p>
+<p>Under <strong>Tracker Settings → Fields</strong>, choose a single-choice
 field and the value that means finished. In the starter
-project the rule is <code>status: closed</code>. Saving an exact match
+tracker the rule is <code>status: closed</code>. Saving an exact match
 moves the file into <code>archive/</code>. This also applies to a new
 issue whose default matches the rule.</p>
 <p>To reopen an issue, change that value or clear it if the
 field is optional. Fill in any sections required for open
-issues and save. The file returns to the project root with
+issues and save. The file returns to the tracker root with
 its number, comments and attachments intact. Disabling the
 archive rule brings all archived issues back with their
 current field values.</p>
@@ -409,23 +436,27 @@ more depend on the issue indirectly.</p>
 </li>
 </ul>
 <h3 id="read-a-lane"><a href="#read-a-lane">Read a lane</a></h3>
-<p>Press <kbd>Ctrl+Shift+L</kbd> in Issues to switch between the table
+<p>Press <kbd>Ctrl+Shift+L</kbd> in the tracker to switch between the table
 and <strong>Lanes</strong>. Pegboard groups open issues connected by
 dependencies, even if they have different assignees or
 statuses. Pick a group from the lane selector. Each lane gets
 a letter. Where a field distinguishes one group from another,
 Pegboard suggests a name. Hover to see how it was chosen.
 <strong>Independent issues</strong> shows the remaining cards in a grid.</p>
-<figure class="screenshot"><a href="../screenshots/lanes.png"><img src="../screenshots/lanes.png" alt="Lane A with status on each card and field totals" width="1400" height="900" loading="lazy"></a></figure>
+<p>The counter shows how many active issues belong to this lane
+out of all active issues. The first custom field appears on
+cards by default. Use the outline checkboxes to choose what
+to show. Pegboard remembers your choices for each tracker.</p>
+<figure class="screenshot"><a href="../screenshots/lanes.png"><img src="../screenshots/lanes.png" alt="Lane A connects seven of the nine active issues. Each card shows status and priority." width="1096" height="551" loading="lazy"></a></figure>
 <p>Follow an arrow from the work that comes first to the work
 that waits for it. Release 1.0 (#7) needs the camera fix (#2),
 duplicate detection (#3) and faster thumbnails (#6). Both #2
 and #3 depend on #1. The release counts only once among the
 five issues downstream of #1.</p>
-<p>Use the archive box to include finished work for context.
-An archived card can appear in two lanes without joining
-them. From an individual issue, open <strong>Dependency graph</strong>
-in the outline to explore its connections.</p>
+<p>Use the archive box or <kbd>Ctrl+Shift+A</kbd> to show or hide finished
+work. An archived card can appear in two lanes without joining
+them. From an individual issue, choose <strong>Show in lane</strong> in the
+outline to explore its connections.</p>
 <h3 id="work-on-the-graph"><a href="#work-on-the-graph">Work on the graph</a></h3>
 <ul>
 <li>
@@ -447,29 +478,25 @@ to pan. Zoom with the wheel or <code>+</code> and <code>-</code>. Press <code>0<
 </section>
 <section aria-labelledby="statistics">
 <h2 id="statistics"><a href="#statistics">Statistics</a></h2>
-<p>Open the outline with <kbd>Ctrl+Shift+O</kbd>. In Issues the charts
-count only rows that match the current filters, including
-when you're in Archive. Filter by <code>domain:import</code> and look
-at <strong>Assignee</strong> to see who is working on import and how much
-work is still unassigned.</p>
-<p>In Lanes the charts count open issues in the selected lane.
-Photo Library has nine open issues but only seven in Lane A.
+<p>Open the outline with <kbd>Ctrl+Shift+O</kbd>. In the table, the bars
+count matching issues in the current view. Filter by
+<code>domain:import</code> and look at <strong>Assignee</strong> to see who is
+working on imports. <strong>Not set</strong> counts unassigned issues.</p>
+<p>In Lanes, the bars count active issues in the selected lane.
+Photo Library has nine active issues and seven in Lane A.
 The sharing link and dark theme have no dependencies.
 Showing archived cards leaves the lane totals unchanged.</p>
-<p>A pie chart gives each issue one place, including <strong>Not set</strong>
-for an empty field. A bar chart counts each selected value
-of a field that allows several. The seven issues in Lane A
-contribute four import, five storage and one sharing selection.
-Those add up to ten because one issue can affect several areas.</p>
-<p>Hover to highlight a value. In Lanes, tick <strong>Status</strong> or
-another field in the outline to show its value on the cards.</p>
+<p>Each bar shows the share of issues with that value. For a
+field that allows several choices, an issue can count toward
+more than one bar. The seven issues in Lane A contribute four
+import, five storage and one sharing selection.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="rank-and-next-steps">
 <h2 id="rank-and-next-steps"><a href="#rank-and-next-steps">Rank and next steps</a></h2>
-<p>Open <strong>Project Settings → Rank</strong>. Choose <strong>Simple</strong> to compare
+<p>Open <strong>Tracker Settings → Rank</strong>. Choose <strong>Simple</strong> to compare
 criteria in order or <strong>Weighted</strong> to add up points. Save the
-project and click the crown in Issues to put rank 1 first.
+tracker and click the crown in the table to put rank 1 first.
 <strong>Off</strong> removes the rules and the crown column.</p>
 <p>In either mode, open prerequisites come before the work
 that depends on them. Lower issue numbers break remaining
@@ -478,7 +505,7 @@ waits for A, remove the mistaken dependency to make ranking
 possible again.</p>
 <h3 id="simple-ranking"><a href="#simple-ranking">Simple ranking</a></h3>
 <p>Drag the most important criterion to the top. Each later
-criterion breaks a tie. The starter project uses this order.</p>
+criterion breaks a tie. The starter tracker uses this order.</p>
 <pre><code class="language-yaml">rank: [blocked_by, milestone, priority, blocks, status, age]
 </code></pre>
 <p>Fewer open prerequisites come first. Within that group,
@@ -504,7 +531,7 @@ and each full week since creation adds 1.</p>
   age: 1
 </code></pre>
 <h3 id="find-work-you-can-start"><a href="#find-work-you-can-start">Find work you can start</a></h3>
-<p>Run <code>pegboard next --why --limit 5</code> in the project folder.
+<p>Run <code>pegboard next --why --limit 5</code> in the tracker folder.
 It shows up to five available open issues and explains their
 order. With rank off, it uses issue number. It skips work
 with open or uncertain prerequisites and unresolved conflicts.
@@ -515,31 +542,46 @@ and assignee before starting. The command makes no changes.</p>
 <section aria-labelledby="comments-and-inbox">
 <h2 id="comments-and-inbox"><a href="#comments-and-inbox">Comments and inbox</a></h2>
 <h3 id="leave-a-comment"><a href="#leave-a-comment">Leave a comment</a></h3>
-<p>Set <strong>Project Settings → General → Your handle</strong> for this
-project on this device. A blank handle posts as <strong>Anonymous</strong>.
+<p>Set <strong>Tracker Settings → General → Your handle</strong> for this
+tracker on this device. A blank handle posts as <strong>Anonymous</strong>.
 Comment names are self-reported. Anyone can be mentioned,
 including someone outside the assignee list.</p>
-<p>Open <strong>Comments</strong> in a saved issue's outline, or press
-<kbd>Ctrl+C</kbd> while you're neither typing nor copying selected
-text. The count includes comments added outside the app.
-Write Markdown and choose <strong>Comment</strong> or press <kbd>Ctrl+Enter</kbd>.
-You can discuss archived issues too if you have write access.</p>
-<p>Comments form one conversation in time order. To ask for
-review, write “@Jack Both photos survived the import. Should
-we skip an exact duplicate?” Match the handle's case and
+<p>The discussion sits below the issue, newest comments first.
+Click <strong>Comments</strong> or the latest comment preview in the
+outline to jump there. <kbd>Ctrl+C</kbd> also takes you there when
+you’re neither typing nor copying a selection.</p>
+<p>Write a Markdown reply and choose <strong>Comment</strong> or press
+<kbd>Ctrl+Enter</kbd>. Saving the issue leaves your reply as a draft.
+You can comment on archived issues if you have write access.</p>
+<p>To ask for review, write “@Jack, should we keep a second copy
+if the photos are identical?” Match the handle’s case and
 quote a name with spaces, as in <code>@"Jack Smith"</code>. Email
 addresses, code and quoted Markdown passages do not send
 mentions.</p>
 <h3 id="catch-up"><a href="#catch-up">Catch up</a></h3>
-<p>Open the inbox tray on the project toolbar. <strong>Mentions</strong>
-collects unread comments addressed to your handle. <strong>All
-comments</strong> shows the other unread comments. Two mentions of
-you in one comment count once.</p>
-<figure class="screenshot"><a href="../screenshots/inbox.png"><img src="../screenshots/inbox.png" alt="Jack's two unread review requests" width="1400" height="400" loading="lazy"></a></figure>
-<p>Follow an entry to read the discussion, or choose <strong>Mark as
-read</strong>. Read status belongs to the device, project and handle.
-Marking a request as read leaves the team's files and the
-issue's review status unchanged.</p>
+<p>Click the tray or press <kbd>Ctrl+Shift+I</kbd> to open the active
+tracker’s Inbox. Three lists separate unread items.</p>
+<ul>
+<li>
+<p><strong>Mentions</strong> highlights your handle in comments. A comment
+that mentions you twice appears once.</p>
+</li>
+<li>
+<p><strong>New issues</strong> shows issues that arrive from outside the
+app after the first scan. It skips the existing backlog
+and issues you created in this copy of Pegboard.</p>
+</li>
+<li>
+<p><strong>Other comments</strong> collects the remaining unread replies.</p>
+</li>
+</ul>
+<figure class="screenshot"><a href="../screenshots/inbox.png"><img src="../screenshots/inbox.png" alt="Jack’s Inbox shows two highlighted mentions and a checkmark beside each comment" width="944" height="452" loading="lazy"></a></figure>
+<p>Open an entry to go to the issue or the exact comment.
+Use the single checkmark to mark one item as read without
+opening it. The double checkmark marks the current list as read.
+Read status belongs to the device, tracker and handle.</p>
+<p>Under <strong>Tracker Settings → General</strong>, turn desktop
+notifications for new Inbox items on or off for this tracker.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="attachments">
@@ -574,15 +616,15 @@ libmpv installed (client API 2).</p>
 </section>
 <section aria-labelledby="notes-and-roadmap">
 <h2 id="notes-and-roadmap"><a href="#notes-and-roadmap">Notes and roadmap</a></h2>
-<p>Open either from Issues or Lanes and press <kbd>Ctrl+S</kbd> to save.
-Both live at the top of the project and follow its Markdown
+<p>Open either from the table or Lanes and press <kbd>Ctrl+S</kbd> to save.
+Both live at the top of the tracker and follow its Markdown
 formatting rules. Git sync shares both files with the team.</p>
 <ul>
 <li>
-<p><strong>Project Notes</strong> opens with the notebook or <kbd>Ctrl+Shift+N</kbd>.
+<p><strong>Tracker Notes</strong> opens with the notebook or <kbd>Ctrl+Shift+N</kbd>.
 <code>NOTES.md</code> always opens for writing. Keep the two camera
 models, sample filenames and questions for your next call
-here. In a shared project, keep private material elsewhere.</p>
+here. In a shared tracker, keep private material elsewhere.</p>
 </li>
 <li>
 <p><strong>Roadmap</strong> opens with the folded map or <kbd>Ctrl+Shift+R</kbd>.
@@ -598,18 +640,19 @@ export issue. Roadmap prose has no effect on rank or which
 issues are available.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
-<section aria-labelledby="project-settings">
-<h2 id="project-settings"><a href="#project-settings">Project settings</a></h2>
-<p>Click the gear or press <kbd>Ctrl+Shift+S</kbd>. <strong>Save Project</strong>
+<section aria-labelledby="tracker-settings">
+<h2 id="tracker-settings"><a id="project-settings" href="#tracker-settings">Tracker settings</a></h2>
+<p>Click the gear or press <kbd>Ctrl+Shift+S</kbd>. <strong>Save Tracker</strong>
 or <kbd>Ctrl+S</kbd> checks the settings against existing issues.
 <strong>Edit File</strong> opens the highlighted <code>pegboard.yaml</code> in the
 same tab. Use <strong>Back to Form</strong> to continue with the controls.</p>
 <h3 id="where-to-change-a-setting"><a href="#where-to-change-a-setting">Where to change a setting</a></h3>
 <ul>
 <li>
-<p><strong>General</strong> shows the project folder, opens it in your
-file manager and links to the integration guide. Set the
-shared <code>project_name</code> and your local comment handle here.</p>
+<p><strong>General</strong> shows the tracker folder, opens it in your file
+manager and offers folder, linking and history advice beside
+<strong>Tracker folder</strong>. Set the shared <code>project_name</code>, your handle
+and desktop notifications here.</p>
 </li>
 <li>
 <p><strong>Fields</strong> controls the columns, choices, colors and
@@ -621,25 +664,29 @@ the field list.</p>
 under <code>sections</code>.</p>
 </li>
 <li>
-<p><strong>Agents</strong> edits project-wide instructions in <code>AGENTS.md</code>.
-Choose <strong>Read Pegboard MD</strong> for the local reference.</p>
+<p><strong>Agents</strong> edits instructions for the tracker in <code>AGENTS.md</code>.
+The standard <strong>Working on issues</strong> introduction stays in the
+file. The editor shows it if you customized it. Open the
+<strong>Agent Integration Guide</strong> to schedule work or the <strong>Pegboard
+spec</strong> to read the local reference.</p>
 </li>
 <li>
 <p><strong>Rank</strong> sets the <code>rank</code> rules for open issues.</p>
 </li>
 <li>
-<p><strong>Sync</strong> selects a <code>remote</code> and schedules exchanges.
-Omit it for a local project. Choose one target at a time.</p>
+<p><strong>Sync</strong> selects a <code>remote</code> and schedules exchanges. Choose one
+destination at a time. Select <strong>Local only</strong> to disconnect.</p>
 </li>
 <li>
 <p><strong>Format</strong> controls wrapping and blank lines under <code>format</code>.</p>
 </li>
 </ul>
+<figure class="screenshot"><a href="../screenshots/sync.png"><img src="../screenshots/sync.png" alt="The Sync tab offers Local only, Git and GitHub Issues, with Local only selected" width="944" height="560" loading="lazy"></a></figure>
 <p>The file starts with <code>version: 1</code>. Use the number 1 without
 quotes. Unknown top-level keys fail validation. A nonempty
 <code>fields</code> definition turns on issue tracking. Leave it out
 to use just the formatting rules for ordinary documents.</p>
-<h3 id="change-a-project-already-in-use"><a href="#change-a-project-already-in-use">Change a project already in use</a></h3>
+<h3 id="change-a-tracker-already-in-use"><a id="change-a-project-already-in-use" href="#change-a-tracker-already-in-use">Change a tracker already in use</a></h3>
 <p>Suppose you replace <code>domain: a</code> with <code>domain: import</code>.
 Rename the choice in <strong>Fields</strong>. If you edit the YAML and
 Pegboard asks whether a change is a rename or a deletion,
@@ -701,33 +748,37 @@ form can create a draft.</p>
 <code>closed_at</code>, <code>created</code>, <code>updated</code>, <code>closed</code>, <code>assigned_until</code>
 and <code>approved</code>.</p>
 <h3 id="design-the-issue-body"><a href="#design-the-issue-body">Design the issue body</a></h3>
-<p>Choose <strong>Sections → + Add Section</strong>. Give each section a
-name and arrange the headings in the order new issues should
-use. Photo Library uses <strong>Background</strong> and <strong>Plan</strong> and adds
-<strong>Open questions</strong> for choices a reviewer needs to make.</p>
+<p>Choose <strong>Sections → + Add Section</strong>. Give the section a name,
+then drag it into position. Use <strong>Description</strong> and
+<strong>Instructions</strong> to tell writers what belongs there.</p>
 <ul>
 <li>
-<p><strong>Description</strong> and <strong>Instructions</strong> have the same roles
-as on a field. For <strong>Open questions</strong>, you could ask the
-writer to give the options and recommend one.</p>
+<p><strong>Prose</strong> accepts Markdown, including subheadings and
+ordinary lists. <strong>Placeholder</strong> sets the initial Markdown
+in a draft.</p>
 </li>
 <li>
-<p><strong>Required</strong> means an open issue must have this heading
-and content. A blank section or an HTML comment alone
-won't do. Archived issues can omit required content.</p>
+<p><strong>Checklist</strong> (<code>type: checklist</code>) gives each item its own
+checkbox, pencil, drag handle and remove button. Use plain
+text on one line for the placeholder. Pegboard creates
+the first unchecked item for you.</p>
 </li>
 <li>
-<p><strong>Placeholder</strong> (<code>placeholder</code>) is Markdown copied into
-the draft. Replace it with the actual report. Required
-sections without a prompt start with “Add content here.”
-Optional ones start empty.</p>
+<p><strong>Required</strong> means an open issue must have the heading
+and some content. A required checklist needs at least one
+item. Unchecked items count. Archived issues may omit the
+content.</p>
 </li>
 </ul>
 <p>When sections are configured, each <code>#</code> heading must match
 a declared name exactly, including case, and occur at most
 once. This applies in Archive too. Use <code>##</code> through <code>######</code>
-for subheadings, including inside prompts.</p>
-<h3 id="a-small-working-project"><a href="#a-small-working-project">A small working project</a></h3>
+for subheadings in prose.</p>
+<p>Before converting prose to a checklist, give every task a
+<code>- [ ]</code> or <code>- [x]</code> marker. Fix any ordinary paragraphs or
+nested lists that Pegboard flags, including in archived
+issues. Switching back to prose keeps the tasks and ticks.</p>
+<h3 id="a-small-working-tracker"><a id="a-small-working-project" href="#a-small-working-tracker">A small working tracker</a></h3>
 <p>These two files make a separate example you can open in an
 empty folder. Save the first as <code>pegboard.yaml</code>. It combines
 a two-step workflow, an archive rule, a field for potential
@@ -759,8 +810,8 @@ sections:
     required: true
     placeholder: Describe what happened to the original.
   Done when:
-    placeholder: |
-      - [ ] Check the original after import.
+    type: checklist
+    placeholder: Check the original after import.
 </code></pre>
 <p>Save the second file as <code>1-second-camera-erases-the.md</code>.
 The opening block holds the values for this issue. Everything
@@ -789,7 +840,7 @@ Importing the second picture erased the first.
 </section>
 <section aria-labelledby="markdown-formatting">
 <h2 id="markdown-formatting"><a href="#markdown-formatting">Markdown formatting</a></h2>
-<p><strong>Project Settings → Format</strong> controls how Pegboard writes
+<p><strong>Tracker Settings → Format</strong> controls how Pegboard writes
 Markdown to disk. Each rule works independently. Here are
 the starter settings.</p>
 <pre><code class="language-yaml">format:
@@ -826,7 +877,7 @@ pegboard fmt ROADMAP.md NOTES.md
 pegboard fmt --width 72 guides/
 </code></pre>
 <p>The first command reports the first line out of form in each
-file without writing. The second applies the nearest project's
+file without writing. The second applies the nearest tracker's
 settings. The third overrides the width for this run. Folders
 are scanned recursively, skipping hidden folders, <code>node_modules</code>,
 <code>dist</code> and <code>target</code>.</p>
@@ -839,10 +890,10 @@ them alone.</p>
 <section aria-labelledby="git-sync">
 <h2 id="git-sync"><a href="#git-sync">Git sync</a></h2>
 <p>Use Git when several people or computers need the same
-Pegboard project, including custom settings, roadmap, notes,
+Pegboard tracker, including custom settings, roadmap, notes,
 comments and attachments. To follow issues that already live
 on GitHub, see <a href="#github-issues">GitHub Issues</a>.</p>
-<h3 id="connect-a-project"><a href="#connect-a-project">Connect a project</a></h3>
+<h3 id="connect-a-tracker"><a id="connect-a-project" href="#connect-a-tracker">Connect a tracker</a></h3>
 <p><strong>Check the destination and the entire repository before
 connecting.</strong> Git sync shares history, tracked files and
 new files outside the ignore rules. That can include files
@@ -851,16 +902,16 @@ private notes out of a tracker you plan to share publicly.
 Your Git host controls who can read and write the repository.</p>
 <ol>
 <li>
-<p>Install Git and give the tracker its own repository.
+<p>Give the tracker its own Git repository.
 Pegboard can initialize a standalone folder. If the
 tracker sits inside a code repository, ignore the tracker
 folder in its parent and initialize Git inside the tracker
 before connecting.</p>
 </li>
 <li>
-<p>For a new shared project, create an empty remote. In
-<strong>New Project</strong> or <strong>Project Settings → Sync</strong>, select
-<strong>Git remote</strong>. Enter its clone address.</p>
+<p>For a new shared tracker, create an empty remote. In
+<strong>New Issue Tracker</strong> or <strong>Tracker Settings → Sync</strong>, select
+<strong>Git</strong>. Enter its clone address.</p>
 </li>
 <li>
 <p>For HTTPS, leave the access fields empty to use configured
@@ -870,21 +921,23 @@ exchanges need access without an interactive prompt.</p>
 </li>
 <li>
 <p>Choose <strong>Connect and sync</strong>. Under <strong>Sharing</strong>, use
-<strong>Copy join instructions</strong> to give a teammate the project
+<strong>Copy join instructions</strong> to give a teammate the tracker
 name, clone address and steps. Grant access on the Git host.</p>
 </li>
 </ol>
 <h3 id="join-and-stay-current"><a href="#join-and-stay-current">Join and stay current</a></h3>
-<p>On another computer, choose <strong>File → Join Shared Project →
+<p>On another computer, choose <strong>File → Join Shared Tracker →
 Git remote</strong>. Enter the address, accept the suggested folder
-or choose an empty or new one, then select <strong>Join Project</strong>.
+or choose an empty or new one, then select <strong>Join Tracker</strong>.
 Each contributor uses their own Git access.</p>
-<p>Set <strong>Sync every</strong> in minutes for the active project. New
-schedules start at five minutes. Click <strong>Sync now</strong> on the
-Issues toolbar for an immediate exchange. Right-click for
-options, progress and review. <strong>Disconnect sync</strong> keeps the
-local project. Commits left pending after a failed exchange
-can still go out when you reconnect.</p>
+<p>Set <strong>Sync every</strong> in minutes for the active tracker. New
+schedules start at five minutes. Click <strong>Sync now</strong> or press
+<kbd>Ctrl+Shift+Y</kbd> for an immediate exchange. Hover over the sync
+button for progress and the last result. If the tracker
+reports a conflict, use <strong>Review changes</strong> in the banner.</p>
+<p>Choose <strong>Local only</strong> and save to disconnect. Local files and
+history stay in place. Pending commits can still go out when
+you reconnect.</p>
 <p>In YAML, <code>remote.git.every</code> sets the shared interval in
 seconds. The minimum is 5 and the default when omitted is 60.
 The address and automatic sync preference stay on each device.</p>
@@ -910,101 +963,166 @@ its name. Look for the local copy under a name such as
 <code>sample (recovered 1).png</code>.</p>
 </li>
 <li>
-<p><strong>Competing project settings.</strong> Sync pauses. Choose
+<p><strong>Competing tracker settings.</strong> Sync pauses. Choose
 <strong>Review changes → Show settings files</strong>. Compare
 <code>local.yaml</code> with <code>incoming.yaml</code>. Save the agreed settings
 beside them as <code>resolved.yaml</code> and run a manual sync to
 validate them against the merged issues.</p>
 </li>
 </ul>
-<p>For an unexpected change, right-click Sync and choose
-<strong>Review previous versions</strong>. Compare an issue with its state
-before the last incoming sync. <strong>Restore previous issue as a
-new edit</strong> lets you share the correction on the next sync.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="github-issues">
 <h2 id="github-issues"><a href="#github-issues">GitHub Issues</a></h2>
+<p>Work with GitHub Issues directly from the desktop. Each person
+uses a local folder and their own GitHub access. To read issues
+from a repository, <a href="#join-a-repository">join it</a>. To share a
+tracker you already have,
+<a href="#connect-an-existing-tracker">connect it</a>.</p>
 <h3 id="join-a-repository"><a href="#join-a-repository">Join a repository</a></h3>
-<p>Select <strong>File → Join Shared Project → GitHub Issues</strong>.
-Enter a GitHub repository URL or <code>owner/repository</code>. Choose
-a separate destination. For read-only access to public issues,
-select <strong>Join Project</strong> without signing in. Each
-person joins on their own device. GitHub holds the shared
-issues. This connection does not upload an existing local
-tracker's backlog.</p>
-<p>Recently updated open issues appear first. Leave the project
-active to download the remaining issues, closed work, comments
-and available attachments. Large projects can take several
-sessions. Open saved items offline. Right-click Sync for
-progress and lists of incomplete discussions. Use <strong>Sync now</strong>
-to retry missing comments.</p>
+<p>Choose <strong>Join Shared Tracker → GitHub Issues</strong> from Home or
+the File menu. Enter a repository URL or <code>owner/repository</code>
+and choose a new or empty folder. For a public repository,
+you can choose <strong>Join Tracker</strong> without signing in and read
+issues offline after they download.</p>
+<p>For a private repository or to contribute, choose <strong>Sign in
+with GitHub</strong>. Enter the code from Pegboard in your browser.
+If prompted, choose <strong>Grant repository access</strong> and select
+the repository on GitHub. An organization owner may need to
+approve the request. Choose <strong>Check again</strong> after approval,
+then select your access level and <strong>Join Tracker</strong>.</p>
+<p>Pegboard loads a shared field mapping if the owner has
+published one. Otherwise, it builds a tracker from GitHub’s
+fields. Recently updated open issues appear first as it
+downloads comments, closed issues, relationships and files.
+You can close Pegboard and resume later. Hover over <strong>Sync
+now</strong> for progress or press <kbd>Ctrl+Shift+Y</kbd> to retry.</p>
 <h3 id="choose-what-goes-back-to-github"><a href="#choose-what-goes-back-to-github">Choose what goes back to GitHub</a></h3>
-<p>In builds with <strong>Manage GitHub access</strong>, you can use your
-own account to join private repositories and contribute.
-Enter a personal access token for the repository when
-joining or under <strong>Project Settings → Sync → Manage GitHub
-access</strong>. Pegboard stores it in the operating system's
-credential store. Choose the access you need.</p>
+<p>Under <strong>Tracker Settings → Sync → Manage GitHub access</strong>,
+choose the access you need and select <strong>Apply access</strong>.</p>
 <ul>
 <li>
-<p><strong>Read only</strong> downloads a copy for browsing. The token
-needs read access to Issues.</p>
+<p><strong>Read only</strong> downloads issues, comments and available files.</p>
 </li>
 <li>
-<p><strong>Comments only</strong> adds replies under your GitHub account.
-Your token needs read and write access to Issues.</p>
+<p><strong>Comments only</strong> also sends replies under your GitHub account.</p>
 </li>
 <li>
-<p><strong>Two-way sync</strong> also sends new issues, edits, prerequisites
-and supported attachments. You can start with a repository
-that has no issues. GitHub checks the permissions of the
-account and token for each operation.</p>
+<p><strong>Two-way sync</strong> also sends new issues, edits, dependencies
+and supported attachments.</p>
 </li>
 </ul>
 <p><strong>Both the timer and Sync now send queued changes.</strong> Saving
 an issue in Pegboard, posting a comment or adding a file
-queues the change. Check the account and destination first.
-Editing a local file in another program does not queue a
-GitHub update. Review those changes and save in Pegboard.</p>
-<p>A new offline issue has a temporary number. When GitHub
-assigns its number, the discussion and files follow it.
-Changes to different fields can coexist. If two people
-change the same field, right-click Sync, open <strong>Sync options</strong>
-and compare the local draft with GitHub. Make the values
-agree on either side, then sync again.</p>
-<p>Use <strong>Sign in</strong> to replace an expired token. <strong>Sign out</strong>
-pauses sync and keeps downloads and pending work on disk.
-Sign in with the same account to resume. Use another folder
-for a different account.</p>
+queues eligible changes. If an agent or another editor changes
+a file on disk, review the edit and save it in Pegboard before
+sending it to GitHub.</p>
+<p>Changes to different fields can coexist. If two people change
+the same field, compare the local draft with GitHub. Make the
+values agree, then sync again. Signing out pauses sync and
+keeps pending work on disk. Sign in with the same account to
+resume. Use a separate folder for another account.</p>
+<h3 id="connect-an-existing-tracker"><a href="#connect-an-existing-tracker">Connect an existing tracker</a></h3>
+<p>A repository owner or an owner of its organization can share
+an existing tracker. This requires <strong>Two-way sync</strong> and write
+access to Issues and Contents. Start with an empty issue list
+or a repository whose issues Pegboard can match to yours.
+A matching title or number alone is insufficient.</p>
+<ol>
+<li>
+<p>In <strong>Tracker Settings → Sync</strong>, choose <strong>GitHub Issues</strong>.
+If you use Git sync, choose <strong>Local only</strong> and save first.
+Enter the repository and sign in with GitHub.</p>
+</li>
+<li>
+<p>Choose where each field goes. For example, map <strong>Priority</strong>
+to labels such as <code>priority:critical</code>, or map <strong>Assignee</strong>
+to GitHub logins. The archive rule controls which issues
+close. With <strong>Local only</strong> for a field, teammates share
+its definition and each keeps their own values.</p>
+</li>
+<li>
+<p>Choose <strong>Check repository and preview</strong>. Review the account,
+repository visibility, issues, field choices, proposed
+labels, milestones and any issue form. Cancel here to
+leave both sides unchanged.</p>
+</li>
+<li>
+<p>Choose <strong>Connect and sync</strong> to publish all saved issues,
+including drafts and the archive. Pegboard preserves local
+issue numbers and links them to GitHub’s permanent IDs.</p>
+</li>
+</ol>
+<p>The shared mapping and original discussion history go on the
+repository’s default branch. Repository readers can see these
+files. Pegboard displays original authors and dates without
+reposting old comments. Notes, the roadmap, agent instructions
+and ranking stay local.</p>
+<p>GitHub saves each step separately. If publication stops,
+keep the same folder and account, check the error and preview
+again. Use <strong>Resume publication and sync</strong> to continue.
+Disconnecting leaves published data on GitHub.</p>
+<h3 id="github-issue-forms"><a href="#github-issue-forms">GitHub issue forms</a></h3>
+<p>When the tracker has sections, Pegboard automatically includes
+a <strong>Pegboard issue</strong> form in the connection preview. Review the
+questions before publishing. You can omit optional questions.
+Required sections stay on the form. Omitting a question leaves
+existing issue content visible.</p>
+<p>Someone reporting the camera bug on GitHub can fill in
+<strong>Problem</strong>. The answer appears under the same heading in
+Pegboard. Keep the <code>pegboard:form</code> label and enter checklist
+answers as Markdown tasks, one per line. If sync flags a
+repeated heading or invalid checklist, correct it on GitHub
+and sync again.</p>
+<h3 id="review-a-shared-mapping-change"><a href="#review-a-shared-mapping-change">Review a shared mapping change</a></h3>
+<p>An owner can use <strong>Edit mapping</strong> to revise field translations
+or form questions. Preview the affected issues before applying
+changes. If GitHub sends a status with no translation, choose
+a local value under <strong>Incoming GitHub statuses</strong>.</p>
+<p>When the shared mapping changes, sync pauses on other devices.
+Save your edits. In <strong>Tracker Settings → Sync</strong>, choose
+<strong>Review mapping</strong> and <strong>Check repository and preview</strong>.
+Resolve any missing choices and choose <strong>Update preview</strong>.
+Use <strong>Update this copy</strong> to back up your tracker, apply the
+changes and resume sync. <strong>Keep paused</strong> leaves the folder
+as it is.</p>
 <h3 id="read-the-github-fields"><a href="#read-the-github-fields">Read the GitHub fields</a></h3>
-<p>GitHub supplies the choices and archive rule. The issue
-number and title identify the report. Open the link in the
-report to see the original discussion on GitHub.</p>
+<p>Without a shared mapping, the table uses GitHub issue numbers.
+New offline issues have temporary numbers until GitHub assigns
+them. Their comments and attachments follow them.</p>
 <ul>
 <li>
-<p><strong>State</strong> (<code>state</code>) is <code>open</code> or <code>closed</code>. Closed issues
-appear in Archive.</p>
+<p><strong>State</strong> is open or closed. Closed issues appear in Archive.
+<strong>Labels</strong> and <strong>Assignees</strong> can have several values. You
+can also see the milestone, issue type and status when
+available.</p>
 </li>
 <li>
-<p><strong>Labels</strong> (<code>labels</code>) are the repository's categories.
-<strong>Assignees</strong> (<code>assignees</code>) are GitHub logins. Both
-fields can contain several values.</p>
+<p><strong>Created</strong> and <strong>Updated</strong> show GitHub dates in local time.
+For a mapped tracker, the owner can choose whether to use
+GitHub’s update time, both dates or neither.</p>
 </li>
 <li>
-<p><strong>Milestone</strong> (<code>milestone</code>) is the GitHub milestone title.
-<strong>Updated (UTC)</strong> (<code>updated_at</code>) shows the update time.</p>
-</li>
-<li>
-<p><strong>Links</strong> (<code>links</code>) tells you how complete the dependency
-data is. <strong>Checked</strong> means both directions were checked.
-<strong>Check blockers</strong>, <strong>Check dependents</strong> and <strong>Check both</strong>
-identify missing information. A <code>?</code> for prerequisites means
-you cannot yet assume the issue is free to start. In Lanes,
-<strong>No loaded links</strong> can include issues whose dependencies
-have yet to arrive.</p>
+<p><strong>Links</strong> shows whether dependency information is complete.
+A <code>?</code> in the prerequisites column means the issue may still
+have blockers. In Lanes, <strong>No loaded links</strong> can include
+issues whose dependencies have yet to arrive.</p>
 </li>
 </ul>
+<h3 id="delete-a-github-issue"><a href="#delete-a-github-issue">Delete a GitHub issue</a></h3>
+<p>Close an issue to keep its record in Archive. With <strong>Two-way
+sync</strong> and deletion permission, you can right-click one issue
+and choose <strong>Delete</strong>. Verify the repository, number and title.
+<strong>Delete on GitHub</strong> permanently removes the issue and its
+discussion for everyone. Deleting a Markdown file on disk
+does not request deletion on GitHub.</p>
+<p>A verified owner can also remove the original dates and
+comments from the current shared history file. Earlier Git
+commits and uploaded attachments remain. <strong>Copy upload links</strong>
+lets you review those files separately.</p>
+<p>When GitHub confirms a deletion, sync removes a clean local
+copy. Pegboard keeps copies with unsent work or unresolved
+dependencies for review. Anonymous copies can miss deletions.</p>
 <h3 id="manage-the-local-copy"><a href="#manage-the-local-copy">Manage the local copy</a></h3>
 <p>Set the interval and per-file transfer limit under <strong>Sync</strong>.
 Under <code>remote.github_issues</code>, <code>repository</code> holds the lowercase
@@ -1012,7 +1130,7 @@ Under <code>remote.github_issues</code>, <code>repository</code> holds the lower
 same minimum and default as Git. <code>attachment_limit_mib</code> is
 a size per file in MiB. Zero skips new transfers and keeps
 files already saved.</p>
-<p>With two-way sync the maximum setting is 25, capped at
+<p>The maximum setting is 25, capped at
 25,000,000 bytes per file. Uploading images and videos needs
 push access. To send documents and archives such as PDFs and
 ZIPs, enable the <code>pegboard-attachments</code> branch option and
@@ -1022,46 +1140,46 @@ and sync to read it in Pegboard.</p>
 <p>You can change local settings and write notes and a roadmap.
 These documents stay local with a direct GitHub connection.
 To keep only what you've downloaded as an independent
-project, choose <strong>Nowhere</strong> and save. Use a different folder
+tracker, choose <strong>Local only</strong> and save. Use a different folder
 if you join the repository again.</p>
 <h3 id="connect-a-shared-tracker-through-the-github-bridge"><a href="#connect-a-shared-tracker-through-the-github-bridge">Connect a shared tracker through the GitHub bridge</a></h3>
 <p>The separate <code>pegboard-bridge</code> tool lets a team keep its own
 Pegboard template in Git and exchange issues in both directions
 with a GitHub repository. One trusted computer runs the
 bridge. Other contributors use ordinary Git sync.</p>
-<p><strong>Review the full project before enabling the bridge.</strong>
-Everyone who can read the destination repository can read
-the issues you send, including archived issues, sections,
-mapped fields, past and future comments and attachments.
-A private Git project can feed a public issue tracker.</p>
+<p><strong>Review the full tracker before enabling the bridge.</strong> Everyone
+who can read the destination repository can read the issues you
+send, including archived issues, sections, mapped fields, past and
+future comments and attachments. A tracker in a private Git
+repository can feed a public issue list.</p>
 <ol>
 <li>
-<p>Start with a dedicated Git project on the default branch.
+<p>Start with a dedicated Git tracker on the default branch.
 The bridge host needs unattended Git access. The operator
 sets up the GitHub App with issue write access and supplies
 the trusted service address and a pairing code. Use
-<code>pegboard-bridge PROJECT join ADDRESS</code> if the host needs
-to download its own copy of the Git project.</p>
+<code>pegboard-bridge TRACKER join ADDRESS</code> if the host needs
+to download its own copy of the Git tracker.</p>
 </li>
 <li>
-<p>Map every project field to a distinct GitHub field.
+<p>Map every tracker field to a distinct GitHub field.
 Titles, bodies, open or closed state and dependencies
 travel automatically. Use <code>state</code> for a two-choice archive
 field. For longer workflows use a status or another field
 and keep an archive rule.</p>
 </li>
 <li>
-<p>Supply the mapping to <code>pegboard-bridge PROJECT connect</code>
+<p>Supply the mapping to <code>pegboard-bridge TRACKER connect</code>
 with the repository name, <code>--mapping FILE</code> and <code>--full-sync</code>.
 Use <code>--service URL</code> for a service on another host.
 Pass the pairing code on standard input. Keep credentials
-outside the project. Run <code>pegboard-bridge PROJECT once</code>
+outside the tracker. Run <code>pegboard-bridge TRACKER once</code>
 for a real exchange and check both sides.</p>
 </li>
 <li>
-<p>Run <code>pegboard-bridge PROJECT</code> to exchange changes every
+<p>Run <code>pegboard-bridge TRACKER</code> to exchange changes every
 minute. Use <code>status</code>, <code>pause</code>, <code>resume</code> or <code>disconnect</code>
-after the project path to manage the pairing. Review new
+after the tracker path to manage the pairing. Review new
 mappings with <code>confirm-full-sync --mapping FILE</code>.</p>
 </li>
 </ol>
@@ -1077,7 +1195,7 @@ GitHub logins for <code>assignees</code>, names for <code>labels</code>, <code>t
 use <code>field:ID</code> for text, dates and single choices, <code>multi:ID</code>
 for multiple choices and <code>number:ID</code> for numbers.</p>
 <p>Incoming plain reports start in the first section. Required
-fields use project defaults. Comments sent through the app
+fields use tracker defaults. Comments sent through the app
 carry their authors' self-reported names. If the same field
 changed differently on both sides, reconcile it and retry.</p>
 <p>The bridge supports files up to 25 MB each. Images and videos
@@ -1090,7 +1208,7 @@ GitHub. Check what arrived before retrying.</p>
 <section aria-labelledby="reading-and-editing">
 <h2 id="reading-and-editing"><a href="#reading-and-editing">Reading and editing</a></h2>
 <p>Open a Markdown file directly, follow a link or drop a file
-onto an open project. You can use Pegboard as a reader without
+onto an open tracker. You can use Pegboard as a reader without
 creating an issue tracker.</p>
 <h3 id="documents-and-images"><a href="#documents-and-images">Documents and images</a></h3>
 <ul>
@@ -1175,7 +1293,7 @@ such as Chrome, Chromium, Edge or Brave. <strong>Print</strong>
 <li>
 <p><strong>Quick Open</strong> (<kbd>Ctrl+P</kbd> or the tab bar's <strong>+</strong>) shows
 recent files. Type a few letters of a filename across
-open projects, or begin with <code>#</code> to find a heading.
+open trackers, or begin with <code>#</code> to find a heading.
 Move with the arrows or <kbd>Ctrl+N</kbd> and <kbd>Ctrl+P</kbd>.
 <kbd>Enter</kbd> opens the result and <kbd>Esc</kbd> dismisses the palette.</p>
 </li>
@@ -1188,7 +1306,7 @@ the <a href="#filtering-and-sorting">list filter</a>.</p>
 </li>
 <li>
 <p><strong>Search in Folder</strong> (<kbd>Ctrl+Shift+F</kbd>) finds passages across
-the active project. Results show filenames, line numbers
+the active tracker. Results show filenames, line numbers
 and excerpts. Press <kbd>Enter</kbd> to jump to a match or
 <kbd>Ctrl+Enter</kbd> to open it in a new tab.</p>
 </li>
@@ -1201,7 +1319,7 @@ word</strong> (<kbd>Alt+W</kbd>) and <strong>Regular expression</strong> (<kbd>A
 Use <kbd>Home</kbd> and <kbd>End</kbd> for the ends of the document. In the
 issue list, paging with Space keeps the selected row.</p>
 <p>Jump between headings with <kbd>Ctrl+J</kbd> and <kbd>Ctrl+K</kbd> or
-<kbd>Ctrl+↓</kbd> and <kbd>Ctrl+↑</kbd>. Toggle the resizable outline with
+<kbd>Ctrl+↓</kbd> and <kbd>Ctrl+↑</kbd>. Toggle the outline with
 <kbd>Ctrl+Shift+O</kbd> and click a heading to go there. Fold a
 section with the arrow beside it or use <strong>Navigate</strong> to
 fold or unfold all sections.</p>
@@ -1220,8 +1338,11 @@ headings and footnotes. <strong>Linked from</strong> in the outline shows
 the documents that point here.</p>
 <h3 id="manage-tabs"><a href="#manage-tabs">Manage tabs</a></h3>
 <p>Drag a tab to reorder it. <kbd>Ctrl+Tab</kbd> moves forward,
-<kbd>Ctrl+Shift+Tab</kbd> goes back and <kbd>Ctrl+1</kbd> through <kbd>Ctrl+9</kbd>
-select tabs by position. Right-click a tab to close others,
+and <kbd>Ctrl+Shift+Tab</kbd> goes back. <kbd>Ctrl+1</kbd> through <kbd>Ctrl+8</kbd>
+select tabs by position. <kbd>Ctrl+9</kbd> selects the last tab.
+Press <kbd>Ctrl+Shift+T</kbd> repeatedly to reopen the last ten tabs
+closed in this session, most recent first.
+Right-click a tab to close others,
 copy a path or file URI, reveal the file in its folder or
 open it with the system app. Middle-click or press <kbd>Ctrl+W</kbd>
 to close a tab. <kbd>Ctrl+Q</kbd> quits.</p>
@@ -1231,24 +1352,24 @@ to close a tab. <kbd>Ctrl+Q</kbd> quits.</p>
 <h2 id="files-and-validation"><a href="#files-and-validation">Files and validation</a></h2>
 <h3 id="what-belongs-in-the-folder"><a href="#what-belongs-in-the-folder">What belongs in the folder</a></h3>
 <p>When <code>fields</code> is present, Pegboard treats Markdown files
-under the project root as issues, including in subfolders.
+under the tracker root as issues, including in subfolders.
 It skips symbolic links and hidden directories. These files
 and locations have special roles.</p>
 <ul>
 <li>
-<p><code>pegboard.yaml</code> holds project settings. <code>AGENTS.md</code>,
+<p><code>pegboard.yaml</code> holds tracker settings. <code>AGENTS.md</code>,
 <code>CLAUDE.md</code>, <code>pegboard.md</code> and <code>README.md</code> are excluded
 from the issue list at any depth.</p>
 </li>
 <li>
 <p><code>ROADMAP.md</code>, <code>NOTES.md</code>, <code>attachments/</code> and the old
-<code>roadmap/</code> directory are excluded at the project root.</p>
+<code>roadmap/</code> directory are excluded at the tracker root.</p>
 </li>
 <li>
 <p>Open issues normally sit at the root. Archived ones live
 in <code>archive/</code>. Write UTF-8 Markdown with LF line endings
 and no byte-order mark. Start with YAML between two <code>---</code>
-lines as in the <a href="#a-small-working-project">example</a>.</p>
+lines as in the <a href="#a-small-working-tracker">example</a>.</p>
 </li>
 <li>
 <p><code>comments/2/</code> holds one JSON file per comment on issue #2.
@@ -1271,7 +1392,7 @@ issue #7 “Release 1.0” uses <code>7-release-1-0.md</code>. A title with
 no letters or digits uses just the number and extension.
 Keep a valid existing filename until the title changes.</p>
 <p>Preserve the original creation time and any UUID. Update
-<code>updated_at</code> in UTC, keep dependencies in the same project
+<code>updated_at</code> in UTC, keep dependencies in the same tracker
 and avoid self-references. If you change the archive field,
 move the file to match the rule. Run <code>pegboard spec</code> for
 the exact naming limits and file rules.</p>
@@ -1283,7 +1404,7 @@ appear with a warning. Scanning leaves its text intact.</p>
 <p>Run <code>pegboard check</code> on the folder or pass a single issue
 path. Look for duplicate IDs, incorrect filenames, invalid
 choices, missing required content and dependency errors.
-If a link points outside the project, copy the file inside
+If a link points outside the tracker, copy the file inside
 or attach it to the issue and update the link. Fix the named
 files and check again. Reopen the folder after adding or
 removing <code>fields</code>.</p>
@@ -1306,22 +1427,23 @@ for logs. <code>pegboard --version</code> prints the installed version.
 Use <code>--help</code> after a command for its arguments. Inside the
 app, <strong>File → Help</strong> opens the tracker guide.</p>
 <h3 id="work-with-a-contributor-or-agent"><a href="#work-with-a-contributor-or-agent">Work with a contributor or agent</a></h3>
-<p>The starter project includes <code>AGENTS.md</code> for project rules,
+<p>The starter tracker includes <code>AGENTS.md</code> for tracker rules,
 <code>pegboard.md</code> for the offline guide and <code>CLAUDE.md</code> for
 contributors who start there. Point a separate project's
 contributors to the tracker folder. Put field-specific
 directions on the field and writing guidance on the section.
-When Pegboard offers <strong>Update Guide</strong>, it replaces local
-edits to <code>pegboard.md</code> and preserves your <code>AGENTS.md</code>.</p>
+Opening a tracker automatically refreshes the generated
+<code>pegboard.md</code>, replacing local edits. Your <code>AGENTS.md</code> and
+files without the generated marker stay unchanged.</p>
 <p>A person or an agent can use the same commands. If you run
 an agent on a schedule, set that up in the agent's own
 scheduler. Ask it to check the current assignment and
-project instructions before taking work.</p>
+tracker instructions before taking work.</p>
 <ul>
 <li>
-<p><code>pegboard init FOLDER</code> starts a project. <code>pegboard agents</code>
-prints the bundled guide. Run <code>pegboard agents --refresh</code>
-in a project after upgrading to refresh <code>pegboard.md</code>.
+<p><code>pegboard init FOLDER</code> starts a tracker. <code>pegboard agents</code>
+prints the bundled guide. Use <code>pegboard agents --refresh</code>
+to create a missing <code>pegboard.md</code> or update it manually.
 <code>pegboard spec</code> prints the file format reference.</p>
 </li>
 <li>
@@ -1336,7 +1458,7 @@ outside the tracker. Update the issue separately if its
 summary has changed.</p>
 </li>
 <li>
-<p><code>pegboard fmt --check FILE</code> checks layout. <code>pegboard fmt FILE</code> applies it. <code>pegboard check</code> validates the project.
+<p><code>pegboard fmt --check FILE</code> checks layout. <code>pegboard fmt FILE</code> applies it. <code>pegboard check</code> validates the tracker.
 Check and format commands return 0 on success, 1 for
 outstanding problems and 2 if they could not run.</p>
 </li>
@@ -1352,23 +1474,23 @@ decisions still pending.</p>
 </ul>
 <h3 id="early-access"><a href="#early-access">Early Access</a></h3>
 <p>Early Access is free and temporary. Open <strong>File → License</strong>
-for license information. <code>pegboard status</code> checks the local
-license offline. Builds configured for automatic renewal
+to check the expiration date, or run <code>pegboard status</code>
+offline. Builds configured for automatic renewal
 look for a fresh license when one is missing, expired or
 within a day of expiry.</p>
-<p>For offline import, use <code>pegboard import-licence latest.json</code>
-with a signed license file. Where online activation is
-available, <code>pegboard activate</code> starts access and <code>pegboard renew</code>
-requests a new license. A project command that cannot run
-because of a license problem returns 3. Your Markdown files
-remain readable in other applications.</p>
+<p>If renewal fails, use <strong>Import license</strong> on the lock screen
+or run <code>pegboard import-licence early-access-license.json</code>
+with a <a href="../license/early-access-license.json" download>signed license file</a>. A tracker command that cannot run because
+of a license problem returns 3. Your Markdown files remain
+readable in other applications.</p>
 </section>
       <p class="guide-top"><a href="#main">Back to the top ↑</a></p>
     </article>
   </main>
   <footer class="shell site-footer">
     <a class="brand" href="../"><img src="../icon.png" width="24" height="24" alt="">Pegboard</a>
-    <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases">GitHub Releases</a>
+    <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/issues">Issue tracker</a>
+    <a href="mailto:hello@pegboard.example">hello@pegboard.example</a>
   </footer>
 </body>
 </html>
