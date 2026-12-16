@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Features · Pegboard</title>
-  <meta name="description" content="A practical guide to Pegboard. Track issues, plan work in lanes, customize fields and sections, sync with Git or GitHub, and work with Markdown.">
+  <meta name="description" content="A practical guide to Pegboard. Track issues, plan work in lanes, customize fields and sections, sync with Git or GitHub, and set up AI agents.">
   <link rel="canonical" href="https://pegboard-issue-tracker.github.io/pegboard/features/">
   <link rel="icon" href="../icon.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
@@ -47,13 +47,14 @@
 <li><a href="#markdown-formatting">Markdown formatting</a></li>
 <li><a href="#git-sync">Git sync</a></li>
 <li><a href="#github-issues">GitHub Issues</a></li>
+<li><a href="#agent-integration-guide">Agent Integration Guide</a></li>
 </ul>
 <p class="eyebrow">Tools and reference</p>
 <ul>
 <li><a href="#reading-and-editing">Reading and editing</a></li>
 <li><a href="#search-and-navigation">Search and navigation</a></li>
 <li><a href="#files-and-validation">Files and validation</a></li>
-<li><a href="#command-line-and-agents">Command line and agents</a></li>
+<li><a href="#command-line-and-agents">Command line</a></li>
 </ul>
     </nav>
     <article class="guide-body">
@@ -65,7 +66,7 @@ the second photo erases the first. Follow that bug through the
 Photo Library project to see how to file an issue, trace what
 it depends on and decide when it's safe to ship.</p>
         <details class="mobile-topics" id="topics">
-          <summary>Browse all 20 topics</summary>
+          <summary>Browse all 21 topics</summary>
           <nav class="topics" aria-label="Guide topics">
 <p class="eyebrow">Getting started</p>
 <ul>
@@ -91,13 +92,14 @@ it depends on and decide when it's safe to ship.</p>
 <li><a href="#markdown-formatting">Markdown formatting</a></li>
 <li><a href="#git-sync">Git sync</a></li>
 <li><a href="#github-issues">GitHub Issues</a></li>
+<li><a href="#agent-integration-guide">Agent Integration Guide</a></li>
 </ul>
 <p class="eyebrow">Tools and reference</p>
 <ul>
 <li><a href="#reading-and-editing">Reading and editing</a></li>
 <li><a href="#search-and-navigation">Search and navigation</a></li>
 <li><a href="#files-and-validation">Files and validation</a></li>
-<li><a href="#command-line-and-agents">Command line and agents</a></li>
+<li><a href="#command-line-and-agents">Command line</a></li>
 </ul>
           </nav>
         </details>
@@ -130,7 +132,7 @@ tracker. When ready, choose <strong>Create Tracker</strong>.</p>
 </li>
 </ol>
 <p>You can also run <code>pegboard init photo-library</code>. It adds the
-starter settings, a local reference and contributor guides.
+starter settings, the Pegboard spec and <a href="#agent-integration-guide">agent instructions</a>.
 Existing files stay in place.</p>
 <h3 id="open-an-existing-tracker"><a id="open-an-existing-project" href="#open-an-existing-tracker">Open an existing tracker</a></h3>
 <p>Choose <strong>Open Issue Tracker</strong> on the welcome screen or press
@@ -575,7 +577,7 @@ and issues you created in this copy of Pegboard.</p>
 <p><strong>Other comments</strong> collects the remaining unread replies.</p>
 </li>
 </ul>
-<figure class="screenshot"><a href="../screenshots/inbox.png"><img src="../screenshots/inbox.png" alt="Jack’s Inbox shows two highlighted mentions and a checkmark beside each comment" width="944" height="452" loading="lazy"></a></figure>
+<figure class="screenshot"><a href="../screenshots/inbox.png"><img src="../screenshots/inbox.png" alt="Jack’s Inbox shows three mentions from Jane, Codex and Claude, with a checkmark beside each comment" width="944" height="568" loading="lazy"></a></figure>
 <p>Open an entry to go to the issue or the exact comment.
 Use the single checkmark to mark one item as read without
 opening it. The double checkmark marks the current list as read.
@@ -664,11 +666,12 @@ the field list.</p>
 under <code>sections</code>.</p>
 </li>
 <li>
-<p><strong>Agents</strong> edits instructions for the tracker in <code>AGENTS.md</code>.
-The standard <strong>Working on issues</strong> introduction stays in the
-file. The editor shows it if you customized it. Open the
-<strong>Agent Integration Guide</strong> to schedule work or the <strong>Pegboard
-spec</strong> to read the local reference.</p>
+<p><strong>Agents</strong> lets you edit <code>user-instructions.md</code>.
+Choose <strong>Open in New Tab</strong> for a Markdown editor with an
+outline. Under <strong>Optional reading</strong>, open the
+<a href="#agent-integration-guide">Agent Integration Guide</a>
+for a scheduling example or the <strong>Pegboard spec</strong> for the
+read-only reference.</p>
 </li>
 <li>
 <p><strong>Rank</strong> sets the <code>rank</code> rules for open issues.</p>
@@ -1205,6 +1208,105 @@ An exchange can stop after earlier changes have reached
 GitHub. Check what arrived before retrying.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
+<section aria-labelledby="agent-integration-guide">
+<h2 id="agent-integration-guide"><a href="#agent-integration-guide">Agent Integration Guide</a></h2>
+<p>You can give an agent one issue or ask it to check for work
+on a schedule. You run the agent in the tool you already use.
+An agent on your computer can work directly in your tracker
+folder without a GitHub account.</p>
+<h3 id="give-an-agent-one-issue"><a href="#give-an-agent-one-issue">Give an agent one issue</a></h3>
+<ol>
+<li>
+<p>In <strong>Tracker Settings → Agents</strong>, write the instructions
+that apply to every issue. Change or remove any starter text.
+For example, “Before asking for review, explain what changed,
+what you checked and which decisions still need a person.”</p>
+</li>
+<li>
+<p>Choose <strong>Save Tracker</strong>. Pegboard saves those instructions
+in <code>user-instructions.md</code>. Use <strong>Fields</strong> and <strong>Sections</strong>
+for rules that apply to a particular field or heading.</p>
+</li>
+<li>
+<p>Give your agent access to the tracker folder and any project
+files it needs. Tell it which name to use, which issue to open
+and what to do. Here’s how Jack could ask for a review in
+Photo Library.</p>
+<blockquote>
+<p>Use the name codex. Follow the tracker instructions and
+review issue #2. Check whether both photos survive the import.
+Report what you tried and mention @Jack if you need a decision.</p>
+</blockquote>
+</li>
+</ol>
+<p>Open the issue to see the result. If the agent mentioned you,
+the comment also appears in your <a href="#comments-and-inbox">Inbox</a>.</p>
+<h3 id="agent-instruction-files"><a href="#agent-instruction-files">Where to put your instructions</a></h3>
+<p>The tracker’s <code>AGENTS.md</code> contains the read-only Pegboard
+spec. It tells agents to read <code>pegboard.yaml</code> first, then
+<code>user-instructions.md</code> beside it, and consult the parts
+of the spec that apply to the task. <code>CLAUDE.md</code> imports
+<code>AGENTS.md</code>.</p>
+<p>Pegboard refreshes the generated spec when you open the
+tracker. Keep your rules in <code>user-instructions.md</code> so they
+survive updates. In an existing tracker, <strong>Save</strong> in the
+Markdown tab saves just those instructions. <strong>Save Tracker</strong>
+also saves your other settings.</p>
+<p>If agents start in a separate project folder, link to the
+tracker from the project’s own <code>AGENTS.md</code>. In
+<strong>Tracker Settings → General</strong>, click the information button
+beside <strong>Tracker folder</strong>. Choose <strong>Copy example</strong> and adjust
+the path to your tracker. Point all local sessions at the
+same folder.</p>
+<h3 id="schedule-an-agent"><a href="#schedule-an-agent">Let an agent pick up work on a schedule</a></h3>
+<p>Use your agent’s scheduler to check for work, say once an
+hour. Give the local or cloud runner access to the tracker,
+the <code>pegboard</code> command and the project files it needs.
+Tell it which contributor name to use.</p>
+<p><a href="#find-work-you-can-start"><code>pegboard next</code></a>
+lists open issues with no unfinished prerequisites, skipping
+disputed issues. It uses rank order, or ascending issue number
+when ranking is off. Add <code>--why</code> to see the reasons.
+The command leaves the tracker unchanged. Two agents can see
+the same list, so avoid overlapping runs that could pick up
+the same issue.</p>
+<p>The starter template uses <code>new</code> for work ready to start.
+Adapt this prompt to your tracker’s fields and rules.</p>
+<pre class="agent-prompt"><code>Read and follow the tracker's AGENTS.md and any instructions
+in the linked project's AGENTS.md. Run pegboard next --limit 20
+in the tracker folder. If it fails, report the error and stop.
+
+Check the issue files in the order listed. Skip issues assigned
+to someone else. Choose the first issue with status: new that
+the tracker allows you to start. If none qualify, stop without
+changes.
+
+Read the issue and its discussion. Check that it still qualifies,
+then follow the tracker's steps for starting work. Work on this
+issue only. If a decision blocks you, record the question and
+stop. Otherwise report the result and request review as directed.</code></pre>
+<p>If your tracker has an <code>assignee</code> field, you can restrict
+the agent to issues assigned to it. Add this line and replace
+<code>codex</code> with the agent’s name in your tracker.</p>
+<pre class="agent-prompt"><code>Only consider issues with assignee: codex. Skip unassigned issues.</code></pre>
+<p>The limit applies before the agent checks status and
+assignment. If the first eligible issue is 21st, the agent
+will miss it. Remove <code>--limit 20</code> to search the entire list.</p>
+<h3 id="older-agent-instructions"><a href="#older-agent-instructions">Opening an older tracker</a></h3>
+<p>When Pegboard recognizes the old starter introduction and
+generated reference, it moves your instructions into
+<code>user-instructions.md</code> before installing the spec in
+<code>AGENTS.md</code>. If the two copies of your instructions differ,
+reconcile them and reopen the tracker.</p>
+<p>Pegboard preserves a handwritten <code>AGENTS.md</code>. Make sure it
+tells agents to read the tracker settings and your instructions
+in the <a href="#agent-instruction-files">order above</a>. To use
+the generated spec instead, move your rules to
+<code>user-instructions.md</code>, move the handwritten file outside the
+tracker and run <a href="#work-with-a-contributor-or-agent"><code>pegboard agents --refresh</code></a>
+in the tracker folder.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
 <section aria-labelledby="reading-and-editing">
 <h2 id="reading-and-editing"><a href="#reading-and-editing">Reading and editing</a></h2>
 <p>Open a Markdown file directly, follow a link or drop a file
@@ -1357,9 +1459,10 @@ It skips symbolic links and hidden directories. These files
 and locations have special roles.</p>
 <ul>
 <li>
-<p><code>pegboard.yaml</code> holds tracker settings. <code>AGENTS.md</code>,
-<code>CLAUDE.md</code>, <code>pegboard.md</code> and <code>README.md</code> are excluded
-from the issue list at any depth.</p>
+<p><code>pegboard.yaml</code> holds tracker settings. Pegboard excludes
+<code>AGENTS.md</code>, <code>user-instructions.md</code>, <code>CLAUDE.md</code> and
+<code>README.md</code> from the issue list at any depth.
+See <a href="#agent-instruction-files">where to put your instructions</a>.</p>
 </li>
 <li>
 <p><code>ROADMAP.md</code>, <code>NOTES.md</code>, <code>attachments/</code> and the old
@@ -1411,7 +1514,7 @@ removing <code>fields</code>.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="command-line-and-agents">
-<h2 id="command-line-and-agents"><a href="#command-line-and-agents">Command line and agents</a></h2>
+<h2 id="command-line-and-agents"><a href="#command-line-and-agents">Command line</a></h2>
 <h3 id="open-a-document"><a href="#open-a-document">Open a document</a></h3>
 <p>Run <code>pegboard</code> alone to restore the session. Pass a folder,
 file, HTTP or HTTPS address, or <code>-</code> for standard input.
@@ -1427,23 +1530,14 @@ for logs. <code>pegboard --version</code> prints the installed version.
 Use <code>--help</code> after a command for its arguments. Inside the
 app, <strong>File → Help</strong> opens the tracker guide.</p>
 <h3 id="work-with-a-contributor-or-agent"><a href="#work-with-a-contributor-or-agent">Work with a contributor or agent</a></h3>
-<p>The starter tracker includes <code>AGENTS.md</code> for tracker rules,
-<code>pegboard.md</code> for the offline guide and <code>CLAUDE.md</code> for
-contributors who start there. Point a separate project's
-contributors to the tracker folder. Put field-specific
-directions on the field and writing guidance on the section.
-Opening a tracker automatically refreshes the generated
-<code>pegboard.md</code>, replacing local edits. Your <code>AGENTS.md</code> and
-files without the generated marker stay unchanged.</p>
-<p>A person or an agent can use the same commands. If you run
-an agent on a schedule, set that up in the agent's own
-scheduler. Ask it to check the current assignment and
-tracker instructions before taking work.</p>
+<p>People and agents can use the same commands. See the
+<a href="#agent-integration-guide">Agent Integration Guide</a>
+for setup and a prompt you can adapt to your own schedule.</p>
 <ul>
 <li>
 <p><code>pegboard init FOLDER</code> starts a tracker. <code>pegboard agents</code>
 prints the bundled guide. Use <code>pegboard agents --refresh</code>
-to create a missing <code>pegboard.md</code> or update it manually.
+to create a missing <code>AGENTS.md</code> or update the generated copy.
 <code>pegboard spec</code> prints the file format reference.</p>
 </li>
 <li>
@@ -1490,7 +1584,6 @@ readable in other applications.</p>
   <footer class="shell site-footer">
     <a class="brand" href="../"><img src="../icon.png" width="24" height="24" alt="">Pegboard</a>
     <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/issues">Issue tracker</a>
-    <a href="mailto:hello@pegboard.example">hello@pegboard.example</a>
   </footer>
 </body>
 </html>
