@@ -133,17 +133,21 @@ p { margin: 0 0 1em; }
 }
 
 .hero-copy > p {
-  max-width: 43rem;
+  max-width: 52rem;
   margin: 1.9rem auto 0;
   color: var(--muted);
-  font-size: clamp(1rem, 2.1vw, 1.2rem);
-  text-wrap: balance;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  text-wrap: pretty;
+}
+
+.hero-copy > p + p {
+  margin-top: 0.45rem;
 }
 
 .promises {
   list-style: none;
   display: grid;
-  grid-template-columns: 0.93fr 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: clamp(1.25rem, 3.5vw, 2.45rem);
   text-align: left;
   margin: 3.25rem 0 2.75rem;
@@ -182,18 +186,9 @@ p { margin: 0 0 1em; }
 }
 .invitation p { margin: 0; text-wrap: pretty; }
 .invitation p + p { margin-top: 0.25rem; color: var(--muted); }
-.cta-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex-shrink: 0;
-  gap: 0.4rem;
-}
-.cta-meta {
-  color: var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.3;
-  white-space: nowrap;
+.invitation .invitation-note {
+  margin-top: 0.4rem;
+  font-size: 0.9em;
 }
 .repo-name {
   color: var(--green);
@@ -610,6 +605,7 @@ code {
   .invitation p { text-wrap: balance; }
   .invitation p + p { margin-top: 0.18rem; }
   .hero-copy > p { margin-top: 1.4rem; }
+  .hero-copy > p + p { margin-top: 0.45rem; }
   .screenshot figcaption { text-wrap: pretty; }
 }
 
@@ -632,13 +628,13 @@ code {
 @media (max-width: 24rem) {
   .hero { padding-top: 1.4rem; }
   .hero-copy > p { margin-top: 1rem; line-height: 1.4; }
+  .hero-copy > p + p { margin-top: 0.35rem; }
   .promises { margin-block: 1.45rem; }
   .promises li, .promises a { font-size: 0.9375rem; }
   .promises li + li { margin-top: 0.9rem; }
   .invitation { gap: 0.75rem; padding-block: 1rem; }
   .invitation p { text-wrap: pretty; }
   .invitation p + p { margin-top: 0; }
-  .cta-meta { white-space: normal; }
   a.action { padding-block: 0.75rem; }
 }
 
