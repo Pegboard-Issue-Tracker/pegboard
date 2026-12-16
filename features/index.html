@@ -128,12 +128,12 @@ only</strong> for local work.</p>
 <li>
 <p>Start with the suggested fields and sections or choose
 <strong>Use Blank Template</strong> for a single required status field
-with <code>Open</code> and <code>Closed</code>. Use <strong>Restore Default Template</strong>
+with five built-in steps. Use <strong>Restore Default Template</strong>
 to bring back the suggested setup before creating the
 tracker. When ready, choose <strong>Create Tracker</strong>.</p>
 </li>
 </ol>
-<p>You can also run <code>pegboard init photo-library</code>. It adds the
+<p>You can also run <code>pegboard-cli tracker init photo-library</code>. It adds the
 starter settings, the Pegboard spec and <a href="#agent-integration-guide">agent instructions</a>.
 Existing files stay in place.</p>
 <h3 id="open-an-existing-tracker"><a id="open-an-existing-project" href="#open-an-existing-tracker">Open an existing tracker</a></h3>
@@ -183,8 +183,8 @@ work, Pegboard gives you a chance to save it.</p>
 <p>Right-click a row or lane card and point to a field to
 choose a new value. <strong>A single change saves immediately.</strong></p>
 <p>To move several issues into review, drag a rectangle across
-the rows. Right-click a selected row, choose <strong>Workflow</strong> and
-<code>qa</code>, then confirm the update. For a field that accepts
+the rows. Right-click a selected row, choose <strong>Status</strong> and
+<strong>In review</strong>, then confirm the update. For a field that accepts
 several values, a mixed checkbox means only some selected
 issues have that value. Click it to add the value wherever
 it's missing. Press <kbd>Esc</kbd> to clear the selection.</p>
@@ -244,14 +244,11 @@ defect, <code>feat</code> for a feature, <code>perf</code> for performance work,
 coverage or <code>docs</code> for documentation.</p>
 </li>
 <li>
-<p><strong>Status</strong> (<code>status</code>) starts at <code>Open</code>. Once the owner
-accepts the outcomes, <code>Closed</code> archives the issue.</p>
-</li>
-<li>
-<p><strong>Workflow</strong> (<code>workflow</code>) starts at <code>draft</code>. Use <code>new</code> once
-someone can take a concrete next step, <code>wip</code> while they work
-and <code>qa</code> when they ask for review. Return it to <code>wip</code> for
-more work. Closing an issue preserves this step.</p>
+<p><strong>Status</strong> starts at Draft. Choose Ready when someone
+can start and In progress when they do. Done and Not planned
+archive an issue. The starter adds Waiting and In review.
+Each step has one category. You can add your own, such as QA
+in the review category.</p>
 </li>
 <li>
 <p><strong>Priority</strong> (<code>priority</code>) compares urgency within a tracker.
@@ -267,13 +264,14 @@ affects import. The naming fix touches import and storage.</p>
 milestone, the default, or for <code>later</code>.</p>
 </li>
 <li>
-<p><strong>Assignee</strong> (<code>assignee</code>) names the person or agent taking
-responsibility. The initial choices are <code>owner</code>, <code>codex</code>,
-<code>claude</code> and <code>grok</code>. Selecting an agent records the
-assignment. You start the agent separately.</p>
+<p><strong>Author</strong> records who created the issue.
+<strong>Assignees</strong> share responsibility for implementation.
+Choose one <strong>Reviewer</strong> for acceptance. Filter
+<strong>Waiting for</strong> by your handle to see ready assignments
+and work awaiting your review. You run agents separately.</p>
 </li>
 </ul>
-<p>Type, domain and assignee start empty. Hover over a column
+<p>Type, domain and assignees start empty. Hover over a column
 heading, field label or section heading to read the tracker's
 descriptions and instructions.</p>
 <h3 id="the-five-starter-sections"><a href="#the-five-starter-sections">The five starter sections</a></h3>
@@ -361,7 +359,7 @@ Try these filters in Photo Library.</p>
 <td>High or critical priority</td>
 </tr>
 <tr>
-<td><code>workflow:-draft,qa</code></td>
+<td><code>status:-draft,in_review</code></td>
 <td>Neither draft nor review</td>
 </tr>
 <tr>
@@ -405,22 +403,13 @@ Sorting the table leaves the tracker's rank rules intact.</p>
 </section>
 <section aria-labelledby="archive">
 <h2 id="archive"><a href="#archive">Archive</a></h2>
-<p>Click the archive box or press <kbd>Ctrl+Shift+A</kbd> to switch between
-open and archived work. Archive shows the status column when
-several outcomes are possible. Each view remembers its own
-status filter and offers the choices that apply there. Other
-filters follow you between views.</p>
-<p>Under <strong>Tracker Settings → Fields</strong>, check <strong>Archive</strong> beside
-each choice that closes an issue. You can rename the field
-and its choices. Keep at least two choices and at least one
-checked. Checking every choice is allowed. A checked default
-sends a new issue straight to <code>archive/</code>.</p>
-<p>For example, check both <strong>Completed</strong> and <strong>Cancelled</strong>.
-Changing an archived issue from one to the other keeps it
-in Archive with the new outcome. To reopen, choose an
-unchecked value, fill in any sections required for open issues
-and save. The file returns to the tracker root with its
-number, comments and attachments intact.</p>
+<p>Click the archive box or press <kbd>Ctrl+Shift+A</kbd> to switch
+between open and archived work. Each view remembers its status
+filter. Choose Done to complete an issue or Not planned to
+decline it. Only Done satisfies a prerequisite.</p>
+<p>Choose an open step and supply any required sections to reopen.
+The issue keeps its number, comments, links and attachments.
+Reopening a completed prerequisite blocks its dependents again.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="dependencies-and-lanes">
@@ -432,8 +421,8 @@ The naming work now lists #2 under <strong>Blocks</strong>. Hover over
 a number to see its title or click to open the issue.</p>
 <ul>
 <li>
-<p><strong>⇠</strong> counts direct prerequisites still open. Once #1
-closes, #2 has one fewer reason to wait.</p>
+<p><strong>⇠</strong> counts unresolved prerequisites. Once #1
+is Done, #2 has one fewer reason to wait.</p>
 </li>
 <li>
 <p><strong>⇢</strong> counts distinct open issues downstream, including
@@ -488,7 +477,7 @@ to pan. Zoom with the wheel or <code>+</code> and <code>-</code>. Press <code>0<
 <h2 id="statistics"><a href="#statistics">Statistics</a></h2>
 <p>Open the outline with <kbd>Ctrl+Shift+O</kbd>. In the table, the bars
 count matching issues in the current view. Filter by
-<code>domain:import</code> and look at <strong>Assignee</strong> to see who is
+<code>domain:import</code> and look at <strong>Assignees</strong> to see who is
 working on imports. <strong>Not set</strong> counts unassigned issues.</p>
 <p>In Lanes, the bars count active issues in the selected lane.
 Photo Library has nine active issues and seven in Lane A.
@@ -514,14 +503,14 @@ possible again.</p>
 <h3 id="simple-ranking"><a href="#simple-ranking">Simple ranking</a></h3>
 <p>Drag the most important criterion to the top. Each later
 criterion breaks a tie. The starter tracker uses this order.</p>
-<pre><code class="language-yaml">rank: [blocked_by, milestone, priority, blocks, workflow, age]
+<pre><code class="language-yaml">rank: [blocked_by, milestone, priority, blocks, status, age]
 </code></pre>
 <p>Fewer open prerequisites come first. Within that group,
 <code>next</code> beats <code>later</code>, then higher priority wins. If those tie,
-prefer the issue that unblocks more work, then compare workflow,
+prefer the issue that unblocks more work, then compare status,
 then prefer the older creation day in UTC.</p>
 <p>Click a field to put particular choices first. For example,
-<code>{workflow: [qa, wip]}</code> puts reviews ahead of work in progress.
+<code>{status: [in_review, in_progress]}</code> puts reviews ahead of work in progress.
 Remaining choices follow the field list from last to first.
 An issue with several values uses its best one. Empty fields
 come last. If you have a custom field called <code>age</code>, use
@@ -539,12 +528,15 @@ and each full week since creation adds 1.</p>
   age: 1
 </code></pre>
 <h3 id="find-work-you-can-start"><a href="#find-work-you-can-start">Find work you can start</a></h3>
-<p>Run <code>pegboard next --why --limit 5</code> in the tracker folder.
-It shows up to five available open issues and explains their
-order. With rank off, it uses issue number. It skips work
-with open or uncertain prerequisites and unresolved conflicts.
-It can still show assigned work or a draft. Check the workflow
-and assignee before starting. The command makes no changes.</p>
+<p>Use the <a href="../#cli-downloads">standalone CLI</a> in the
+bound project. Run <code>pegboard-cli issue next --why --limit 5</code>
+to see up to five eligible issues in rank order. Ready work
+must have no unresolved conflict or outstanding prerequisite.
+With assignment enabled, you see unassigned work and issues
+assigned to you. Add <code>--mine</code> for your assignments alone.</p>
+<p>Reading this list leaves the work available. Read the issue
+and discussion and use <code>issue start</code> with its current version
+to take it. If another worker gets there first, refresh the list.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="comments-and-inbox">
@@ -667,8 +659,7 @@ and desktop notifications here.</p>
 </li>
 <li>
 <p><strong>Fields</strong> controls the columns, choices, colors and
-defaults under <code>fields</code>. Check <strong>Archive</strong> beside each
-closing status.</p>
+defaults under <code>fields</code>. Set status steps and contributors under <strong>Edit File</strong>.</p>
 </li>
 <li>
 <p><strong>Sections</strong> defines the headings and writing prompts
@@ -703,8 +694,8 @@ to use just the formatting rules for ordinary documents.</p>
 <p>Suppose you replace <code>domain: a</code> with <code>domain: import</code>.
 Rename the choice in <strong>Fields</strong>. If you edit the YAML and
 Pegboard asks whether a change is a rename or a deletion,
-choose the matching action. You can rename the status field
-and its choices. Keep the field itself.</p>
+choose the matching action. For version 3 trackers, the five
+built-in status keys and their meanings are fixed.</p>
 <p>Review the affected open and archived issues, including
 file moves. Choose replacements for removed values. You can
 clear an optional field, but a required one needs a value.
@@ -746,8 +737,7 @@ Turn it on to allow a list of distinct choices, such as
 <li>
 <p><strong>Default</strong> (<code>default</code>) fills in a new draft. Use one choice
 or a list for a multi-choice field. Omit it or use <code>null</code>
-to start empty on an optional field. Status defaults to the
-first choice if omitted. An optional multi-choice field can
+to start empty on an optional field. New issues start at Draft. An optional multi-choice field can
 also hold an empty list.</p>
 </li>
 <li>
@@ -759,6 +749,7 @@ create a draft.</p>
 </li>
 </ul>
 <p>Keep field names distinct from Pegboard's reserved names
+<code>status</code>, <code>author</code>, <code>assignees</code>, <code>reviewer</code>,
 <code>id</code>, <code>uuid</code>, <code>title</code>, <code>created_at</code>, <code>updated_at</code>, <code>blocked_by</code>,
 <code>closed_at</code>, <code>created</code>, <code>updated</code>, <code>closed</code>, <code>assigned_until</code>
 and <code>approved</code>.</p>
@@ -796,16 +787,11 @@ issues. Switching back to prose keeps the tasks and ticks.</p>
 <h3 id="a-small-working-tracker"><a id="a-small-working-project" href="#a-small-working-tracker">A small working tracker</a></h3>
 <p>These two files make a separate example you can open in an
 empty folder. Save the first as <code>pegboard.yaml</code>. It combines
-a two-choice status, a field for potential
-data loss and a field for all the areas affected.</p>
-<pre><code class="language-yaml">version: 2
+the built-in workflow with fields for potential data loss
+and the areas affected.</p>
+<pre><code class="language-yaml">version: 3
 project_name: Photo Library
 fields:
-  status:
-    choices: [Open, Closed]
-    required: true
-    default: Open
-    archive: [Closed]
   risk_to_originals:
     description: Could this change destroy an original?
     instructions: Choose No only after checking both photos.
@@ -831,11 +817,13 @@ The opening block holds the values for this issue. Everything
 below the second <code>---</code> is ordinary Markdown.</p>
 <pre><code class="language-markdown">---
 id: 1
+uuid: 021496bb-700d-4259-af0c-7b5eeab68b83
+author: Jack
 title: Second camera erases the first photo
 created_at: 2026-05-03T12:00:00Z
 updated_at: 2026-05-03T12:00:00Z
 blocked_by: []
-status: Open
+status: ready
 risk_to_originals: 'Yes'
 domain: [import, storage]
 ---
@@ -885,9 +873,9 @@ rules. Front matter, code blocks, tables and block quotes
 keep their layout. <strong>Wrap Editor Lines</strong> (<kbd>Ctrl+Alt+W</kbd>)
 controls only how text fits on screen.</p>
 <h3 id="format-files-from-a-terminal"><a href="#format-files-from-a-terminal">Format files from a terminal</a></h3>
-<pre><code class="language-sh">pegboard fmt --check ROADMAP.md NOTES.md
-pegboard fmt ROADMAP.md NOTES.md
-pegboard fmt --width 72 guides/
+<pre><code class="language-sh">pegboard-cli fmt --check ROADMAP.md NOTES.md
+pegboard-cli fmt ROADMAP.md NOTES.md
+pegboard-cli fmt --width 72 guides/
 </code></pre>
 <p>The first command reports the first line out of form in each
 file without writing. The second applies the nearest tracker's
@@ -1017,7 +1005,7 @@ banner. Compare the original with versions A and B. Pick a
 field value, combine the text or decide whether to keep an
 issue another contributor deleted. Save and sync to share
 the result. A successful sync can still leave decisions
-pending. <code>pegboard conflicts</code> lists them.</p>
+pending. <code>pegboard-cli conflict list</code> lists them.</p>
 </li>
 <li>
 <p><strong>Two issues with the same number.</strong> Git sync uses UUIDs
@@ -1104,9 +1092,9 @@ Enter the repository and sign in with GitHub.</p>
 </li>
 <li>
 <p>Choose where each field goes. For example, map <strong>Priority</strong>
-to labels such as <code>priority:critical</code>, or map <strong>Assignee</strong>
-to GitHub logins. The status field’s checked archive choices
-control which issues close. With <strong>Local only</strong> for a field, teammates share
+to labels such as <code>priority:critical</code>, or map <strong>Assignees</strong>
+to GitHub logins. On version 3 trackers, Done and Not planned
+close the linked issue. With <strong>Local only</strong> for a field, teammates share
 its definition and each keeps their own values.</p>
 </li>
 <li>
@@ -1274,10 +1262,22 @@ GitHub. Check what arrived before retrying.</p>
 </section>
 <section aria-labelledby="agent-integration-guide">
 <h2 id="agent-integration-guide"><a href="#agent-integration-guide">Agent Integration Guide</a></h2>
-<p>You can give an agent one issue or ask it to check for work
-on a schedule. You run the agent in the tool you already use.
-An agent on your computer can work directly in your tracker
-folder without a GitHub account.</p>
+<p>Use the scheduler and agent tool you prefer. Each runner needs
+<code>pegboard-cli</code>. Desktop packages include it. On a server or in
+a container, <a href="../#cli-downloads">download the standalone CLI</a>.
+Extract it and put the executable on the runner’s <code>PATH</code>.
+The CLI works without a display, license or activation.</p>
+<p>From the code project, bind the tracker as the runner’s user.
+Git worktrees share a binding. Set one actor per runner.</p>
+<pre><code class="language-sh">pegboard-cli tracker bind photos --folder /path/to/tracker
+export PEGBOARD_ACTOR=codex
+pegboard-cli doctor
+pegboard-cli context --json
+</code></pre>
+<p>Use <code>--as HANDLE</code> for a single call. If both settings are present,
+they must agree. <code>@me</code> in a role argument resolves to this handle.
+It grants no permissions. Check the delivery account separately
+and authorize any action that can send changes externally.</p>
 <h3 id="give-an-agent-one-issue"><a href="#give-an-agent-one-issue">Give an agent one issue</a></h3>
 <ol>
 <li>
@@ -1292,12 +1292,10 @@ in <code>user-instructions.md</code>. Use <strong>Fields</strong> and <strong>Se
 for rules that apply to a particular field or heading.</p>
 </li>
 <li>
-<p>Give your agent access to the tracker folder and any project
-files it needs. Tell it which name to use, which issue to open
-and what to do. Here’s how Jack could ask for a review in
-Photo Library.</p>
+<p>Give the runner access to the project and tell it which issue
+to open and what to do. Jack could ask for this review.</p>
 <blockquote>
-<p>Use the name codex. Follow the tracker instructions and
+<p>Follow the tracker instructions and
 review issue #2. Check whether both photos survive the import.
 Report what you tried and mention @Jack if you need a decision.</p>
 </blockquote>
@@ -1306,75 +1304,36 @@ Report what you tried and mention @Jack if you need a decision.</p>
 <p>Open the issue to see the result. If the agent mentioned you,
 the comment also appears in your <a href="#comments-and-inbox">Inbox</a>.</p>
 <h3 id="agent-instruction-files"><a href="#agent-instruction-files">Where to put your instructions</a></h3>
-<p>The tracker’s <code>AGENTS.md</code> contains the read-only Pegboard
-spec. It tells agents to read <code>pegboard.yaml</code> first, then
-<code>user-instructions.md</code> beside it, and consult the parts
-of the spec that apply to the task. <code>CLAUDE.md</code> imports
-<code>AGENTS.md</code>.</p>
-<p>Pegboard refreshes the generated spec when you open the
-tracker. Keep your rules in <code>user-instructions.md</code> so they
-survive updates. In an existing tracker, <strong>Save</strong> in the
-Markdown tab saves just those instructions. <strong>Save Tracker</strong>
-also saves your other settings.</p>
-<p>If agents start in a separate project folder, link to the
-tracker from the project’s own <code>AGENTS.md</code>. In
-<strong>Tracker Settings → General</strong>, click the information button
-beside <strong>Tracker folder</strong>. Choose <strong>Copy example</strong> and adjust
-the path to your tracker. Point all local sessions at the
-same folder.</p>
+<p>Keep project rules in <strong>Tracker Settings → Agents</strong>.
+Pegboard refreshes its generated guide when you open the
+tracker. Add this short prompt to the code project’s agent
+instructions.</p>
+<pre><code>Use pegboard-cli for all tracker operations. Start with
+pegboard-cli context --json and follow the project instructions.
+If the CLI is missing, report the missing dependency and stop
+tracker work. Do not modify tracker files directly.</code></pre>
 <h3 id="schedule-an-agent"><a href="#schedule-an-agent">Let an agent pick up work on a schedule</a></h3>
-<p>Use your agent’s scheduler to check for work, say once an
-hour. Give the local or cloud runner access to the tracker,
-the <code>pegboard</code> command and the project files it needs.
-Tell it which contributor name to use.</p>
-<p><a href="#find-work-you-can-start"><code>pegboard next</code></a>
-lists open issues with no unfinished prerequisites, skipping
-disputed issues. It uses rank order, or ascending issue number
-when ranking is off. Add <code>--why</code> to see the reasons.
-The command leaves the tracker unchanged. Two agents can see
-the same list, so avoid overlapping runs that could pick up
-the same issue.</p>
-<p>The starter template defines a <code>workflow</code> field and uses
-<code>new</code> for work ready to start. Adapt this prompt to your
-tracker’s fields and rules.</p>
-<pre class="agent-prompt"><code>Read and follow the tracker's AGENTS.md and any instructions
-in the linked project's AGENTS.md. Run pegboard next --limit 20
-in the tracker folder. If it fails, report the error and stop.
-
-Check the issue files in the order listed. Skip issues assigned
-to someone else. Choose the first issue with workflow: new that
-the tracker allows you to start. If none qualify, stop without
-changes.
-
-Read the issue and its discussion. Check that it still qualifies,
-then follow the tracker's steps for starting work. Work on this
-issue only. If a decision blocks you, ask in a comment and
-mention whoever can decide. If you already mentioned them for
-the same decision, leave the request as it stands. Stop until
-you have an answer.
-
-When the work is ready, report the result and request review
-as directed.</code></pre>
-<p>If your tracker has an <code>assignee</code> field, you can restrict
-the agent to issues assigned to it. Add this line and replace
-<code>codex</code> with the agent’s name in your tracker.</p>
-<pre class="agent-prompt"><code>Only consider issues with assignee: codex. Skip unassigned issues.</code></pre>
-<p>The limit applies before the agent checks status and
-assignment. If the first eligible issue is 21st, the agent
-will miss it. Remove <code>--limit 20</code> to search the entire list.</p>
+<p>Schedule <code>pegboard-cli issue next --mine --limit 1 --json</code>.
+Filters apply before the limit. Stop on an empty selection.
+Read <code>issue show UUID --discussion</code> and use the returned version
+in <code>issue start UUID --if-match VERSION</code>.</p>
+<p>Use <code>issue status UUID... --json</code> to refresh several issues.
+Compare both versions to detect replies even if the issue date
+has not changed. To hand off work, save the review status and
+reviewer together. A mention alone leaves the reviewer unchanged.</p>
 <h3 id="older-agent-instructions"><a href="#older-agent-instructions">Opening an older tracker</a></h3>
 <p>When Pegboard recognizes the old starter introduction and
 generated reference, it moves your instructions into
 <code>user-instructions.md</code> before installing the spec in
 <code>AGENTS.md</code>. If the two copies of your instructions differ,
 reconcile them and reopen the tracker.</p>
-<p>Pegboard preserves a handwritten <code>AGENTS.md</code>. Make sure it
-tells agents to read the tracker settings and your instructions
-in the <a href="#agent-instruction-files">order above</a>. To use
-the generated spec instead, move your rules to
-<code>user-instructions.md</code>, move the handwritten file outside the
-tracker and run <a href="#work-with-a-contributor-or-agent"><code>pegboard agents --refresh</code></a>
-in the tracker folder.</p>
+<p>Pegboard preserves a handwritten <code>AGENTS.md</code>. Add the
+<a href="#agent-instruction-files">prompt above</a> or move project
+rules into Tracker Settings, move the handwritten file aside
+and run <code>pegboard-cli tracker refresh-guide</code> in the bound project.
+Review older workflows with <code>pegboard-cli tracker migration-preview</code> before
+switching runners. A generic Closed value needs an explicit
+outcome decision.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="reading-and-editing">
@@ -1567,16 +1526,16 @@ no letters or digits uses just the number and extension.
 Keep a valid existing filename until the title changes.</p>
 <p>Preserve the original creation time and any UUID. Update
 <code>updated_at</code> in UTC, keep dependencies in the same tracker
-and avoid self-references. When changing status, check whether
-the choice appears in <code>archive</code> and move the file if needed.
-Run <code>pegboard spec</code> for the exact naming limits and file rules.</p>
+and avoid self-references. Use <code>pegboard-cli schema</code> to inspect
+the project’s field and section rules.</p>
 <h3 id="find-and-correct-a-problem"><a href="#find-and-correct-a-problem">Find and correct a problem</a></h3>
 <p>Pegboard refreshes Issues as files change. A message above
 the list names the file and what needs attention. An issue
 with a usable ID, title and prerequisite list can still
 appear with a warning. Scanning leaves its text intact.</p>
-<p>Run <code>pegboard check</code> on the folder or pass a single issue
-path. Look for duplicate IDs, incorrect filenames, invalid
+<p>Use <code>pegboard-cli tracker check</code> for the bound tracker or
+<code>pegboard-cli issue check ID</code> for one issue by number or UUID.
+Look for duplicate IDs, incorrect filenames, invalid
 choices, missing required content and dependency errors.
 If a link points outside the tracker, copy the file inside
 or attach it to the issue and update the link. Fix the named
@@ -1586,57 +1545,42 @@ removing <code>fields</code>.</p>
 </section>
 <section aria-labelledby="command-line-and-agents">
 <h2 id="command-line-and-agents"><a href="#command-line-and-agents">Command line</a></h2>
+<p>The <a href="../#cli-downloads">standalone CLI</a> provides all
+tracker commands. Install Git for history and Git sync. The desktop
+archive includes both executables. Put <code>pegboard-cli</code> on your
+search path so agents can use it.</p>
 <h3 id="open-a-document"><a href="#open-a-document">Open a document</a></h3>
-<p>Run <code>pegboard</code> alone to restore the session. Pass a folder,
-file, HTTP or HTTPS address, or <code>-</code> for standard input.
-GitHub file pages and gists open as raw Markdown rendered
-for reading. Web links resolve relative to the page. Piped
-documents use the current folder and open read-only.</p>
-<pre><code class="language-sh">pegboard photo-library/
-pegboard ROADMAP.md
-printf '# Report\n\nBoth photos survived.\n' | pegboard -
+<p>Use <code>pegboard-gui</code> to restore your desktop session, open a
+tracker or read a Markdown file.</p>
+<pre><code class="language-sh">pegboard-gui photo-library/
+pegboard-gui ROADMAP.md
+printf '# Report\n\nBoth photos survived.\n' | pegboard-gui -
 </code></pre>
-<p>Use <code>--foreground</code> to keep the window attached to the terminal
-for logs. <code>pegboard --version</code> prints the installed version.
-Use <code>--help</code> after a command for its arguments. Inside the
-app, <strong>File → Help</strong> opens the tracker guide.</p>
 <h3 id="work-with-a-contributor-or-agent"><a href="#work-with-a-contributor-or-agent">Work with a contributor or agent</a></h3>
-<p>People and agents can use the same commands. See the
-<a href="#agent-integration-guide">Agent Integration Guide</a>
-for setup and a prompt you can adapt to your own schedule.</p>
-<ul>
-<li>
-<p><code>pegboard init FOLDER</code> starts a tracker. <code>pegboard agents</code>
-prints the bundled guide. Use <code>pegboard agents --refresh</code>
-to create a missing <code>AGENTS.md</code> or update the generated copy.
-<code>pegboard spec</code> prints the file format reference.</p>
-</li>
-<li>
-<p><code>pegboard next --limit 5 --why</code> lists available work.
-Check the discussion and dependencies before taking an
-issue. Record the assignment and workflow step in the issue.</p>
-</li>
-<li>
-<p><code>pegboard comment 2 "Both photos open." --author Jack</code>
-adds a comment to issue #2. Use <code>--folder PATH</code> from
-outside the tracker. Update the issue separately if its
-summary has changed.</p>
-</li>
-<li>
-<p><code>pegboard fmt --check FILE</code> checks layout. <code>pegboard fmt FILE</code> applies it. <code>pegboard check</code> validates the tracker.
-Check and format commands return 0 on success, 1 for
-outstanding problems and 2 if they could not run.</p>
-</li>
-<li>
-<p><code>pegboard sync</code> exchanges changes with the configured
-remote. Use <code>pegboard sync --remote ADDRESS</code> to connect
-a Git remote. Run sync before starting shared work and
-again when ready to share. An exchange returns 0 on success
-and 2 on failure. Even after a successful exchange, check
-<code>pegboard conflicts</code> or <code>pegboard conflicts --json</code> for
-decisions still pending.</p>
-</li>
-</ul>
+<p>Use <code>pegboard-cli tracker init FOLDER</code> for a new tracker.
+<a href="#agent-integration-guide">Bind it to the project</a> and
+set the actor. Use <code>--help</code> on any command and <code>--json</code>
+for automation. Run these examples in the project.</p>
+<pre><code class="language-sh">pegboard-cli schema status
+pegboard-cli issue list --my-turn
+pegboard-cli issue list --scope all --search camera
+pegboard-cli issue next --limit 5 --why
+pegboard-cli issue show 2 --discussion --json
+pegboard-cli issue start 2 --if-match "$version"
+pegboard-cli issue edit 2 --if-match "$new_version" \
+  --status in_review --reviewer claude
+pegboard-cli comment add 2 --text "Both photos open."
+pegboard-cli attachment add 2 report.md
+pegboard-cli issue check 2
+</code></pre>
+<p>Supply the latest version for each change. On a stale version,
+reread the issue and discussion. Use <code>issue create</code> to file an
+issue and <code>issue edit --help</code> for fields, sections, assignments
+and dependencies. Try <code>--dry-run</code> before saving.</p>
+<p>Exit 0 means success, 1 reports findings or a rejected request
+and 2 indicates a usage or operational problem. Check the save,
+revision and delivery results before retrying. Use <code>sync run</code>
+only with permission and check <code>conflict list</code> afterward.</p>
 <h3 id="early-access"><a href="#early-access">Early Access</a></h3>
 <p>Pegboard is a proprietary desktop application currently in Early
 Access. Each download includes a free one-month Early Access
@@ -1649,13 +1593,11 @@ renewals will stop and paid licenses will be offered. Whatever
 your license status, your local Markdown files remain untouched
 in your chosen folder and open in any other application—your
 data is never locked behind a license.</p>
-<p>Open <strong>File → License</strong> to check the expiration date, or run
-<code>pegboard status</code> offline. If automatic renewal fails, use
-<strong>Import license</strong> on the lock screen or run
-<code>pegboard import-licence early-access-license.json</code> with a
+<p>Only the desktop requires a license. Check the expiration
+date in <strong>File → License</strong>. If automatic renewal fails, choose
+<strong>Import license</strong> on the lock screen with a
 <a href="../license/early-access-license.json" download>signed license file</a>.
-A tracker command that cannot run because of a license problem
-returns 3.</p>
+The CLI is free to use without activation.</p>
 </section>
       <p class="guide-top"><a href="#main">Back to the top ↑</a></p>
     </article>
