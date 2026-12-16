@@ -585,6 +585,7 @@ code {
 }
 
 @media (max-width: 40rem) {
+  .site-footer { flex-direction: column; gap: 1rem; }
   .invitation {
     padding-block: 1.25rem;
     display: grid;
