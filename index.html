@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pegboard · Local issue tracking for individuals and teams</title>
-  <meta name="description" content="Track issues in local Markdown files, trace dependencies and work with teammates and optional AI agents. Pegboard also works as a desktop GitHub Issues client.">
+  <meta name="description" content="A desktop issue tracker built on plain Markdown files in a folder you choose. Trace dependencies, work solo or as a small team, keep agents structured and sync with Git or GitHub Issues.">
   <link rel="canonical" href="https://pegboard-issue-tracker.github.io/pegboard/">
   <link rel="icon" href="./icon.png" type="image/png">
   <link rel="stylesheet" href="./style.css">
@@ -25,33 +25,37 @@
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Stay in Charge<br>of Your Project.</h1>
-        <p>Pegboard is a desktop issue tracker.<br>
-        Work solo or as a team, with or without AI agents.</p>
+        <p>A desktop issue tracker built on plain Markdown files in a folder you choose.<br>
+        Keep complex work under control solo or as a small team, with or without AI agents.</p>
       </div>
       <ul class="promises">
         <li>
           <a href="#your-files">Work locally</a>
-          <p>Each issue is a Markdown file on your computer.
-          Work offline and sync when you choose.</p>
+          <p>Every issue is a plain Markdown file in your own folder.
+          Work offline, sync on your terms, nothing to export.</p>
         </li>
         <li>
           <a href="#your-work">Trace dependencies</a>
-          <p>Find the one change holding up five issues without
-          reading the whole backlog.</p>
+          <p>Map blockers, rank what unlocks the most work and find the
+          one change holding up five issues.</p>
         </li>
         <li>
           <a href="#your-agents">Set rules for agents</a>
           <p>You and your agents edit the same local files.
-          Require a plain-language explanation for each decision.</p>
+          Require plain-language summaries and review changes before they sync.</p>
         </li>
       </ul>
       <div class="invitation">
-        <a class="action" href="#downloads">Download Pegboard</a>
+        <div class="cta-stack">
+          <a class="action" href="#downloads">Download Pegboard</a>
+          <p class="cta-meta">macOS · Windows · Linux</p>
+        </div>
         <div>
-          <p><strong>Free during Early Access.</strong> Try it as a
-          <a href="#github-issues">GitHub Issues client</a>.</p>
-          <p>Paste <strong class="repo-name">photoview/photoview</strong>
-          to read public issues without signing in.</p>
+          <p><strong>Try it without an account.</strong> Pull
+          <strong class="repo-name">photoview/photoview</strong>
+          read-only as a <a href="#github-issues">GitHub Issues client</a>.</p>
+          <p>Your files stay open on disk, with a
+          <a href="#licensing">free monthly Early Access license</a> included.</p>
         </div>
       </div>
       <figure class="hero-shot screenshot">
@@ -62,6 +66,10 @@
     <div class="shell article">
       <section aria-labelledby="your-work">
         <h2 id="your-work">Your work</h2>
+        <p>Complex work is no longer reserved for hundred-person teams.
+        A solo builder or a small team moving fast can juggle dozens of
+        interdependent tasks, shifting blockers and open decisions every
+        day, without wanting enterprise software or cloud lock-in.</p>
         <p><strong>Can we ship Photo Library 1.0 on Friday?</strong></p>
         <p>To answer Jane, Jack opens <a href="features/#dependencies-and-lanes">Lanes</a>
         and follows the arrows back from the release. Three issues
@@ -92,15 +100,22 @@
       </section>
       <section aria-labelledby="your-files">
         <h2 id="your-files">Your files</h2>
-        <p>Open your tracker folder and you’ll find a Markdown file
-        for each issue. The screenshots, reports and discussions
-        live in the same folder. Search them with your own tools,
-        back them up or open them in another editor. If you leave
-        Pegboard, there’s nothing to export.</p>
-        <p>New trackers start with sync off. You can keep the
-        whole tracker on your computer. If you want to share it,
-        <a href="features/#git-sync">Git</a> lets everyone
-        work in a local copy and sync when they’re ready.</p>
+        <p>Before you start, you choose the folder where your tracker
+        lives. Open it and you’ll find a plain Markdown file for each
+        issue, with screenshots, reports and discussions beside it.
+        Search them with your own tools, back them up or edit them in
+        another app. If you leave Pegboard, there’s nothing to export.</p>
+        <p>New trackers start local-only on your computer. When you
+        want to share work across devices, agents or a small team,
+        choose the sync model that fits: <a href="features/#git-sync">Git</a>
+        gives you the fastest sync, the fewest conflicts and guided
+        conflict review, while direct <a href="features/#github-issues">GitHub
+        Issues</a> sync lets you take public reports or include
+        collaborators who don’t install Pegboard. Need both? Keep Git
+        as your fast hub and connect GitHub Issues through the bridge.
+        <a href="features/#choosing-a-sync-mode">Compare sync modes</a>.</p>
+        <p>Pegboard is built for solo builders, local agents and small
+        teams rather than hundred-person concurrent editing.</p>
         <h3 id="github-issues">Try it with GitHub Issues</h3>
         <p>Pick an open source project you already follow, or try
         <a href="https://github.com/photoview/photoview/issues">Photoview</a>,
@@ -126,9 +141,6 @@
         <strong class="repo-name">Pegboard-Issue-Tracker/pegboard</strong>.
         Found a bug? <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/issues/new">Report it on GitHub</a>
         with your GitHub account.</p>
-        <p>Pegboard is proprietary and requires a free, temporary
-        <a href="features/#early-access">Early Access license</a>.
-        Your files open in any editor, with or without us.</p>
       </section>
       <section aria-labelledby="your-agents">
         <h2 id="your-agents">Your agents</h2>
@@ -196,11 +208,32 @@
         <p>Read <a href="manifesto/">why we work this way</a>,
         adapt the template or start with a blank one.</p>
       </section>
+      <section aria-labelledby="licensing">
+        <h2 id="licensing">Files, licensing and Early Access</h2>
+        <p>Pegboard is built so your data never leaves your control.
+        Before you begin, you choose the folder where your issues
+        live. Every issue, comment and attachment stays on disk as
+        plain files you can read, script, back up or open in any
+        other tool—no export step required.</p>
+        <h3>How licensing works</h3>
+        <p>The desktop application is proprietary and currently in
+        Early Access. Each download includes a free one-month Early
+        Access license and renews itself automatically while Early
+        Access continues, so you don’t need to renew it by hand.</p>
+        <h3>What happens later</h3>
+        <p>When Early Access ends, free monthly renewals will stop
+        and paid licenses will be offered. Whatever your license
+        status, your local Markdown files remain untouched in the
+        folder you chose—your work is never gated behind a license.
+        See <a href="features/#early-access">Early Access details</a>
+        for offline checks and manual import.</p>
+      </section>
     </div>
     <section class="download shell" id="downloads" aria-labelledby="download-title">
       <p class="eyebrow">Free Early Access</p>
       <h2 id="download-title">Download Pegboard</h2>
-      <p>No account or credit card required.</p>
+      <p>No account or credit card required. Ships with an
+      auto-renewing Early Access license.</p>
       <!-- Keep the same asset names on each release so these URLs always fetch the latest build. -->
       <div class="platforms">
         <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases/latest/download/pegboard-macos-arm64.tar.gz"
