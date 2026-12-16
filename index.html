@@ -41,7 +41,7 @@
         </li>
         <li>
           <a href="#your-agents">Set rules for agents</a>
-          <p>You and your agents edit the same local files.
+          <p>People and agents work on the same issues.
           Require a plain-language explanation for each decision.</p>
         </li>
       </ul>
@@ -126,15 +126,15 @@
         <strong class="repo-name">Pegboard-Issue-Tracker/pegboard</strong>.
         Found a bug? <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/issues/new">Report it on GitHub</a>
         with your GitHub account.</p>
-        <p>Pegboard is proprietary and requires a free, temporary
+        <p>Pegboard is proprietary. The desktop app requires a free, temporary
         <a href="features/#early-access">Early Access license</a>.
         Your files open in any editor, with or without us.</p>
       </section>
       <section aria-labelledby="your-agents">
         <h2 id="your-agents">Your agents</h2>
-        <p>An agent running on your computer can edit the Markdown
-        file behind the issue you see in Pegboard. You don’t need
-        to upload your project to GitHub.</p>
+        <p>Give your agent the <a href="#cli-downloads">Pegboard CLI</a>.
+        It can read an issue, start work and ask you for review.
+        You can keep the whole project on your computer.</p>
         <p>Back in Photo Library, Codex has a question for Jack.</p>
         <blockquote>
           <p>Both originals are safe now. @Jack, should we keep a
@@ -154,13 +154,13 @@
         </figure>
         <p>When Jane takes over, she can start from that same
         page. So can an agent starting a fresh session.</p>
-        <p>If you use GitHub sync, Pegboard waits for you to
-        review and save changes an agent made directly to an
-        issue file before sending them to GitHub.</p>
-        <p>On a server, an agent can use the
-        <a href="#cli-downloads">standalone CLI</a> to find the
-        next issue, read its discussion and check a new issue file.
-        It can also work directly with the files.</p>
+        <p>Jack can filter <strong>Waiting for</strong> by his handle
+        to see ready assignments and issues awaiting his review.
+        He can assign an issue to more than one contributor and
+        choose a different reviewer.</p>
+        <p>On a server, install the
+        <a href="#cli-downloads">standalone CLI</a>. Agents use
+        <code>pegboard-cli</code> for every tracker operation.</p>
         <p>The <a href="features/#agent-integration-guide">Agent Integration Guide</a>
         shows how to give an agent its first issue and how to
         schedule regular work.</p>
@@ -232,7 +232,9 @@
       </div>
       <h2 id="cli-downloads">Download the standalone CLI</h2>
       <p>Run <a href="features/#command-line-and-agents">tracker commands</a>
-      on a server or agent runner without the desktop app.</p>
+      on a server or agent runner without a display. The CLI is free
+      to use without activation. Desktop packages include both
+      <code>pegboard-gui</code> and <code>pegboard-cli</code>.</p>
       <div class="platforms">
         <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases/latest/download/pegboard-cli-macos-arm64.tar.gz"
            aria-label="Download Pegboard CLI for macOS (Apple silicon, .tar.gz)">
