@@ -181,7 +181,7 @@ work, Pegboard gives you a chance to save it.</p>
 <p>Right-click a row or lane card and point to a field to
 choose a new value. <strong>A single change saves immediately.</strong></p>
 <p>To move several issues into review, drag a rectangle across
-the rows. Right-click a selected row, choose <strong>Status</strong> and
+the rows. Right-click a selected row, choose <strong>Workflow</strong> and
 <code>qa</code>, then confirm the update. For a field that accepts
 several values, a mixed checkbox means only some selected
 issues have that value. Click it to add the value wherever
@@ -242,11 +242,14 @@ defect, <code>feat</code> for a feature, <code>perf</code> for performance work,
 coverage or <code>docs</code> for documentation.</p>
 </li>
 <li>
-<p><strong>Status</strong> (<code>status</code>) is required. A new report starts as
-<code>draft</code>. Use <code>new</code> once someone can take a concrete next
-step, <code>wip</code> while they work and <code>qa</code> when they ask for
-review. Return it to <code>wip</code> for more work. Once the owner
-accepts the outcomes, <code>closed</code> archives it.</p>
+<p><strong>Status</strong> (<code>status</code>) starts as <code>Open</code>. Once the owner
+accepts the outcomes, setting it to <code>Closed</code> archives the issue.</p>
+</li>
+<li>
+<p><strong>Workflow</strong> (<code>workflow</code>) starts as <code>draft</code>. Use <code>new</code>
+once someone can take a concrete next step, <code>wip</code> while
+they work and <code>qa</code> when they ask for review. Return it to
+<code>wip</code> for more work. Both fields are required.</p>
 </li>
 <li>
 <p><strong>Priority</strong> (<code>priority</code>) compares urgency within a tracker.
@@ -356,7 +359,7 @@ Try these filters in Photo Library.</p>
 <td>High or critical priority</td>
 </tr>
 <tr>
-<td><code>status:-draft,qa</code></td>
+<td><code>workflow:-draft,qa</code></td>
 <td>Neither draft nor review</td>
 </tr>
 <tr>
@@ -403,10 +406,10 @@ Sorting the table leaves the tracker's rank rules intact.</p>
 <p>Click the archive box or press <kbd>Ctrl+Shift+A</kbd> to switch between
 open and archived work. Your filters follow you. Archive hides the
 field used to archive issues and ignores its filter, so you can
-keep <code>status:wip</code> ready for when you return.</p>
+keep <code>status:Open</code> ready for when you return.</p>
 <p>Under <strong>Tracker Settings → Fields</strong>, choose a single-choice
 field and the value that means finished. In the starter
-tracker the rule is <code>status: closed</code>. Saving an exact match
+tracker the rule is <code>status: Closed</code>. Saving an exact match
 moves the file into <code>archive/</code>. This also applies to a new
 issue whose default matches the rule.</p>
 <p>To reopen an issue, change that value or clear it if the
@@ -508,14 +511,14 @@ possible again.</p>
 <h3 id="simple-ranking"><a href="#simple-ranking">Simple ranking</a></h3>
 <p>Drag the most important criterion to the top. Each later
 criterion breaks a tie. The starter tracker uses this order.</p>
-<pre><code class="language-yaml">rank: [blocked_by, milestone, priority, blocks, status, age]
+<pre><code class="language-yaml">rank: [blocked_by, milestone, priority, blocks, workflow, age]
 </code></pre>
 <p>Fewer open prerequisites come first. Within that group,
 <code>next</code> beats <code>later</code>, then higher priority wins. If those tie,
-prefer the issue that unblocks more work, then compare status,
+prefer the issue that unblocks more work, then compare workflow,
 then prefer the older creation day in UTC.</p>
 <p>Click a field to put particular choices first. For example,
-<code>{status: [qa, wip]}</code> puts reviews ahead of work in progress.
+<code>{workflow: [qa, wip]}</code> puts reviews ahead of work in progress.
 Remaining choices follow the field list from last to first.
 An issue with several values uses its best one. Empty fields
 come last. If you have a custom field called <code>age</code>, use
@@ -539,6 +542,9 @@ order. With rank off, it uses issue number. It skips work
 with open or uncertain prerequisites and unresolved conflicts.
 It can still show assigned work or a draft. Check the status
 and assignee before starting. The command makes no changes.</p>
+<p>With the <a href="../#cli-downloads">standalone CLI</a> or
+desktop app, use <code>pegboard next --field workflow=new --limit 5</code>
+to see the first five ready candidates in a starter tracker.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="comments-and-inbox">
@@ -1214,6 +1220,16 @@ GitHub. Check what arrived before retrying.</p>
 on a schedule. You run the agent in the tool you already use.
 An agent on your computer can work directly in your tracker
 folder without a GitHub account.</p>
+<p>For a server or cloud runner,
+<a href="../#cli-downloads">download the standalone CLI</a>.
+Extract the archive and add its folder to the runner’s
+<code>PATH</code>. If you already have the desktop app, its
+<code>pegboard</code> command works too. Run <code>pegboard status</code>
+as the runner’s user to check the license.</p>
+<p>With neither package installed, an agent can still follow
+<code>AGENTS.md</code> and work directly with issues and comment files.
+If a scheduled task requires a missing command, have the agent
+report the problem and stop that run.</p>
 <h3 id="give-an-agent-one-issue"><a href="#give-an-agent-one-issue">Give an agent one issue</a></h3>
 <ol>
 <li>
@@ -1273,11 +1289,12 @@ the same issue.</p>
 <p>The starter template uses <code>new</code> for work ready to start.
 Adapt this prompt to your tracker’s fields and rules.</p>
 <pre class="agent-prompt"><code>Read and follow the tracker's AGENTS.md and any instructions
-in the linked project's AGENTS.md. Run pegboard next --limit 20
-in the tracker folder. If it fails, report the error and stop.
+in the linked project's AGENTS.md. In the tracker folder run
+pegboard next --field workflow=new
+If it fails, report the error and stop.
 
-Check the issue files in the order listed. Skip issues assigned
-to someone else. Choose the first issue with status: new that
+Read each issue in order with pegboard show ID. Skip those assigned
+to someone else. Choose the first issue with workflow: new that
 the tracker allows you to start. If none qualify, stop without
 changes.
 
@@ -1286,12 +1303,11 @@ then follow the tracker's steps for starting work. Work on this
 issue only. If a decision blocks you, record the question and
 stop. Otherwise report the result and request review as directed.</code></pre>
 <p>If your tracker has an <code>assignee</code> field, you can restrict
-the agent to issues assigned to it. Add this line and replace
-<code>codex</code> with the agent’s name in your tracker.</p>
-<pre class="agent-prompt"><code>Only consider issues with assignee: codex. Skip unassigned issues.</code></pre>
-<p>The limit applies before the agent checks status and
-assignment. If the first eligible issue is 21st, the agent
-will miss it. Remove <code>--limit 20</code> to search the entire list.</p>
+the agent to issues assigned to it. Replace the search in
+the prompt with this command, using the agent’s name.</p>
+<pre><code>pegboard next --field workflow=new --field assignee=codex --limit 20</code></pre>
+<p>Both filters apply before the limit. Use <code>--field assignee=</code>
+to find unassigned work.</p>
 <h3 id="older-agent-instructions"><a href="#older-agent-instructions">Opening an older tracker</a></h3>
 <p>When Pegboard recognizes the old starter introduction and
 generated reference, it moves your instructions into
@@ -1515,8 +1531,12 @@ removing <code>fields</code>.</p>
 </section>
 <section aria-labelledby="command-line-and-agents">
 <h2 id="command-line-and-agents"><a href="#command-line-and-agents">Command line</a></h2>
+<p>The <a href="../#cli-downloads">standalone CLI</a> runs all
+tracker commands without a display. Install Git separately
+for sync and revision recording. The desktop package includes
+the same commands and can also open documents in a window.</p>
 <h3 id="open-a-document"><a href="#open-a-document">Open a document</a></h3>
-<p>Run <code>pegboard</code> alone to restore the session. Pass a folder,
+<p>With the desktop app, run <code>pegboard</code> alone to restore the session. Pass a folder,
 file, HTTP or HTTPS address, or <code>-</code> for standard input.
 GitHub file pages and gists open as raw Markdown rendered
 for reading. Web links resolve relative to the page. Piped
@@ -1542,8 +1562,16 @@ to create a missing <code>AGENTS.md</code> or update the generated copy.
 </li>
 <li>
 <p><code>pegboard next --limit 5 --why</code> lists available work.
-Check the discussion and dependencies before taking an
-issue. Record the assignment and status in the issue.</p>
+Check the discussion and dependencies before taking an issue.
+Use <code>pegboard show 2</code> to read issue #2 and its comments.</p>
+</li>
+<li>
+<p>When allowed to start work, use
+<code>pegboard set 2 workflow=wip assignee=codex</code> to save both
+fields together. Adapt the names to your tracker. Edit the
+Markdown file directly for changes to the issue body.</p>
+<p>On a connected GitHub tracker, <code>set</code> and <code>comment</code> can
+queue changes for delivery. Get permission before sharing.</p>
 </li>
 <li>
 <p><code>pegboard comment 2 "Both photos open." --author Jack</code>
@@ -1552,7 +1580,7 @@ outside the tracker. Update the issue separately if its
 summary has changed.</p>
 </li>
 <li>
-<p><code>pegboard fmt --check FILE</code> checks layout. <code>pegboard fmt FILE</code> applies it. <code>pegboard check</code> validates the tracker.
+<p><code>pegboard fmt --check FILE</code> checks layout. <code>pegboard fmt FILE</code> applies it. <code>pegboard check FILE</code> validates one new issue. Omit the path to check the tracker.
 Check and format commands return 0 on success, 1 for
 outstanding problems and 2 if they could not run.</p>
 </li>
