@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pegboard · Local issue tracking for individuals and teams</title>
-  <meta name="description" content="A desktop issue tracker built on plain Markdown files in a folder you choose. Trace dependencies, work solo or as a small team, keep agents structured and sync with Git or GitHub Issues.">
-  <link rel="canonical" href="https://pegboard-issue-tracker.github.io/pegboard/">
+  <title>Auftrag · Mission command for people and agents</title>
+  <meta name="description" content="Mission command for people and AI agents. Direct fleets of agents without reading every chat, trace dependencies, and stay in charge of your project on plain local Markdown files.">
+  <link rel="canonical" href="https://auftrag-issue-tracker.github.io/auftrag/">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="icon" href="./icon.png" type="image/png">
   <link rel="stylesheet" href="./style.css">
 </head>
@@ -13,7 +14,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="./" aria-label="Pegboard home"><img src="./icon.png" width="32" height="32" alt=""><span>Pegboard</span></a>
+      <a class="brand" href="./" aria-label="Auftrag home"><img src="./icon.svg" width="32" height="32" alt=""><span>Auftrag</span></a>
       <nav aria-label="Main navigation">
         <a href="features/">Features</a>
         <a href="manifesto/">Manifesto</a>
@@ -24,9 +25,9 @@
   <main id="main">
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">Stay in Charge<br>of Your Project.</h1>
-        <p>A desktop issue tracker built on plain Markdown files in a folder you choose.</p>
-        <p>Keep complex work under control solo or as a small team, with or without AI agents.</p>
+        <h1 id="hero-title">Mission Command<br>for People and Agents.</h1>
+        <p>Direct dozens of AI agents and teammates without reading every chat—or losing command of your project.</p>
+        <p><em>Auftrag</em> (<code>OWF-trahk</code>, German for <em>mission</em>) is a desktop issue tracker and Markdown reader built on plain files in a folder you choose.</p>
       </div>
       <ul class="promises">
         <li>
@@ -46,7 +47,7 @@
         </li>
       </ul>
       <div class="invitation">
-        <a class="action" href="#downloads">Download Pegboard</a>
+        <a class="action" href="#downloads">Download Auftrag</a>
         <div>
           <p><strong>Free during Early Access.</strong> Use it locally or as a
           <a href="#github-issues">GitHub Issues client</a>.</p>
@@ -102,23 +103,24 @@
         lives. Open it and you’ll find a plain Markdown file for each
         issue, with screenshots, reports and discussions beside it.
         Search them with your own tools, back them up or edit them in
-        another app. If you leave Pegboard, there’s nothing to export.</p>
+        another app. If you leave Auftrag, there’s nothing to export.</p>
         <p>New trackers start local-only on your computer. When you
         want to share work across devices, agents or a small team,
         choose the sync model that fits: <a href="features/#git-sync">Git</a>
         gives you the fastest sync, the fewest conflicts and guided
         conflict review, while direct <a href="features/#github-issues">GitHub
         Issues</a> sync lets you take public reports or include
-        collaborators who don’t install Pegboard. Need both? Keep Git
+        collaborators who don’t install Auftrag. Need both? Keep Git
         as your fast hub and connect GitHub Issues through the bridge.
         <a href="features/#choosing-a-sync-mode">Compare sync modes</a>.</p>
-        <p>Pegboard is built for solo builders, local agents and small
-        teams rather than hundred-person concurrent editing.</p>
+        <p>Auftrag is built for solo builders and small teams directing
+        fleets of agents, rather than hundred-person concurrent human
+        editing.</p>
         <h3 id="github-issues">Try it with GitHub Issues</h3>
         <p>Pick an open source project you already follow, or try
         <a href="https://github.com/photoview/photoview/issues">Photoview</a>,
         a photo gallery. You can explore a project’s issues in
-        Pegboard even if nobody on the team uses it.</p>
+        Auftrag even if nobody on the team uses it.</p>
         <ol>
           <li>Choose <strong>Join Shared Tracker → GitHub Issues</strong>.</li>
           <li>Paste <strong class="repo-name">photoview/photoview</strong>
@@ -130,19 +132,19 @@
         </ol>
         <p>Without signing in, you get a local read-only copy you can
         search and read offline without changing anything on GitHub.</p>
-        <p>Pegboard isn’t limited to reading. Sign in with GitHub and
+        <p>Auftrag isn’t limited to reading. Sign in with GitHub and
         <a href="features/#choose-what-goes-back-to-github">choose what to send</a>:
         comment on existing issues, open new ones or enable full two-way
         sync to edit issues and dependencies from the desktop, subject
         to your repository permissions.</p>
-        <p>To follow Pegboard itself, paste
-        <strong class="repo-name">Pegboard-Issue-Tracker/pegboard</strong>.
-        Found a bug? <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/issues/new">Report it on GitHub</a>
+        <p>To follow Auftrag itself, paste
+        <strong class="repo-name">Auftrag-Issue-Tracker/auftrag</strong>.
+        Found a bug? <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/issues/new">Report it on GitHub</a>
         with your GitHub account.</p>
       </section>
       <section aria-labelledby="your-agents">
         <h2 id="your-agents">Your agents</h2>
-        <p>Give your agent the <a href="#cli-downloads">Pegboard CLI</a>.
+        <p>Give your agent the <a href="#cli-downloads">Auftrag CLI</a>.
         It can read an issue, start work and ask you for review.
         You can keep the whole project on your computer.</p>
         <p>Back in Photo Library, Codex has a question for Jack.</p>
@@ -170,7 +172,7 @@
         choose a different reviewer.</p>
         <p>On a server, install the
         <a href="#cli-downloads">standalone CLI</a>. Agents use
-        <code>pegboard-cli</code> for every tracker operation.</p>
+        <code>auft</code> for every tracker operation.</p>
         <p>The <a href="features/#agent-integration-guide">Agent Integration Guide</a>
         shows how to give an agent its first issue and how to
         schedule regular work.</p>
@@ -200,19 +202,19 @@
           If so, tell us how to reproduce it.</p>
         </blockquote>
         <p>A person sees the question by hovering over the field.
-        An agent reads it with <code>pegboard-cli context</code>. You can make
+        An agent reads it with <code>auft context</code>. You can make
         a section required so every open issue has an answer.
         You judge whether the explanation makes sense.</p>
         <p>If you own the repository, you can turn your issue sections
         into a <a href="features/#github-issue-forms">GitHub issue form</a>.
         Someone reports a bug under <strong>Problem</strong> on GitHub.
-        Your team sees the answer under <strong>Problem</strong> in Pegboard.</p>
+        Your team sees the answer under <strong>Problem</strong> in Auftrag.</p>
         <p>Read <a href="manifesto/">why we work this way</a>,
         adapt the template or start with a blank one.</p>
       </section>
       <section aria-labelledby="licensing">
         <h2 id="licensing">Files, licensing and Early Access</h2>
-        <p>Pegboard is built so your data never leaves your control.
+        <p>Auftrag is built so your data never leaves your control.
         Before you begin, you choose the folder where your issues
         live. Every issue, comment and attachment stays on disk as
         plain files you can read, script, back up or open in any
@@ -229,7 +231,7 @@
         and paid licenses will be offered. Whatever your license
         status, your local Markdown files remain untouched in the
         folder you chose—your work is never gated behind a license.
-        If you choose not to continue with Pegboard, you can sync
+        If you choose not to continue with Auftrag, you can sync
         your tracker to a public or private GitHub repository and
         keep managing your issues directly on GitHub Issues without
         losing your history. See
@@ -239,27 +241,27 @@
     </div>
     <section class="download shell" id="downloads" aria-labelledby="download-title">
       <p class="eyebrow">Free Early Access</p>
-      <h2 id="download-title">Download Pegboard for desktop</h2>
+      <h2 id="download-title">Download Auftrag for desktop</h2>
       <p>Includes the CLI and an auto-renewing Early Access license.
       No account or credit card required.</p>
       <!-- Keep the same asset names on each release so these URLs always fetch the latest build. -->
       <div class="platforms">
-        <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases/latest/download/pegboard-macos-arm64.tar.gz"
-           aria-label="Download Pegboard for macOS (Apple silicon, .tar.gz)">
+        <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auftrag-macos-arm64.tar.gz"
+           aria-label="Download Auftrag for macOS (Apple silicon, .tar.gz)">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
             <path d="M16.1 8c-.2-3.5 2.7-6.8 6.2-7-.1 3.5-2.8 6.8-6.2 7ZM24.5 17.1c0-2.6 1.3-4.7 3.4-6.1-1.6-2.2-3.8-3.3-6.3-3.3-2.4 0-4.2 1.5-5.6 1.5-1.5 0-3.3-1.4-5.3-1.4-4.1 0-7.8 3.4-7.8 9.1 0 5.6 4.6 13.6 8 13.6 1.9 0 2.8-1.3 5.4-1.3 2.5 0 3.2 1.3 5.3 1.3 2.8 0 5.6-4.9 6.9-7.8-2.5-1.1-4-3-4-5.6Z"/>
           </svg>
           <span>macOS<small>Apple silicon · .tar.gz</small></span>
         </a>
-        <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases/latest/download/pegboard-windows-x86_64.zip"
-           aria-label="Download Pegboard for Windows (x86-64, .zip)">
+        <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auftrag-windows-x86_64.zip"
+           aria-label="Download Auftrag for Windows (x86-64, .zip)">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
             <path d="M2 2h13v13H2zm15 0h13v13H17zM2 17h13v13H2zm15 0h13v13H17z"/>
           </svg>
           <span>Windows<small>x86-64 · .zip</small></span>
         </a>
-        <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases/latest/download/pegboard-linux-x86_64.tar.gz"
-           aria-label="Download Pegboard for Linux (x86-64, .tar.gz)">
+        <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auftrag-linux-x86_64.tar.gz"
+           aria-label="Download Auftrag for Linux (x86-64, .tar.gz)">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
             <path fill-rule="evenodd" d="M16 1c-4.7 0-7 3.3-7 8 0 4-5 7.2-5.3 13.2L2 24.5l-.5 3.2c-.1 1.1.5 1.6 1.7 1.8l6.1 1.2c2 .4 3.1-.2 3.9-1.6h5.6c.8 1.4 1.9 2 3.9 1.6l6.1-1.2c1.2-.2 1.8-.7 1.7-1.8l-.5-3.2-1.7-2.3C28 16 23 13 23 9c0-4.7-2.3-8-7-8Zm-3.6 11.7 3.6 2 3.6-2c2.2 2.2 4 5.4 4 9-2-1.5-3.1-.5-4.8 5a10 10 0 0 1-5.6 0c-1.7-5.5-2.8-6.5-4.8-5 0-3.6 1.8-6.8 4-9ZM11.7 8a1.8 2.5 0 1 1 3.6 0 1.8 2.5 0 1 1-3.6 0Zm5 0a1.8 2.5 0 1 1 3.6 0 1.8 2.5 0 1 1-3.6 0ZM13 11.3l3-1.4 3 1.4-3 1.7Z"/>
             <circle cx="14" cy="8.4" r="1"/><circle cx="18" cy="8.4" r="1"/>
@@ -271,24 +273,24 @@
       <p>Run <a href="features/#command-line-and-agents">tracker commands</a>
       on a server or agent runner without a display. The CLI is free
       to use without activation. Desktop packages include both
-      <code>pegboard-gui</code> and <code>pegboard-cli</code>.</p>
+      <code>auftrag-gui</code> and <code>auft</code>.</p>
       <div class="platforms">
-        <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases/latest/download/pegboard-cli-macos-arm64.tar.gz"
-           aria-label="Download Pegboard CLI for macOS (Apple silicon, .tar.gz)">
+        <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auft-macos-arm64.tar.gz"
+           aria-label="Download Auftrag CLI for macOS (Apple silicon, .tar.gz)">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
             <path d="M16.1 8c-.2-3.5 2.7-6.8 6.2-7-.1 3.5-2.8 6.8-6.2 7ZM24.5 17.1c0-2.6 1.3-4.7 3.4-6.1-1.6-2.2-3.8-3.3-6.3-3.3-2.4 0-4.2 1.5-5.6 1.5-1.5 0-3.3-1.4-5.3-1.4-4.1 0-7.8 3.4-7.8 9.1 0 5.6 4.6 13.6 8 13.6 1.9 0 2.8-1.3 5.4-1.3 2.5 0 3.2 1.3 5.3 1.3 2.8 0 5.6-4.9 6.9-7.8-2.5-1.1-4-3-4-5.6Z"/>
           </svg>
           <span>macOS CLI<small>Apple silicon · .tar.gz</small></span>
         </a>
-        <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases/latest/download/pegboard-cli-windows-x86_64.zip"
-           aria-label="Download Pegboard CLI for Windows (x86-64, .zip)">
+        <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auft-windows-x86_64.zip"
+           aria-label="Download Auftrag CLI for Windows (x86-64, .zip)">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
             <path d="M2 2h13v13H2zm15 0h13v13H17zM2 17h13v13H2zm15 0h13v13H17z"/>
           </svg>
           <span>Windows CLI<small>x86-64 · .zip</small></span>
         </a>
-        <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases/latest/download/pegboard-cli-linux-x86_64.tar.gz"
-           aria-label="Download Pegboard CLI for Linux (x86-64, .tar.gz)">
+        <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auft-linux-x86_64.tar.gz"
+           aria-label="Download Auftrag CLI for Linux (x86-64, .tar.gz)">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
             <path fill-rule="evenodd" d="M16 1c-4.7 0-7 3.3-7 8 0 4-5 7.2-5.3 13.2L2 24.5l-.5 3.2c-.1 1.1.5 1.6 1.7 1.8l6.1 1.2c2 .4 3.1-.2 3.9-1.6h5.6c.8 1.4 1.9 2 3.9 1.6l6.1-1.2c1.2-.2 1.8-.7 1.7-1.8l-.5-3.2-1.7-2.3C28 16 23 13 23 9c0-4.7-2.3-8-7-8Zm-3.6 11.7 3.6 2 3.6-2c2.2 2.2 4 5.4 4 9-2-1.5-3.1-.5-4.8 5a10 10 0 0 1-5.6 0c-1.7-5.5-2.8-6.5-4.8-5 0-3.6 1.8-6.8 4-9ZM11.7 8a1.8 2.5 0 1 1 3.6 0 1.8 2.5 0 1 1-3.6 0Zm5 0a1.8 2.5 0 1 1 3.6 0 1.8 2.5 0 1 1-3.6 0ZM13 11.3l3-1.4 3 1.4-3 1.7Z"/>
             <circle cx="14" cy="8.4" r="1"/><circle cx="18" cy="8.4" r="1"/>
@@ -297,9 +299,9 @@
         </a>
       </div>
       <p class="feedback">SHA-256 checksums for
-      <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases/latest/download/pegboard-cli-macos-arm64.tar.gz.sha256">macOS</a>,
-      <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases/latest/download/pegboard-cli-windows-x86_64.zip.sha256">Windows</a> and
-      <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/releases/latest/download/pegboard-cli-linux-x86_64.tar.gz.sha256">Linux</a></p>
+      <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auft-macos-arm64.tar.gz.sha256">macOS</a>,
+      <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auft-windows-x86_64.zip.sha256">Windows</a> and
+      <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auft-linux-x86_64.tar.gz.sha256">Linux</a></p>
       <p class="feedback"><a href="#github-issues">How to open a public GitHub project</a></p>
     </section>
     <div class="shell closing">
@@ -309,9 +311,9 @@
     </div>
   </main>
   <footer class="shell site-footer">
-    <a class="brand" href="./"><img src="./icon.png" width="24" height="24" alt="">Pegboard</a>
-    <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/issues/new">Report a bug or request a feature</a>
-    <a href="mailto:hello@pegboard.example">hello@pegboard.example</a>
+    <a class="brand" href="./"><img src="./icon.svg" width="24" height="24" alt="">Auftrag</a>
+    <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/issues/new">Report a bug or request a feature</a>
+    <a href="mailto:hello@auftrag.example">hello@auftrag.example</a>
   </footer>
 </body>
 </html>

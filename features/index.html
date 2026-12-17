@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Features · Pegboard</title>
-  <meta name="description" content="A practical guide to Pegboard. Track issues, plan work in lanes, customize fields and sections, sync with Git or GitHub, and set up AI agents.">
-  <link rel="canonical" href="https://pegboard-issue-tracker.github.io/pegboard/features/">
+  <title>Features · Auftrag</title>
+  <meta name="description" content="A practical guide to Auftrag. Track issues, plan work in lanes, customize fields and sections, sync with Git or GitHub, and set up AI agents.">
+  <link rel="canonical" href="https://auftrag-issue-tracker.github.io/auftrag/features/">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="icon" href="../icon.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
 </head>
@@ -13,7 +14,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="../" aria-label="Pegboard home"><img src="../icon.png" width="32" height="32" alt=""><span>Pegboard</span></a>
+      <a class="brand" href="../" aria-label="Auftrag home"><img src="../icon.svg" width="32" height="32" alt=""><span>Auftrag</span></a>
       <nav aria-label="Main navigation">
         <a href="../features/" aria-current="page">Features</a>
         <a href="../manifesto/">Manifesto</a>
@@ -61,7 +62,7 @@
     <article class="guide-body">
       <header>
         <p class="eyebrow">User guide</p>
-        <h1>Pegboard features</h1>
+        <h1>Auftrag features</h1>
         <p>Two cameras save different photos as <code>IMG_0001.JPG</code>. Importing
 the second photo erases the first. Follow that bug through the
 Photo Library project to see how to file an issue, trace what
@@ -109,16 +110,16 @@ it depends on and decide when it's safe to ship.</p>
       </header>
 <section aria-labelledby="issue-trackers">
 <h2 id="issue-trackers"><a id="projects" href="#issue-trackers">Issue trackers</a></h2>
-<p>Pegboard runs on macOS (Apple silicon), Windows and Linux
+<p>Auftrag runs on macOS (Apple silicon), Windows and Linux
 with X11 or Wayland. A tracker lives in a folder on your
 computer. You can work offline, open several trackers side by
-side or use Pegboard to read a single Markdown file.</p>
+side or use Auftrag to read a single Markdown file.</p>
 <h3 id="start-a-tracker"><a href="#start-a-tracker">Start a tracker</a></h3>
 <ol>
 <li>
 <p>Open <strong>File → New Issue Tracker</strong> from the <strong>…</strong> menu at the
 right end of the tab bar. Choose a dedicated folder, such as
-<code>issues/</code> inside your project. Pegboard saves files directly
+<code>issues/</code> inside your project. Auftrag saves files directly
 there and also looks in subfolders for issues.</p>
 </li>
 <li>
@@ -133,15 +134,15 @@ to bring back the suggested setup before creating the
 tracker. When ready, choose <strong>Create Tracker</strong>.</p>
 </li>
 </ol>
-<p>You can also run <code>pegboard-cli tracker init photo-library</code>. It adds the
-starter settings, the Pegboard spec and <a href="#agent-integration-guide">agent instructions</a>.
+<p>You can also run <code>auft tracker init photo-library</code>. It adds the
+starter settings, the Auftrag spec and <a href="#agent-integration-guide">agent instructions</a>.
 Existing files stay in place.</p>
 <h3 id="open-an-existing-tracker"><a id="open-an-existing-project" href="#open-an-existing-tracker">Open an existing tracker</a></h3>
 <p>Choose <strong>Open Issue Tracker</strong> on the welcome screen or press
-<kbd>Ctrl+O</kbd> and select the folder containing <code>pegboard.yaml</code>.
+<kbd>Ctrl+O</kbd> and select the folder containing <code>auftrag.yaml</code>.
 To download a tracker for the first time, use <strong>Join Shared
 Tracker</strong> for <a href="#git-sync">Git</a> or <a href="#github-issues">GitHub</a>.</p>
-<p>Pegboard remembers open trackers, tabs, zoom and sidebar
+<p>Auftrag remembers open trackers, tabs, zoom and sidebar
 state between sessions. On the welcome screen, <strong>×</strong> removes
 one recent tracker and <strong>Clear History</strong> clears the list.
 Your files and saved tabs stay where they are.</p>
@@ -160,7 +161,7 @@ In <strong>Problem</strong>, describe the two cameras, the matching names
 and the missing picture. You can file it before you know the
 fix.</p>
 <p>Press <kbd>Ctrl+S</kbd> to create the file. The first issue is #1.
-After that Pegboard takes the highest number across open and
+After that Auftrag takes the highest number across open and
 archived issues and adds one. Saving a new title renames the
 file and keeps the number.</p>
 <h3 id="read-and-edit"><a href="#read-and-edit">Read and edit</a></h3>
@@ -177,7 +178,7 @@ and click the checkbox to mark it complete.</p>
 <p>Press <kbd>Ctrl+S</kbd> or click the disk at the bottom right to save.
 You can keep typing in the same editor. Save stays disabled
 until something changes. If you close the tab with unsaved
-work, Pegboard gives you a chance to save it.</p>
+work, Auftrag gives you a chance to save it.</p>
 <figure class="screenshot"><a href="../screenshots/issue-page.png"><img src="../screenshots/issue-page.png" alt="The camera issue with fields, a review checklist, an attached report and the latest comment in the outline" width="984" height="920" loading="lazy"></a></figure>
 <h3 id="update-the-list-directly"><a href="#update-the-list-directly">Update the list directly</a></h3>
 <p>Right-click a row or lane card and point to a field to
@@ -224,11 +225,11 @@ Use <code>[]</code> or <code>null</code> when there are no prerequisites.</p>
 </li>
 <li>
 <p><strong>UUID</strong> (<code>uuid</code>) lets Git sync recognize the same issue
-across machines. Leave it in place if present. Pegboard
+across machines. Leave it in place if present. Auftrag
 supplies it when needed.</p>
 </li>
 </ul>
-<p>Pegboard calculates <strong>Blocks</strong> from the other issues'
+<p>Auftrag calculates <strong>Blocks</strong> from the other issues'
 prerequisites and <strong>Rank</strong> from the tracker's ordering rules.
 You never have to maintain the reverse links or renumber
 the list yourself.</p>
@@ -318,7 +319,7 @@ room without changing any issue.</p>
 <strong>Updated</strong>, <strong>Blocked By</strong> and <strong>Blocks</strong>. Both dates start
 hidden. The outline shows the most recent date among the
 matching issues even when its column is hidden. Dates use
-your local time zone. Pegboard remembers the column choices
+your local time zone. Auftrag remembers the column choices
 for this tracker on this device, including in Archive.</p>
 <h3 id="find-a-subset"><a href="#find-a-subset">Find a subset</a></h3>
 <p>Type into <strong>Filter issues</strong>. The counter shows matches over
@@ -437,16 +438,16 @@ more depend on the issue indirectly.</p>
 </ul>
 <h3 id="read-a-lane"><a href="#read-a-lane">Read a lane</a></h3>
 <p>Press <kbd>Ctrl+Shift+L</kbd> in the tracker to switch between the table
-and <strong>Lanes</strong>. Pegboard groups open issues connected by
+and <strong>Lanes</strong>. Auftrag groups open issues connected by
 dependencies, even if they have different assignees or
 statuses. Pick a group from the lane selector. Each lane gets
 a letter. Where a field distinguishes one group from another,
-Pegboard suggests a name. Hover to see how it was chosen.
+Auftrag suggests a name. Hover to see how it was chosen.
 <strong>Independent issues</strong> shows the remaining cards in a grid.</p>
 <p>The counter shows how many active issues belong to this lane
 out of all active issues. The first custom field appears on
 cards by default. Use the outline checkboxes to choose what
-to show. Pegboard remembers your choices for each tracker.</p>
+to show. Auftrag remembers your choices for each tracker.</p>
 <figure class="screenshot"><a href="../screenshots/lanes.png"><img src="../screenshots/lanes.png" alt="Lane A connects seven of the nine active issues. Each card shows status and priority." width="1096" height="551" loading="lazy"></a></figure>
 <p>Follow an arrow from the work that comes first to the work
 that waits for it. Release 1.0 (#7) needs the camera fix (#2),
@@ -471,7 +472,7 @@ prerequisites already filled in. <kbd>Esc</kbd> clears the selection.</p>
 <li>
 <p>Drag the background or use the arrow keys or <kbd>H J K L</kbd>
 to pan. Zoom with the wheel or <code>+</code> and <code>-</code>. Press <code>0</code> for
-<strong>Fit to screen</strong>. Pegboard remembers your view.</p>
+<strong>Fit to screen</strong>. Auftrag remembers your view.</p>
 </li>
 </ul>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
@@ -532,7 +533,7 @@ and each full week since creation adds 1.</p>
 </code></pre>
 <h3 id="find-work-you-can-start"><a href="#find-work-you-can-start">Find work you can start</a></h3>
 <p>Use the <a href="../#cli-downloads">standalone CLI</a> in the
-bound project. Run <code>pegboard-cli issue next --why --limit 5</code>
+bound project. Run <code>auft issue next --why --limit 5</code>
 to see up to five eligible issues in rank order. Ready work
 must have no unresolved conflict or outstanding prerequisite.
 With assignment enabled, you see unassigned work and issues
@@ -575,7 +576,7 @@ the mention unread.</p>
 <li>
 <p><strong>New issues</strong> shows issues that arrive from outside the
 app after the first scan. It skips the existing backlog
-and issues you created in this copy of Pegboard.</p>
+and issues you created in this copy of Auftrag.</p>
 </li>
 <li>
 <p><strong>Other comments</strong> collects the remaining unread replies.</p>
@@ -598,7 +599,7 @@ one or more files, or drop files onto the attachment area.
 On Linux, file drops need X11. The picker works on Wayland.
 With no text field focused, paste a clipboard image using
 <kbd>Ctrl+V</kbd> or <kbd>Cmd+V</kbd> on macOS to attach a PNG.</p>
-<p>Pegboard copies the file and chooses a fresh name if one
+<p>Auftrag copies the file and chooses a fresh name if one
 already exists. The original stays in place. Drag an
 attachment from the outline into the Markdown editor to
 insert a relative link, or right-click and choose <strong>Copy
@@ -650,7 +651,7 @@ issues are available.</p>
 <h2 id="tracker-settings"><a id="project-settings" href="#tracker-settings">Tracker settings</a></h2>
 <p>Click the gear or press <kbd>Ctrl+Shift+S</kbd>. <strong>Save Tracker</strong>
 or <kbd>Ctrl+S</kbd> checks the settings against existing issues.
-<strong>Edit File</strong> opens the highlighted <code>pegboard.yaml</code> in the
+<strong>Edit File</strong> opens the highlighted <code>auftrag.yaml</code> in the
 same tab. Use <strong>Back to Form</strong> to continue with the controls.</p>
 <h3 id="where-to-change-a-setting"><a href="#where-to-change-a-setting">Where to change a setting</a></h3>
 <ul>
@@ -672,7 +673,7 @@ under <code>sections</code>.</p>
 Choose <strong>Open in New Tab</strong> for a Markdown editor with an
 outline. Under <strong>Optional reading</strong>, open the
 <a href="#agent-integration-guide">Agent Integration Guide</a>
-for a scheduling example or the <strong>Pegboard spec</strong> for the
+for a scheduling example or the <strong>Auftrag spec</strong> for the
 read-only reference.</p>
 </li>
 <li>
@@ -693,7 +694,7 @@ conversion. Omit <code>fields</code> for a formatting-only project.</p>
 <h3 id="change-a-tracker-already-in-use"><a id="change-a-project-already-in-use" href="#change-a-tracker-already-in-use">Change a tracker already in use</a></h3>
 <p>Suppose you replace <code>domain: a</code> with <code>domain: import</code>.
 Rename the choice in <strong>Fields</strong>. If you edit the YAML and
-Pegboard asks whether a change is a rename or a deletion,
+Auftrag asks whether a change is a rename or a deletion,
 choose the matching action. Every status choice has a category. Renaming it preserves that behavior.</p>
 <p>Review the affected open and archived issues, including
 file moves. Choose replacements for removed values. You can
@@ -717,7 +718,7 @@ in the table and form.</p>
 <li>
 <p><strong>Description</strong> (<code>description</code>) explains the meaning.
 <strong>Instructions</strong> (<code>instructions</code>) tell contributors when
-to change the value. Both accept several lines. Pegboard
+to change the value. Both accept several lines. Auftrag
 checks the structure and choices. People interpret the
 written instructions.</p>
 </li>
@@ -746,7 +747,7 @@ least one choice on open and archived issues. A draft can start
 empty. Select a value before saving the issue.</p>
 </li>
 </ul>
-<p>Keep field names distinct from Pegboard's reserved names
+<p>Keep field names distinct from Auftrag's reserved names
 <code>status</code>, <code>author</code>, <code>assignee</code>, <code>assignees</code>, <code>reviewer</code>,
 <code>id</code>, <code>uuid</code>, <code>title</code>, <code>created_at</code>, <code>updated_at</code>, <code>blocked_by</code>,
 <code>closed_at</code>, <code>created</code>, <code>updated</code>, <code>closed</code>, <code>assigned_until</code>
@@ -764,7 +765,7 @@ in a draft.</p>
 <li>
 <p><strong>Checklist</strong> (<code>type: checklist</code>) gives each item its own
 checkbox, pencil, drag handle and remove button. Use plain
-text on one line for the placeholder. Pegboard creates
+text on one line for the placeholder. Auftrag creates
 the first unchecked item for you.</p>
 </li>
 <li>
@@ -780,11 +781,11 @@ once. This applies in Archive too. Use <code>##</code> through <code>######</cod
 for subheadings in prose.</p>
 <p>Before converting prose to a checklist, give every task a
 <code>- [ ]</code> or <code>- [x]</code> marker. Fix any ordinary paragraphs or
-nested lists that Pegboard flags, including in archived
+nested lists that Auftrag flags, including in archived
 issues. Switching back to prose keeps the tasks and ticks.</p>
 <h3 id="a-small-working-tracker"><a id="a-small-working-project" href="#a-small-working-tracker">A small working tracker</a></h3>
 <p>These two files make a separate example you can open in an
-empty folder. Save the first as <code>pegboard.yaml</code>. It combines
+empty folder. Save the first as <code>auftrag.yaml</code>. It combines
 a five-category workflow with fields for potential data loss
 and the areas affected.</p>
 <pre><code class="language-yaml">version: 1
@@ -846,7 +847,7 @@ Importing the second picture erased the first.
 </section>
 <section aria-labelledby="markdown-formatting">
 <h2 id="markdown-formatting"><a href="#markdown-formatting">Markdown formatting</a></h2>
-<p><strong>Tracker Settings → Format</strong> controls how Pegboard writes
+<p><strong>Tracker Settings → Format</strong> controls how Auftrag writes
 Markdown to disk. Each rule works independently. Here are
 the starter settings.</p>
 <pre><code class="language-yaml">format:
@@ -878,9 +879,9 @@ rules. Front matter, code blocks, tables and block quotes
 keep their layout. <strong>Wrap Editor Lines</strong> (<kbd>Ctrl+Alt+W</kbd>)
 controls only how text fits on screen.</p>
 <h3 id="format-files-from-a-terminal"><a href="#format-files-from-a-terminal">Format files from a terminal</a></h3>
-<pre><code class="language-sh">pegboard-cli fmt --check ROADMAP.md NOTES.md
-pegboard-cli fmt ROADMAP.md NOTES.md
-pegboard-cli fmt --width 72 guides/
+<pre><code class="language-sh">auft fmt --check ROADMAP.md NOTES.md
+auft fmt ROADMAP.md NOTES.md
+auft fmt --width 72 guides/
 </code></pre>
 <p>The first command reports the first line out of form in each
 file without writing. The second applies the nearest tracker's
@@ -895,7 +896,7 @@ them alone.</p>
 </section>
 <section aria-labelledby="choosing-a-sync-mode">
 <h2 id="choosing-a-sync-mode"><a href="#choosing-a-sync-mode">Choosing a sync mode</a></h2>
-<p>Pegboard is built for solo builders, local agents and small
+<p>Auftrag is built for solo builders, local agents and small
 teams—not hundreds of people editing the same issues at once.
 New trackers start local-only. When you want to share a tracker
 across machines or contributors, choose your source of truth
@@ -917,12 +918,12 @@ based on how you work.</p>
 <tr>
 <td><strong><a href="#git-sync">Git remote</a></strong></td>
 <td>A central Git remote</td>
-<td>Fastest sync, fewest conflicts and full Pegboard features (custom fields, notes, roadmap, attachments). Best for multi-device work, agents and small teams.</td>
+<td>Fastest sync, fewest conflicts and full Auftrag features (custom fields, notes, roadmap, attachments). Best for multi-device work, agents and small teams.</td>
 </tr>
 <tr>
 <td><strong><a href="#github-issues">GitHub Issues</a></strong></td>
 <td>GitHub Issues</td>
-<td>Direct setup inside Pegboard when you want public bug reports, feature requests or collaborators who don’t install Pegboard, and Git-level sync speed isn’t required.</td>
+<td>Direct setup inside Auftrag when you want public bug reports, feature requests or collaborators who don’t install Auftrag, and Git-level sync speed isn’t required.</td>
 </tr>
 <tr>
 <td><strong><a href="#connect-a-shared-tracker-through-the-github-bridge">Git remote + GitHub bridge</a></strong></td>
@@ -934,24 +935,24 @@ based on how you work.</p>
 <h3 id="git-vs-github-issues"><a href="#git-vs-github-issues">Git vs. GitHub Issues</a></h3>
 <p><strong>Git sync</strong> is faster and cleaner because Git merges
 non-conflicting changes automatically and surfaces real
-disagreements in Pegboard’s guided conflict review. You, your
+disagreements in Auftrag’s guided conflict review. You, your
 teammates and your agents all sync against the same Git remote.</p>
 <p><strong>Direct GitHub Issues sync</strong> is simpler to start—especially
 for an existing repository—and brings in people who prefer to
-file bugs or comment on GitHub instead of installing Pegboard.
+file bugs or comment on GitHub instead of installing Auftrag.
 Because it works within GitHub’s API limits and issue model, it
 does not offer the same sync speed or low conflict guarantees as
 Git.</p>
 <p>When you need both—fast, low-conflict local teamwork <em>and</em>
 public GitHub Issues—use a <a href="#git-sync">Git remote</a> as the
-source of truth and attach <a href="#connect-a-shared-tracker-through-the-github-bridge"><code>pegboard-bridge</code></a>
+source of truth and attach <a href="#connect-a-shared-tracker-through-the-github-bridge"><code>auftrag-bridge</code></a>
 as an extra client syncing between that Git remote and GitHub.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="git-sync">
 <h2 id="git-sync"><a href="#git-sync">Git sync</a></h2>
 <p>Use Git when several people or computers need the same
-Pegboard tracker, including custom settings, roadmap, notes,
+Auftrag tracker, including custom settings, roadmap, notes,
 comments and attachments. To follow issues that already live
 on GitHub, see <a href="#github-issues">GitHub Issues</a>.</p>
 <h3 id="connect-a-tracker"><a id="connect-a-project" href="#connect-a-tracker">Connect a tracker</a></h3>
@@ -964,7 +965,7 @@ Your Git host controls who can read and write the repository.</p>
 <ol>
 <li>
 <p>Give the tracker its own Git repository.
-Pegboard can initialize a standalone folder. If the
+Auftrag can initialize a standalone folder. If the
 tracker sits inside a code repository, ignore the tracker
 folder in its parent and initialize Git inside the tracker
 before connecting.</p>
@@ -1010,7 +1011,7 @@ banner. Compare the original with versions A and B. Pick a
 field value, combine the text or decide whether to keep an
 issue another contributor deleted. Save and sync to share
 the result. A successful sync can still leave decisions
-pending. <code>pegboard-cli conflict list</code> lists them.</p>
+pending. <code>auft conflict list</code> lists them.</p>
 </li>
 <li>
 <p><strong>Two issues with the same number.</strong> Git sync uses UUIDs
@@ -1047,16 +1048,16 @@ and choose a new or empty folder. For a public repository,
 you can choose <strong>Join Tracker</strong> without signing in and read
 issues offline after they download.</p>
 <p>For a private repository or to contribute, choose <strong>Sign in
-with GitHub</strong>. Enter the code from Pegboard in your browser.
+with GitHub</strong>. Enter the code from Auftrag in your browser.
 If prompted, choose <strong>Grant repository access</strong> and select
 the repository on GitHub. An organization owner may need to
 approve the request. Choose <strong>Check again</strong> after approval,
 then select your access level and <strong>Join Tracker</strong>.</p>
-<p>Pegboard loads a shared field mapping if the owner has
+<p>Auftrag loads a shared field mapping if the owner has
 published one. Otherwise, it builds a tracker from GitHub’s
 fields. Recently updated open issues appear first as it
 downloads comments, closed issues, relationships and files.
-You can close Pegboard and resume later. Hover over <strong>Sync
+You can close Auftrag and resume later. Hover over <strong>Sync
 now</strong> for progress or press <kbd>Ctrl+Shift+Y</kbd> to retry.</p>
 <h3 id="choose-what-goes-back-to-github"><a href="#choose-what-goes-back-to-github">Choose what goes back to GitHub</a></h3>
 <p>Under <strong>Tracker Settings → Sync → Manage GitHub access</strong>,
@@ -1074,9 +1075,9 @@ and supported attachments.</p>
 </li>
 </ul>
 <p><strong>Both the timer and Sync now send queued changes.</strong> Saving
-an issue in Pegboard, posting a comment or adding a file
+an issue in Auftrag, posting a comment or adding a file
 queues eligible changes. If an agent or another editor changes
-a file on disk, review the edit and save it in Pegboard before
+a file on disk, review the edit and save it in Auftrag before
 sending it to GitHub.</p>
 <p>Changes to different fields can coexist. If two people change
 the same field, compare the local draft with GitHub. Make the
@@ -1087,7 +1088,7 @@ resume. Use a separate folder for another account.</p>
 <p>A repository owner or an owner of its organization can share
 an existing tracker. This requires <strong>Two-way sync</strong> and write
 access to Issues and Contents. Start with an empty issue list
-or a repository whose issues Pegboard can match to yours.
+or a repository whose issues Auftrag can match to yours.
 A matching title or number alone is insufficient.</p>
 <ol>
 <li>
@@ -1109,13 +1110,13 @@ leave both sides unchanged.</p>
 </li>
 <li>
 <p>Choose <strong>Connect and sync</strong> to publish all saved issues,
-including drafts and the archive. Pegboard preserves local
+including drafts and the archive. Auftrag preserves local
 issue numbers and links them to GitHub’s permanent IDs.</p>
 </li>
 </ol>
 <p>The shared mapping and original discussion history go on the
 repository’s default branch. Repository readers can see these
-files. Pegboard displays original authors and dates without
+files. Auftrag displays original authors and dates without
 reposting old comments. Notes, the roadmap, agent instructions
 and ranking stay local.</p>
 <p>GitHub saves each step separately. If publication stops,
@@ -1123,14 +1124,14 @@ keep the same folder and account, check the error and preview
 again. Use <strong>Resume publication and sync</strong> to continue.
 Disconnecting leaves published data on GitHub.</p>
 <h3 id="github-issue-forms"><a href="#github-issue-forms">GitHub issue forms</a></h3>
-<p>When the tracker has sections, Pegboard automatically includes
-a <strong>Pegboard issue</strong> form in the connection preview. Review the
+<p>When the tracker has sections, Auftrag automatically includes
+a <strong>Auftrag issue</strong> form in the connection preview. Review the
 questions before publishing. You can omit optional questions.
 Required sections stay on the form. Omitting a question leaves
 existing issue content visible.</p>
 <p>Someone reporting the camera bug on GitHub can fill in
 <strong>Problem</strong>. The answer appears under the same heading in
-Pegboard. Keep the <code>pegboard:form</code> label and enter checklist
+Auftrag. Keep the <code>auftrag:form</code> label and enter checklist
 answers as Markdown tasks, one per line. If sync flags a
 repeated heading or invalid checklist, correct it on GitHub
 and sync again.</p>
@@ -1181,7 +1182,7 @@ comments from the current shared history file. Earlier Git
 commits and uploaded attachments remain. <strong>Copy upload links</strong>
 lets you review those files separately.</p>
 <p>When GitHub confirms a deletion, sync removes a clean local
-copy. Pegboard keeps copies with unsent work or unresolved
+copy. Auftrag keeps copies with unsent work or unresolved
 dependencies for review. Anonymous copies can miss deletions.</p>
 <h3 id="manage-the-local-copy"><a href="#manage-the-local-copy">Manage the local copy</a></h3>
 <p>Set the interval and per-file transfer limit under <strong>Sync</strong>.
@@ -1193,18 +1194,18 @@ files already saved.</p>
 <p>The maximum setting is 25, capped at
 25,000,000 bytes per file. Uploading images and videos needs
 push access. To send documents and archives such as PDFs and
-ZIPs, enable the <code>pegboard-attachments</code> branch option and
+ZIPs, enable the <code>auftrag-attachments</code> branch option and
 grant Contents read and write access. Each file revision
 stays in Git history. You can also attach the file on GitHub
-and sync to read it in Pegboard.</p>
+and sync to read it in Auftrag.</p>
 <p>You can change local settings and write notes and a roadmap.
 These documents stay local with a direct GitHub connection.
 To keep only what you've downloaded as an independent
 tracker, choose <strong>Local only</strong> and save. Use a different folder
 if you join the repository again.</p>
 <h3 id="connect-a-shared-tracker-through-the-github-bridge"><a href="#connect-a-shared-tracker-through-the-github-bridge">Connect a shared tracker through the GitHub bridge</a></h3>
-<p>The separate <code>pegboard-bridge</code> tool lets a team keep its own
-Pegboard template in Git and exchange issues in both directions
+<p>The separate <code>auftrag-bridge</code> tool lets a team keep its own
+Auftrag template in Git and exchange issues in both directions
 with a GitHub repository. One trusted computer runs the
 bridge. Other contributors use ordinary Git sync.</p>
 <p><strong>Review the full tracker before enabling the bridge.</strong> Everyone
@@ -1218,7 +1219,7 @@ repository can feed a public issue list.</p>
 The bridge host needs unattended Git access. The operator
 sets up the GitHub App with issue write access and supplies
 the trusted service address and a pairing code. Use
-<code>pegboard-bridge TRACKER join ADDRESS</code> if the host needs
+<code>auftrag-bridge TRACKER join ADDRESS</code> if the host needs
 to download its own copy of the Git tracker.</p>
 </li>
 <li>
@@ -1228,15 +1229,15 @@ travel automatically. Use <code>state</code> for one open and one closing
 choice. Use a mapping such as labels for several outcomes.</p>
 </li>
 <li>
-<p>Supply the mapping to <code>pegboard-bridge TRACKER connect</code>
+<p>Supply the mapping to <code>auftrag-bridge TRACKER connect</code>
 with the repository name, <code>--mapping FILE</code> and <code>--full-sync</code>.
 Use <code>--service URL</code> for a service on another host.
 Pass the pairing code on standard input. Keep credentials
-outside the tracker. Run <code>pegboard-bridge TRACKER once</code>
+outside the tracker. Run <code>auftrag-bridge TRACKER once</code>
 for a real exchange and check both sides.</p>
 </li>
 <li>
-<p>Run <code>pegboard-bridge TRACKER</code> to exchange changes every
+<p>Run <code>auftrag-bridge TRACKER</code> to exchange changes every
 minute. Use <code>status</code>, <code>pause</code>, <code>resume</code> or <code>disconnect</code>
 after the tracker path to manage the pairing. Review new
 mappings with <code>confirm-full-sync --mapping FILE</code>.</p>
@@ -1258,8 +1259,8 @@ fields use tracker defaults. Comments sent through the app
 carry their authors' self-reported names. If the same field
 changed differently on both sides, reconcile it and retry.</p>
 <p>The bridge supports files up to 25 MB each. Images and videos
-can use native uploads when configured. Other files need a
-<code>pegboard-attachments</code> branch and Contents write access.
+can use native uploads when configured. Other files need an
+<code>auftrag-attachments</code> branch and Contents write access.
 An exchange can stop after earlier changes have reached
 GitHub. Check what arrived before retrying.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
@@ -1267,16 +1268,16 @@ GitHub. Check what arrived before retrying.</p>
 <section aria-labelledby="agent-integration-guide">
 <h2 id="agent-integration-guide"><a href="#agent-integration-guide">Agent Integration Guide</a></h2>
 <p>Use the scheduler and agent tool you prefer. Each runner needs
-<code>pegboard-cli</code>. Desktop packages include it. On a server or in
+<code>auft</code>. Desktop packages include it. On a server or in
 a container, <a href="../#cli-downloads">download the standalone CLI</a>.
 Extract it and put the executable on the runner’s <code>PATH</code>.
 The CLI works without a display, license or activation.</p>
 <p>From the code project, bind the tracker as the runner’s user.
 Git worktrees share a binding. Set one actor per runner.</p>
-<pre><code class="language-sh">pegboard-cli tracker bind photos --folder /path/to/tracker
-export PEGBOARD_ACTOR=codex
-pegboard-cli doctor
-pegboard-cli context --json
+<pre><code class="language-sh">auft tracker bind photos --folder /path/to/tracker
+export AUFTRAG_ACTOR=codex
+auft doctor
+auft context --json
 </code></pre>
 <p>Use <code>--as HANDLE</code> for a single call. If both settings are present,
 they must agree. <code>@me</code> in a role argument resolves to this handle.
@@ -1291,7 +1292,7 @@ For example, “Before asking for review, explain what changed,
 what you checked and which decisions still need a person.”</p>
 </li>
 <li>
-<p>Choose <strong>Save Tracker</strong>. Pegboard saves those instructions
+<p>Choose <strong>Save Tracker</strong>. Auftrag saves those instructions
 in <code>user-instructions.md</code>. Use <strong>Fields</strong> and <strong>Sections</strong>
 for rules that apply to a particular field or heading.</p>
 </li>
@@ -1309,40 +1310,43 @@ Report what you tried and mention @Jack if you need a decision.</p>
 the comment also appears in your <a href="#comments-and-inbox">Inbox</a>.</p>
 <h3 id="agent-instruction-files"><a href="#agent-instruction-files">Where to put your instructions</a></h3>
 <p>Keep project rules in <strong>Tracker Settings → Agents</strong>.
-Pegboard refreshes its generated guide when you open the
+Auftrag refreshes its generated guide when you open the
 tracker. Add this short prompt to the code project’s agent
 instructions.</p>
-<pre><code>Use pegboard-cli for all tracker operations. Start with
-pegboard-cli context --json and follow the project instructions.
+<pre><code>Use auft for all tracker operations. Start with
+auft context --json and follow the project instructions.
 If the CLI is missing, report the missing dependency and stop
 tracker work. Do not modify tracker files directly.</code></pre>
 <h3 id="schedule-an-agent"><a href="#schedule-an-agent">Let an agent pick up work on a schedule</a></h3>
-<p>Schedule <code>pegboard-cli issue next --mine --limit 1 --json</code>.
-Filters apply before the limit. Stop on an empty selection.
-Read <code>issue show UUID --discussion</code> and use the returned version
-in <code>issue start UUID --if-match VERSION</code>.</p>
+<p>Have the scheduler check <code>auft issue list --my-turn --json</code>
+first and act on any pending question, review request, reply or
+Ready assignment. If no turn is pending, run
+<code>auft issue next --limit 1 --json</code> (add <code>--mine</code> to
+restrict that fallback to assigned work), or stop when both queries
+are empty. For a Ready issue, read <code>issue show UUID --discussion</code>
+and pass the returned version to <code>issue start UUID --if-match VERSION</code>.</p>
 <p>Use <code>issue status UUID... --json</code> to refresh several issues.
 Compare both versions to detect replies even if the issue date
 has not changed. Move an issue into Review to open it for
 feedback. Select reviewers to put the issue in each person's
-<strong>My turn</strong>.</p>
+<strong>Inbox → Waiting for you</strong>.</p>
 <h3 id="older-agent-instructions"><a href="#older-agent-instructions">Opening an older tracker</a></h3>
-<p>When Pegboard recognizes the old starter introduction and
+<p>When Auftrag recognizes the old starter introduction and
 generated reference, it moves your instructions into
 <code>user-instructions.md</code> before installing the spec in
 <code>AGENTS.md</code>. If the two copies of your instructions differ,
 reconcile them and reopen the tracker.</p>
-<p>Pegboard preserves a handwritten <code>AGENTS.md</code>. Add the
+<p>Auftrag preserves a handwritten <code>AGENTS.md</code>. Add the
 <a href="#agent-instruction-files">prompt above</a> or move project
 rules into Tracker Settings, move the handwritten file aside
-and run <code>pegboard-cli tracker refresh-guide</code> in the bound project.
+and run <code>auft tracker refresh-guide</code> in the bound project.
 Use the matching client for older workflows. Review each closing outcome before conversion.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="reading-and-editing">
 <h2 id="reading-and-editing"><a href="#reading-and-editing">Reading and editing</a></h2>
 <p>Open a Markdown file directly, follow a link or drop a file
-onto an open tracker. You can use Pegboard as a reader without
+onto an open tracker. You can use Auftrag as a reader without
 creating an issue tracker.</p>
 <h3 id="documents-and-images"><a href="#documents-and-images">Documents and images</a></h3>
 <ul>
@@ -1363,7 +1367,7 @@ widths. HTML tables also render as grids.</p>
 </li>
 <li>
 <p>Read Arabic, Hebrew and mixed-direction text in paragraphs,
-headings, lists and tables. Pegboard uses installed fonts
+headings, lists and tables. Auftrag uses installed fonts
 for Chinese, Japanese, Korean and other scripts.</p>
 </li>
 <li>
@@ -1384,7 +1388,7 @@ next heading. Text above the first heading has its own pencil.
 Preview with the pencil and save with <kbd>Ctrl+S</kbd>. Use <strong>File →
 Open in Default App</strong> (<kbd>Ctrl+Shift+Enter</kbd>) for an external
 editor.</p>
-<p>When a file changes outside Pegboard, the view refreshes and
+<p>When a file changes outside Auftrag, the view refreshes and
 keeps your place. At the end of a growing file it follows
 appended text. Look for marks in the margin, tab bar and
 outline. Press <kbd>F7</kbd> for the next change or <kbd>Shift+F7</kbd> for
@@ -1466,7 +1470,7 @@ outline. Right-click a bookmark in the outline to remove it.</p>
 <p>Use relative Markdown links, <code>[[note]]</code> for another note,
 <code>[[note|label]]</code> for custom link text and <code>[[note#Heading]]</code>
 for a section. Use <code>[[#Heading]]</code> within the same document.
-Pegboard looks beside the current document
+Auftrag looks beside the current document
 first, then in the open folder. Hover for previews of linked
 headings and footnotes. <strong>Linked from</strong> in the outline shows
 the documents that point here.</p>
@@ -1485,15 +1489,15 @@ to close a tab. <kbd>Ctrl+Q</kbd> quits.</p>
 <section aria-labelledby="files-and-validation">
 <h2 id="files-and-validation"><a href="#files-and-validation">Files and validation</a></h2>
 <h3 id="what-belongs-in-the-folder"><a href="#what-belongs-in-the-folder">What belongs in the folder</a></h3>
-<p>When <code>fields</code> is present, Pegboard treats Markdown files
+<p>When <code>fields</code> is present, Auftrag treats Markdown files
 under the tracker root as issues, including in subfolders.
 It skips symbolic links and hidden directories. These files
 and locations have special roles.</p>
 <ul>
 <li>
-<p><code>pegboard.yaml</code> holds tracker settings. Pegboard excludes
+<p><code>auftrag.yaml</code> holds tracker settings. Auftrag excludes
 <code>AGENTS.md</code>, <code>user-instructions.md</code>, <code>CLAUDE.md</code>,
-<code>README.md</code> and the old <code>pegboard.md</code> from the issue list
+<code>README.md</code> and the old <code>auftrag.md</code> from the issue list
 at any depth.
 See <a href="#agent-instruction-files">where to put your instructions</a>.</p>
 </li>
@@ -1529,15 +1533,15 @@ no letters or digits uses just the number and extension.
 Keep a valid existing filename until the title changes.</p>
 <p>Preserve the original creation time and any UUID. Update
 <code>updated_at</code> in UTC, keep dependencies in the same tracker
-and avoid self-references. Use <code>pegboard-cli schema</code> to inspect
+and avoid self-references. Use <code>auft schema</code> to inspect
 the project’s field and section rules.</p>
 <h3 id="find-and-correct-a-problem"><a href="#find-and-correct-a-problem">Find and correct a problem</a></h3>
-<p>Pegboard refreshes Issues as files change. A message above
+<p>Auftrag refreshes Issues as files change. A message above
 the list names the file and what needs attention. An issue
 with a usable ID, title and prerequisite list can still
 appear with a warning. Scanning leaves its text intact.</p>
-<p>Use <code>pegboard-cli tracker check</code> for the bound tracker or
-<code>pegboard-cli issue check ID</code> for one issue by number or UUID.
+<p>Use <code>auft tracker check</code> for the bound tracker or
+<code>auft issue check ID</code> for one issue by number or UUID.
 Look for duplicate IDs, incorrect filenames, invalid
 choices, missing required content and dependency errors.
 If a link points outside the tracker, copy the file inside
@@ -1550,31 +1554,31 @@ removing <code>fields</code>.</p>
 <h2 id="command-line-and-agents"><a href="#command-line-and-agents">Command line</a></h2>
 <p>The <a href="../#cli-downloads">standalone CLI</a> provides all
 tracker commands. Install Git for history and Git sync. The desktop
-archive includes both executables. Put <code>pegboard-cli</code> on your
+archive includes both executables. Put <code>auft</code> on your
 search path so agents can use it.</p>
 <h3 id="open-a-document"><a href="#open-a-document">Open a document</a></h3>
-<p>Use <code>pegboard-gui</code> to restore your desktop session, open a
+<p>Use <code>auftrag-gui</code> to restore your desktop session, open a
 tracker or read a Markdown file.</p>
-<pre><code class="language-sh">pegboard-gui photo-library/
-pegboard-gui ROADMAP.md
-printf '# Report\n\nBoth photos survived.\n' | pegboard-gui -
+<pre><code class="language-sh">auftrag-gui photo-library/
+auftrag-gui ROADMAP.md
+printf '# Report\n\nBoth photos survived.\n' | auftrag-gui -
 </code></pre>
 <h3 id="work-with-a-contributor-or-agent"><a href="#work-with-a-contributor-or-agent">Work with a contributor or agent</a></h3>
-<p>Use <code>pegboard-cli tracker init FOLDER</code> for a new tracker.
+<p>Use <code>auft tracker init FOLDER</code> for a new tracker.
 <a href="#agent-integration-guide">Bind it to the project</a> and
 set the actor. Use <code>--help</code> on any command and <code>--json</code>
 for automation. Run these examples in the project.</p>
-<pre><code class="language-sh">pegboard-cli schema status
-pegboard-cli issue list --my-turn
-pegboard-cli issue list --scope all --search camera
-pegboard-cli issue next --limit 5 --why
-pegboard-cli issue show 2 --discussion --json
-pegboard-cli issue start 2 --if-match "$version"
-pegboard-cli issue edit 2 --if-match "$new_version" \
+<pre><code class="language-sh">auft schema status
+auft issue list --my-turn
+auft issue list --scope all --search camera
+auft issue next --limit 5 --why
+auft issue show 2 --discussion --json
+auft issue start 2 --if-match "$version"
+auft issue edit 2 --if-match "$new_version" \
   --status review --reviewer claude
-pegboard-cli comment add 2 --text "Both photos open."
-pegboard-cli attachment add 2 report.md
-pegboard-cli issue check 2
+auft comment add 2 --text "Both photos open."
+auft attachment add 2 report.md
+auft issue check 2
 </code></pre>
 <p>Supply the latest version for each change. On a stale version,
 reread the issue and discussion. Use <code>issue create</code> to file an
@@ -1585,13 +1589,13 @@ and 2 indicates a usage or operational problem. Check the save,
 revision and delivery results before retrying. Use <code>sync run</code>
 only with permission and check <code>conflict list</code> afterward.</p>
 <h3 id="early-access"><a href="#early-access">Early Access</a></h3>
-<p>Pegboard is a proprietary desktop application currently in Early
+<p>Auftrag is a proprietary desktop application currently in Early
 Access. Each download includes a free one-month Early Access
 license and automatically fetches a fresh license from this site
 when one is missing, expired or within a day of expiry. While
 Early Access continues, you do not need to renew your license
 by hand.</p>
-<p>When Pegboard transitions to paid licensing, free monthly
+<p>When Auftrag transitions to paid licensing, free monthly
 renewals will stop and paid licenses will be offered. Whatever
 your license status, your local Markdown files remain untouched
 in your chosen folder and open in any other application—your
@@ -1606,9 +1610,9 @@ The CLI is free to use without activation.</p>
     </article>
   </main>
   <footer class="shell site-footer">
-    <a class="brand" href="../"><img src="../icon.png" width="24" height="24" alt="">Pegboard</a>
-    <a href="https://github.com/Pegboard-Issue-Tracker/pegboard/issues/new">Report a bug or request a feature</a>
-    <a href="mailto:hello@pegboard.example">hello@pegboard.example</a>
+    <a class="brand" href="../"><img src="../icon.svg" width="24" height="24" alt="">Auftrag</a>
+    <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/issues/new">Report a bug or request a feature</a>
+    <a href="mailto:hello@auftrag.example">hello@auftrag.example</a>
   </footer>
 </body>
 </html>
