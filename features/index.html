@@ -128,7 +128,7 @@ only</strong> for local work.</p>
 <li>
 <p>Start with the suggested fields and sections or choose
 <strong>Use Blank Template</strong> for a single required status field
-with five built-in steps. Use <strong>Restore Default Template</strong>
+with choices in five required categories. Use <strong>Restore Default Template</strong>
 to bring back the suggested setup before creating the
 tracker. When ready, choose <strong>Create Tracker</strong>.</p>
 </li>
@@ -244,9 +244,10 @@ defect, <code>feat</code> for a feature, <code>perf</code> for performance work,
 coverage or <code>docs</code> for documentation.</p>
 </li>
 <li>
-<p><strong>Status</strong> starts at Draft. Choose Ready when someone
-can start and In progress when they do. Done and Not planned
-archive an issue. The starter adds Waiting and In review.
+<p><strong>Status</strong> starts at <code>unstarted</code>. Choose <code>ready</code> for pickup.
+Starting selects <code>work</code>. Both <code>completed</code> and
+<code>not_planned</code> archive the issue. Starter also includes
+<code>waiting</code> and <code>review</code>.
 Each step has one category. You can add your own, such as QA
 in the review category.</p>
 </li>
@@ -359,7 +360,7 @@ Try these filters in Photo Library.</p>
 <td>High or critical priority</td>
 </tr>
 <tr>
-<td><code>status:-draft,in_review</code></td>
+<td><code>status:-unstarted,review</code></td>
 <td>Neither draft nor review</td>
 </tr>
 <tr>
@@ -405,8 +406,8 @@ Sorting the table leaves the tracker's rank rules intact.</p>
 <h2 id="archive"><a href="#archive">Archive</a></h2>
 <p>Click the archive box or press <kbd>Ctrl+Shift+A</kbd> to switch
 between open and archived work. Each view remembers its status
-filter. Choose Done to complete an issue or Not planned to
-decline it. Only Done satisfies a prerequisite.</p>
+filter. Choose a completed status to satisfy a prerequisite. Closing as
+not_planned leaves the prerequisite unresolved.</p>
 <p>Choose an open step and supply any required sections to reopen.
 The issue keeps its number, comments, links and attachments.
 Reopening a completed prerequisite blocks its dependents again.</p>
@@ -510,7 +511,7 @@ criterion breaks a tie. The starter tracker uses this order.</p>
 prefer the issue that unblocks more work, then compare status,
 then prefer the older creation day in UTC.</p>
 <p>Click a field to put particular choices first. For example,
-<code>{status: [in_review, in_progress]}</code> puts reviews ahead of work in progress.
+<code>{status: [review, work]}</code> puts reviews ahead of work in progress.
 Remaining choices follow the field list from last to first.
 An issue with several values uses its best one. Empty fields
 come last. If you have a custom field called <code>age</code>, use
@@ -655,14 +656,13 @@ same tab. Use <strong>Back to Form</strong> to continue with the controls.</p>
 <p><strong>General</strong> shows the tracker folder, opens it in your file
 manager and offers folder, linking and history advice beside
 <strong>Tracker folder</strong>. Set the shared <code>project_name</code>, your handle
-and desktop notifications here.</p>
+and desktop notifications here. List optional contributors by handle, color and description.</p>
 </li>
 <li>
-<p><strong>Fields</strong> controls the columns, choices, colors and
-defaults under <code>fields</code>. Set status steps and contributors under <strong>Edit File</strong>.</p>
+<p><strong>Schema → Fields</strong> controls field order, choices, colors, descriptions and creation defaults. Give each status choice a category. The first choice in each category is its default.</p>
 </li>
 <li>
-<p><strong>Sections</strong> defines the headings and writing prompts
+<p><strong>Schema → Sections</strong> defines the headings and writing prompts
 under <code>sections</code>.</p>
 </li>
 <li>
@@ -685,17 +685,14 @@ destination at a time. Select <strong>Local only</strong> to disconnect.</p>
 </li>
 </ul>
 <figure class="screenshot"><a href="../screenshots/sync.png"><img src="../screenshots/sync.png" alt="The Sync tab offers Local only, Git and GitHub Issues, with Local only selected" width="944" height="560" loading="lazy"></a></figure>
-<p>New trackers use <code>version: 2</code>. To upgrade a version 1 tracker,
-update all devices and choose <strong>Upgrade to built-in status</strong> in
-<strong>Fields</strong>. Unknown top-level keys fail validation. A nonempty
-<code>fields</code> definition turns on issue tracking. Leave it out
-to use just the formatting rules for ordinary documents.</p>
+<p>Trackers use <code>version: 1</code> with ordered field
+declarations. Use the client matching an older format until
+conversion. Omit <code>fields</code> for a formatting-only project.</p>
 <h3 id="change-a-tracker-already-in-use"><a id="change-a-project-already-in-use" href="#change-a-tracker-already-in-use">Change a tracker already in use</a></h3>
 <p>Suppose you replace <code>domain: a</code> with <code>domain: import</code>.
 Rename the choice in <strong>Fields</strong>. If you edit the YAML and
 Pegboard asks whether a change is a rename or a deletion,
-choose the matching action. For version 3 trackers, the five
-built-in status keys and their meanings are fixed.</p>
+choose the matching action. Every status choice has a category. Renaming it preserves that behavior.</p>
 <p>Review the affected open and archived issues, including
 file moves. Choose replacements for removed values. You can
 clear an optional field, but a required one needs a value.
@@ -725,8 +722,8 @@ written instructions.</p>
 <li>
 <p><strong>Choices</strong> (<code>choices</code>) lists the distinct, nonempty
 strings a field accepts. Use a list or map each choice to
-a CSS color name, quoted <code>"#RGB"</code> or <code>"#RRGGBB"</code>, or <code>null</code>
-for the usual color. Quote words and numbers that YAML
+an object with optional <code>description</code> and <code>color</code>.
+Use a CSS color name or quoted hex code. An empty object uses the default color. Quote words and numbers that YAML
 might read as booleans or numbers.</p>
 </li>
 <li>
@@ -737,7 +734,7 @@ Turn it on to allow a list of distinct choices, such as
 <li>
 <p><strong>Default</strong> (<code>default</code>) fills in a new draft. Use one choice
 or a list for a multi-choice field. Omit it or use <code>null</code>
-to start empty on an optional field. New issues start at Draft. An optional multi-choice field can
+to start empty on an optional field. New issues start at the first unstarted choice. An optional multi-choice field can
 also hold an empty list.</p>
 </li>
 <li>
@@ -787,18 +784,25 @@ issues. Switching back to prose keeps the tasks and ticks.</p>
 <h3 id="a-small-working-tracker"><a id="a-small-working-project" href="#a-small-working-tracker">A small working tracker</a></h3>
 <p>These two files make a separate example you can open in an
 empty folder. Save the first as <code>pegboard.yaml</code>. It combines
-the built-in workflow with fields for potential data loss
+a five-category workflow with fields for potential data loss
 and the areas affected.</p>
-<pre><code class="language-yaml">version: 3
+<pre><code class="language-yaml">version: 1
 project_name: Photo Library
 fields:
+  status:
+    choices:
+      unstarted: {category: unstarted}
+      ready: {category: ready}
+      work: {category: work}
+      completed: {category: completed}
+      not_planned: {category: not_planned}
   risk_to_originals:
     description: Could this change destroy an original?
     instructions: Choose No only after checking both photos.
     choices:
-      'Yes': '#B04020'
-      'No': green
-      'Unknown': null
+      'Yes': {color: '#B04020'}
+      'No': {color: green}
+      'Unknown': {}
     default: 'Unknown'
   domain:
     choices: [import, storage, sharing]
@@ -1093,8 +1097,7 @@ Enter the repository and sign in with GitHub.</p>
 <li>
 <p>Choose where each field goes. For example, map <strong>Priority</strong>
 to labels such as <code>priority:critical</code>, or map <strong>Assignees</strong>
-to GitHub logins. On version 3 trackers, Done and Not planned
-close the linked issue. With <strong>Local only</strong> for a field, teammates share
+to GitHub logins. Both closing categories close the linked issue. With <strong>Local only</strong> for a field, teammates share
 its definition and each keeps their own values.</p>
 </li>
 <li>
@@ -1331,9 +1334,7 @@ reconcile them and reopen the tracker.</p>
 <a href="#agent-instruction-files">prompt above</a> or move project
 rules into Tracker Settings, move the handwritten file aside
 and run <code>pegboard-cli tracker refresh-guide</code> in the bound project.
-Review older workflows with <code>pegboard-cli tracker migration-preview</code> before
-switching runners. A generic Closed value needs an explicit
-outcome decision.</p>
+Use the matching client for older workflows. Review each closing outcome before conversion.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="reading-and-editing">
@@ -1568,7 +1569,7 @@ pegboard-cli issue next --limit 5 --why
 pegboard-cli issue show 2 --discussion --json
 pegboard-cli issue start 2 --if-match "$version"
 pegboard-cli issue edit 2 --if-match "$new_version" \
-  --status in_review --reviewer claude
+  --status review --reviewer claude
 pegboard-cli comment add 2 --text "Both photos open."
 pegboard-cli attachment add 2 report.md
 pegboard-cli issue check 2
