@@ -266,8 +266,10 @@ milestone, the default, or for <code>later</code>.</p>
 </li>
 <li>
 <p><strong>Author</strong> records who created the issue.
-<strong>Assignees</strong> share responsibility for implementation.
-Choose one <strong>Reviewer</strong> for acceptance. Filter
+<strong>Assignee</strong> lists who is working on it.
+<strong>Reviewer</strong> lists whom you asked for feedback.
+Each field can be optional or required and can accept one or
+several contributors. Filter
 <strong>Waiting for</strong> by your handle to see ready assignments
 and work awaiting your review. You run agents separately.</p>
 </li>
@@ -478,7 +480,7 @@ to pan. Zoom with the wheel or <code>+</code> and <code>-</code>. Press <code>0<
 <h2 id="statistics"><a href="#statistics">Statistics</a></h2>
 <p>Open the outline with <kbd>Ctrl+Shift+O</kbd>. In the table, the bars
 count matching issues in the current view. Filter by
-<code>domain:import</code> and look at <strong>Assignees</strong> to see who is
+<code>domain:import</code> and look at <strong>Assignee</strong> to see who is
 working on imports. <strong>Not set</strong> counts unassigned issues.</p>
 <p>In Lanes, the bars count active issues in the selected lane.
 Photo Library has nine active issues and seven in Lane A.
@@ -740,13 +742,12 @@ also hold an empty list.</p>
 <li>
 <p><strong>Required</strong> (<code>required</code>) defaults to <code>false</code> except for status,
 which always requires one choice. Turn it on to require at
-least one choice on open and archived issues. Give every
-required field a valid default so the new issue form can
-create a draft.</p>
+least one choice on open and archived issues. A draft can start
+empty. Select a value before saving the issue.</p>
 </li>
 </ul>
 <p>Keep field names distinct from Pegboard's reserved names
-<code>status</code>, <code>author</code>, <code>assignees</code>, <code>reviewer</code>,
+<code>status</code>, <code>author</code>, <code>assignee</code>, <code>assignees</code>, <code>reviewer</code>,
 <code>id</code>, <code>uuid</code>, <code>title</code>, <code>created_at</code>, <code>updated_at</code>, <code>blocked_by</code>,
 <code>closed_at</code>, <code>created</code>, <code>updated</code>, <code>closed</code>, <code>assigned_until</code>
 and <code>approved</code>.</p>
@@ -1322,8 +1323,9 @@ Read <code>issue show UUID --discussion</code> and use the returned version
 in <code>issue start UUID --if-match VERSION</code>.</p>
 <p>Use <code>issue status UUID... --json</code> to refresh several issues.
 Compare both versions to detect replies even if the issue date
-has not changed. To hand off work, save the review status and
-reviewer together. A mention alone leaves the reviewer unchanged.</p>
+has not changed. Move an issue into Review to open it for
+feedback. Select reviewers to put the issue in each person's
+<strong>My turn</strong>.</p>
 <h3 id="older-agent-instructions"><a href="#older-agent-instructions">Opening an older tracker</a></h3>
 <p>When Pegboard recognizes the old starter introduction and
 generated reference, it moves your instructions into
