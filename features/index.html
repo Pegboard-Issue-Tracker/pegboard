@@ -46,6 +46,7 @@
 <li><a href="#tracker-settings">Tracker settings</a></li>
 <li><a href="#custom-fields-and-sections">Custom fields and sections</a></li>
 <li><a href="#markdown-formatting">Markdown formatting</a></li>
+<li><a href="#revision-history">Revision history</a></li>
 <li><a href="#choosing-a-sync-mode">Choosing a sync mode</a></li>
 <li><a href="#git-sync">Git sync</a></li>
 <li><a href="#github-issues">GitHub Issues</a></li>
@@ -68,7 +69,7 @@ the second photo erases the first. Follow that bug through the
 Photo Library project to see how to file an issue, trace what
 it depends on and decide when it's safe to ship.</p>
         <details class="mobile-topics" id="topics">
-          <summary>Browse all 22 topics</summary>
+          <summary>Browse all 23 topics</summary>
           <nav class="topics" aria-label="Guide topics">
 <p class="eyebrow">Getting started</p>
 <ul>
@@ -92,6 +93,7 @@ it depends on and decide when it's safe to ship.</p>
 <li><a href="#tracker-settings">Tracker settings</a></li>
 <li><a href="#custom-fields-and-sections">Custom fields and sections</a></li>
 <li><a href="#markdown-formatting">Markdown formatting</a></li>
+<li><a href="#revision-history">Revision history</a></li>
 <li><a href="#choosing-a-sync-mode">Choosing a sync mode</a></li>
 <li><a href="#git-sync">Git sync</a></li>
 <li><a href="#github-issues">GitHub Issues</a></li>
@@ -117,7 +119,7 @@ side or use Auftrag to read a single Markdown file.</p>
 <h3 id="start-a-tracker"><a href="#start-a-tracker">Start a tracker</a></h3>
 <ol>
 <li>
-<p>Open <strong>File → New Issue Tracker</strong> from the <strong>…</strong> menu at the
+<p>Open <strong>New Tracker</strong> on the welcome screen or <strong>File → New Issue Tracker</strong> from the <strong>…</strong> menu at the
 right end of the tab bar. Choose a dedicated folder, such as
 <code>issues/</code> inside your project. Auftrag saves files directly
 there and also looks in subfolders for issues.</p>
@@ -134,14 +136,14 @@ to bring back the suggested setup before creating the
 tracker. When ready, choose <strong>Create Tracker</strong>.</p>
 </li>
 </ol>
-<p>You can also run <code>auft tracker init photo-library</code>. It adds the
-starter settings, the Auftrag spec and <a href="#agent-integration-guide">agent instructions</a>.
+<p>You can also run <code>auft --as Jack tracker init photo-library</code>. It adds the
+starter settings, the generated tracker guide and <a href="#agent-integration-guide">agent instructions</a>.
 Existing files stay in place.</p>
 <h3 id="open-an-existing-tracker"><a id="open-an-existing-project" href="#open-an-existing-tracker">Open an existing tracker</a></h3>
-<p>Choose <strong>Open Issue Tracker</strong> on the welcome screen or press
-<kbd>Ctrl+O</kbd> and select the folder containing <code>auftrag.yaml</code>.
-To download a tracker for the first time, use <strong>Join Shared
-Tracker</strong> for <a href="#git-sync">Git</a> or <a href="#github-issues">GitHub</a>.</p>
+<p>Choose <strong>Open Tracker</strong> on the welcome screen (<strong>File → Open Issue Tracker</strong>, or
+<kbd>Ctrl+O</kbd>) and select the folder containing <code>auftrag.yaml</code>.
+To download a tracker for the first time, choose <strong>Join Shared
+Tracker</strong> to open a dedicated sync setup tab for <a href="#git-sync">Git</a> or <a href="#github-issues">GitHub</a>.</p>
 <p>Auftrag remembers open trackers, tabs, zoom and sidebar
 state between sessions. On the welcome screen, <strong>×</strong> removes
 one recent tracker and <strong>Clear History</strong> clears the list.
@@ -182,10 +184,14 @@ work, Auftrag gives you a chance to save it.</p>
 <figure class="screenshot"><a href="../screenshots/issue-page.png"><img src="../screenshots/issue-page.png" alt="The camera issue with fields, a review checklist, an attached report and the latest comment in the outline" width="984" height="920" loading="lazy"></a></figure>
 <h3 id="update-the-list-directly"><a href="#update-the-list-directly">Update the list directly</a></h3>
 <p>Right-click a row or lane card and point to a field to
-choose a new value. <strong>A single change saves immediately.</strong></p>
-<p>To move several issues into review, drag a rectangle across
-the rows. Right-click a selected row, choose <strong>Status</strong> and
-<strong>In review</strong>, then confirm the update. For a field that accepts
+choose a new value. <strong>A single change saves immediately.</strong>
+Choose <strong>New dependent issue…</strong> from the same menu to open a
+draft with <strong>Blocked By</strong> already filled in from the clicked
+issue or the current selection.</p>
+<p>To move several issues into review, drag across the rows,
+Ctrl-drag to add more rows or Ctrl-middle-click individual rows
+to toggle them (<kbd>Cmd</kbd> on macOS). Right-click a selected row, choose <strong>Status</strong> and
+<strong>In Review</strong>, then confirm the update. For a field that accepts
 several values, a mixed checkbox means only some selected
 issues have that value. Click it to add the value wherever
 it's missing. Press <kbd>Esc</kbd> to clear the selection.</p>
@@ -235,44 +241,47 @@ You never have to maintain the reverse links or renumber
 the list yourself.</p>
 <h3 id="the-seven-starter-fields"><a id="the-six-starter-fields" href="#the-seven-starter-fields">The seven starter fields</a></h3>
 <p>You can customize these in <a href="#tracker-settings">Tracker
-Settings</a>. The screenshots show a tracker
-that has already changed some choices and added a field.</p>
+Settings</a>. Starter trackers use Title Case labels and choices
+and prefill an example teammate (<code>Alex</code>) alongside
+<code>Codex</code>, <code>Claude</code>, <code>Grok</code> and <code>Antigravity</code>. The screenshots show a tracker
+that has customized some choices and added a field.</p>
 <ul>
 <li>
-<p><strong>Type</strong> (<code>type</code>) describes the work. Choose <code>bug</code> for a
-defect, <code>feat</code> for a feature, <code>perf</code> for performance work,
-<code>refactor</code> to reorganize an implementation, <code>test</code> for
-coverage or <code>docs</code> for documentation.</p>
+<p><strong>Type</strong> (<code>Type</code>) describes the work, starting with
+<code>Bug</code>, <code>Enhancement</code> and <code>Task</code>.</p>
 </li>
 <li>
-<p><strong>Status</strong> starts at <code>unstarted</code>. Choose <code>ready</code> for pickup.
-Starting selects <code>work</code>. Both <code>completed</code> and
-<code>not_planned</code> archive the issue. Starter also includes
-<code>waiting</code> and <code>review</code>.
-Each step has one category. You can add your own, such as QA
-in the review category.</p>
+<p><strong>Status</strong> (<code>status</code>) starts at <code>Draft</code> in the
+<code>backlog</code> category. Choose <code>Ready</code> for pickup.
+Starting selects <code>In Progress</code> (<code>work</code>). Starter also includes
+<code>Waiting</code> and <code>In Review</code>, and only active workflow steps carry
+starter colors. Both <code>Completed</code> and
+<code>Not Planned</code> archive the issue.
+Each step has one category, and you can add your own, such as
+<code>QA</code> in the <code>review</code> category.</p>
 </li>
 <li>
-<p><strong>Priority</strong> (<code>priority</code>) compares urgency within a tracker.
-Choose <code>low</code>, <code>mid</code>, <code>high</code> or <code>critical</code>. It starts at <code>mid</code>.</p>
+<p><strong>Priority</strong> (<code>Priority</code>) compares urgency within a tracker.
+Choose <code>Critical</code>, <code>High</code>, <code>Mid</code> or <code>Low</code>. It starts at <code>Mid</code>.</p>
 </li>
 <li>
-<p><strong>Domain</strong> (<code>domain</code>) accepts multiple areas. Replace the
-sample choices <code>a</code>, <code>b</code> and <code>c</code> with your own. The camera bug
+<p><strong>Domain</strong> (<code>Domain</code>) accepts multiple areas. Replace the
+sample choices <code>A</code>, <code>B</code> and <code>C</code> with your own. The camera bug
 affects import. The naming fix touches import and storage.</p>
 </li>
 <li>
-<p><strong>Milestone</strong> (<code>milestone</code>) marks work for the <code>next</code>
-milestone, the default, or for <code>later</code>.</p>
+<p><strong>Milestone</strong> (<code>Milestone</code>) marks work for the <code>Next</code>
+milestone, the default, or for <code>Later</code>.</p>
 </li>
 <li>
 <p><strong>Author</strong> records who created the issue.
-<strong>Assignee</strong> lists who is working on it.
+<strong>Assignee</strong> lists who is working on it (multi-choice in Starter).
 <strong>Reviewer</strong> lists whom you asked for feedback.
-Each field can be optional or required and can accept one or
-several contributors. Filter
-<strong>Waiting for</strong> by your handle to see ready assignments
-and work awaiting your review. You run agents separately.</p>
+Each role can be optional or required and can accept one or
+several contributors. Provided <strong>Waiting For</strong> shows all
+assignees in <code>ready</code>, any awaited contributors in
+<code>waiting</code> (editable directly on the issue page while waiting)
+and all named reviewers in <code>review</code>. You run agents separately.</p>
 </li>
 </ul>
 <p>Type, domain and assignees start empty. Hover over a column
@@ -363,8 +372,16 @@ Try these filters in Photo Library.</p>
 <td>High or critical priority</td>
 </tr>
 <tr>
-<td><code>status:-unstarted,review</code></td>
+<td><code>status:-draft,review</code></td>
 <td>Neither draft nor review</td>
+</tr>
+<tr>
+<td><code>blocked_by:&gt;0 AND rank:&lt;=5</code></td>
+<td>Blocked issues in the top five</td>
+</tr>
+<tr>
+<td><code>updated_at:&gt;2026-05-01</code></td>
+<td>Updated after 1 May 2026</td>
 </tr>
 <tr>
 <td><code>domain:import AND priority:high</code></td>
@@ -375,21 +392,38 @@ Try these filters in Photo Library.</p>
 <p>Use one term per field. A comma means any of the listed
 values. One leading minus excludes the whole list. Join
 different fields with <code>AND</code>. Quote values with spaces,
-punctuation or a literal leading minus.</p>
+punctuation or a literal leading minus. Press <code>/</code> to focus
+<strong>Filter issues…</strong>, click <strong>×</strong> inside the field to clear all
+filters in the current view, or press <kbd>Esc</kbd> to return focus
+to the table without clearing your filter.</p>
 <h3 id="filter-with-the-mouse"><a href="#filter-with-the-mouse">Filter with the mouse</a></h3>
 <p>In the outline, click <strong>critical</strong> under <strong>Priority</strong> to see
 the two issues that could overwrite photos during import.
 Click it again to remove the filter. The outline only lists
 values with matches. To bring a missing value back, change
 the filter in the toolbar or open the column menu.</p>
-<p>Right-click a column heading and tick values. <strong>All</strong> selects
-every choice. <strong>None</strong> clears that column's filter, including
-the restriction on issues with no value. If you leave out
+<p>Right-click a column heading to filter choices, compare numbers
+(<code>&gt;</code>, <code>≥</code>, <code>&lt;</code>, <code>≤</code> on <strong>ID</strong>, <strong>Rank</strong>, <strong>Blocked By</strong> and <strong>Blocks</strong>)
+or pick a calendar day with <strong>Before</strong> or <strong>After</strong> on <strong>Created</strong> and
+<strong>Updated</strong>. On choice columns, <strong>All</strong> checks every option including
+<strong>Not set</strong>, and <strong>Clear</strong> removes only that column's filter. In the
+<strong>Reviewer</strong> menu, tick <strong>Needs reviewer</strong> to find issues in review
+with nobody named. If you leave out
 at most 40% of the choices, the filter bar lists the omitted
 ones with a minus. The marker beside a heading shows which
 columns are filtering the list.</p>
 <p>Ctrl-right-click a value in a row to add it to the filter or
-take it out. Ctrl-right-click the heading to clear that field.</p>
+take it out (<kbd>Cmd</kbd>-right-click on macOS). Ctrl-right-click the heading to clear that field.</p>
+<h3 id="saved-filters"><a href="#saved-filters">Save and reuse filters</a></h3>
+<p>Open <strong>Saved filters</strong> with the chevron at the right end of
+<strong>Filter issues…</strong> and choose <strong>Save current filter…</strong> to give
+the active expression a name. Select a saved filter to apply it;
+the active match highlights in green. Auftrag stores saved filters
+on this computer for each tracker across restarts.</p>
+<p>Edit a loaded expression in the filter bar and save it under a
+new name to keep both, or keep the existing name and choose
+<strong>Replace</strong>. Click <strong>×</strong> on the left of a saved entry to delete
+it while leaving the current expression in the field.</p>
 <h3 id="sort-and-break-ties"><a href="#sort-and-break-ties">Sort and break ties</a></h3>
 <p>A saved sort takes precedence. Otherwise, the table starts
 in rank order when ranking is on. With ranking off, GitHub
@@ -413,6 +447,9 @@ filter. Choose a completed status to satisfy a prerequisite. Closing as
 not_planned leaves the prerequisite unresolved.</p>
 <p>Choose an open step and supply any required sections to reopen.
 The issue keeps its number, comments, links and attachments.
+Moving an issue into or out of Archive updates inline attachment
+links automatically, and relative Markdown links to tracker issues
+keep resolving across archive moves and title changes.
 Reopening a completed prerequisite blocks its dependents again.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
@@ -445,9 +482,10 @@ a letter. Where a field distinguishes one group from another,
 Auftrag suggests a name. Hover to see how it was chosen.
 <strong>Independent issues</strong> shows the remaining cards in a grid.</p>
 <p>The counter shows how many active issues belong to this lane
-out of all active issues. The first custom field appears on
-cards by default. Use the outline checkboxes to choose what
-to show. Auftrag remembers your choices for each tracker.</p>
+out of all active issues. <strong>ID</strong> and <strong>Status</strong> appear on
+cards by default. Use the outline checkboxes to show or hide any
+active field—including dates, dependency counts and <strong>Rank</strong>
+with its crown icon. Auftrag remembers your choices for each tracker.</p>
 <figure class="screenshot"><a href="../screenshots/lanes.png"><img src="../screenshots/lanes.png" alt="Lane A connects seven of the nine active issues. Each card shows status and priority." width="1096" height="551" loading="lazy"></a></figure>
 <p>Follow an arrow from the work that comes first to the work
 that waits for it. Release 1.0 (#7) needs the camera fix (#2),
@@ -462,16 +500,19 @@ outline to explore its connections.</p>
 <ul>
 <li>
 <p>Hover over a card to preview the issue and trace its
-connections. Click to open it or right-click for actions.</p>
+connections. Click to open it, middle-click to open it in a
+background tab or right-click for field updates and
+<strong>New dependent issue…</strong>.</p>
 </li>
 <li>
-<p>Ctrl-click cards or Shift-drag a box around them. Choose
-<strong>New Issue</strong> or press <kbd>Ctrl+N</kbd> to start a draft with those
-prerequisites already filled in. <kbd>Esc</kbd> clears the selection.</p>
+<p>Drag a box (or Shift-drag) around cards, or Ctrl-click cards
+and card checkboxes to toggle individual selections. Choose
+<strong>New dependent issue…</strong> (or <strong>New Issue</strong> / <kbd>Ctrl+N</kbd>) to start a draft with those
+prerequisites already filled in. Click empty space or press <kbd>Esc</kbd> to clear the selection.</p>
 </li>
 <li>
-<p>Drag the background or use the arrow keys or <kbd>H J K L</kbd>
-to pan. Zoom with the wheel or <code>+</code> and <code>-</code>. Press <code>0</code> for
+<p>Hold <kbd>Space</kbd> and move the pointer or drag with the middle
+mouse button to pan (arrow keys and <kbd>H J K L</kbd> also pan). Zoom with the wheel or <code>+</code> and <code>-</code>. Press <code>0</code> for
 <strong>Fit to screen</strong>. Auftrag remembers your view.</p>
 </li>
 </ul>
@@ -507,15 +548,24 @@ possible again.</p>
 <h3 id="simple-ranking"><a href="#simple-ranking">Simple ranking</a></h3>
 <p>Drag the most important criterion to the top. Each later
 criterion breaks a tie. The starter tracker uses this order.</p>
-<pre><code class="language-yaml">rank: [blocked_by, milestone, priority, blocks, status, age]
+<pre><code class="language-yaml">rank:
+  - blocked_by
+  - Milestone: field_order
+  - Priority: field_order
+  - blocks
+  - status: reverse_field_order
+  - age
 </code></pre>
 <p>Fewer open prerequisites come first. Within that group,
-<code>next</code> beats <code>later</code>, then higher priority wins. If those tie,
-prefer the issue that unblocks more work, then compare status,
+<code>Next</code> beats <code>Later</code> and higher priority wins, following each
+field’s declared choice order (<strong>Top to bottom</strong>). If those tie,
+prefer the issue that unblocks more work, then compare open
+statuses from <code>In Review</code> back to <code>Draft</code> (<strong>Bottom to top</strong>),
 then prefer the older creation day in UTC.</p>
-<p>Click a field to put particular choices first. For example,
-<code>{status: [review, work]}</code> puts reviews ahead of work in progress.
-Remaining choices follow the field list from last to first.
+<p>Expand a field criterion to switch between <strong>Top to bottom</strong>
+(<code>field_order</code>) and <strong>Bottom to top</strong> (<code>reverse_field_order</code>),
+or list particular choices explicitly, such as
+<code>{status: ['In Review', 'In Progress']}</code>.
 An issue with several values uses its best one. Empty fields
 come last. If you have a custom field called <code>age</code>, use
 <code>{age: oldest}</code> for creation date.</p>
@@ -532,12 +582,15 @@ and each full week since creation adds 1.</p>
   age: 1
 </code></pre>
 <h3 id="find-work-you-can-start"><a href="#find-work-you-can-start">Find work you can start</a></h3>
-<p>Use the <a href="../#cli-downloads">standalone CLI</a> in the
-bound project. Run <code>auft issue next --why --limit 5</code>
-to see up to five eligible issues in rank order. Ready work
+<p>Use the <a href="../#cli-downloads">standalone CLI</a> with
+<code>AUFTRAG_TRACKER_DIR</code> set (or <code>--tracker-dir FOLDER</code>). Run
+<code>auft issue next --why --limit 5</code>
+to see up to five eligible ready issues in rank order. Ready work
 must have no unresolved conflict or outstanding prerequisite.
 With assignment enabled, you see unassigned work and issues
-assigned to you. Add <code>--mine</code> for your assignments alone.</p>
+assigned to you. Add <code>--mine</code> for your assignments alone. To
+check pending questions, reviews or replies instead, use
+<code>auft issue list --my-turn</code>.</p>
 <p>Reading this list leaves the work available. Read the issue
 and discussion and use <code>issue start</code> with its current version
 to take it. If another worker gets there first, refresh the list.</p>
@@ -557,35 +610,58 @@ you’re neither typing nor copying a selection.</p>
 <p>Write a Markdown reply and choose <strong>Comment</strong> or press
 <kbd>Ctrl+Enter</kbd>. Saving the issue leaves your reply as a draft.
 You can comment on archived issues if you have write access.</p>
-<p>To ask for review, write “@Jack, should we keep a second copy
-if the photos are identical?” Match the handle’s case and
+<p>To ask for a decision while paused, move the issue to a
+<code>waiting</code> status, pick who it waits on in <strong>Waiting For</strong>
+(or pass <code>--waiting-for Jack</code> in <code>auft</code>) and post your question,
+such as “@Jack, should we keep a second copy if the photos are
+identical?” When an awaited contributor comments, Auftrag clears
+them from <strong>Waiting For</strong> and—once everyone awaited has
+replied—hands the turn back to the issue’s assignees so they know
+to resume (tick <strong>Keep waiting on me</strong> or pass
+<code>--keep-waiting</code> to post a note without handing back the turn).
+Match a mentioned handle’s case and
 quote a name with spaces, as in <code>@"Jack Smith"</code>. Email
 addresses, code and quoted Markdown passages do not send
 mentions.</p>
 <h3 id="catch-up"><a href="#catch-up">Catch up</a></h3>
 <p>Click the tray or press <kbd>Ctrl+Shift+I</kbd> to open the active
-tracker’s Inbox. Three lists separate unread items.</p>
+tracker’s Inbox. Every tab displays its count in parentheses. On
+trackers with contributors, <strong>Waiting for you</strong> comes first,
+followed by three unread lists.</p>
 <ul>
 <li>
-<p><strong>Mentions</strong> highlights your handle in comments. A comment
-that mentions you twice appears once. Each mention shows the
-current status beside the title when available. Closing or
-reopening the issue updates the value on refresh and leaves
+<p><strong>Waiting for you</strong> groups live work that needs your action
+into <strong>To answer</strong> (waiting issues awaiting your reply),
+<strong>To review</strong> (review issues naming you as reviewer) and
+<strong>To do</strong> (waiting issues handed back to you after a reply, plus
+unblocked ready issues assigned to you), ordered by <strong>Rank</strong>.
+Items clear automatically once answered, reviewed or started, so
+there is nothing to mark read by hand.</p>
+</li>
+<li>
+<p><strong>Mentions</strong> highlights your handle in comments, listing open
+ranked issues in <strong>Rank</strong> order first with their crown and status
+badge. A comment
+that mentions you twice appears once. Closing or
+reopening the issue updates the status on refresh and leaves
 the mention unread.</p>
 </li>
 <li>
 <p><strong>New issues</strong> shows issues that arrive from outside the
-app after the first scan. It skips the existing backlog
+app after the first scan, sorted by <strong>Rank</strong> first and showing the
+recorded author. It skips the existing backlog
 and issues you created in this copy of Auftrag.</p>
 </li>
 <li>
-<p><strong>Other comments</strong> collects the remaining unread replies.</p>
+<p><strong>Other comments</strong> collects the remaining unread replies in
+newest-first order.</p>
 </li>
 </ul>
 <figure class="screenshot"><a href="../screenshots/inbox.png"><img src="../screenshots/inbox.png" alt="Jack’s Inbox shows three mentions from Jane, Codex and Claude, with a checkmark beside each comment" width="944" height="568" loading="lazy"></a></figure>
-<p>Open an entry to go to the issue or the exact comment.
-Use the single checkmark to mark one item as read without
-opening it. The double checkmark marks the current list as read.
+<p>Open an entry to go to the issue or the exact comment. On the
+three unread tabs, choose <strong>Mark as read</strong> on a row to dismiss
+one item without opening it, or <strong>Mark all as read</strong> below the
+tab strip to clear the active unread list.
 Read status belongs to the device, tracker and handle.</p>
 <p>Under <strong>Tracker Settings → General</strong>, turn desktop
 notifications for new Inbox items on or off for this tracker.</p>
@@ -662,22 +738,28 @@ manager and offers folder, linking and history advice beside
 and desktop notifications here. List optional contributors by handle, color and description.</p>
 </li>
 <li>
-<p><strong>Schema → Fields</strong> controls field order, choices, colors, descriptions and creation defaults. Give each status choice a category. The first choice in each category is its default.</p>
+<p><strong>Schema → Fields</strong> controls field order, choices, colors, descriptions and creation defaults. Drag any row—including provided columns such as <strong>ID</strong>, <strong>Title</strong>, <strong>Created</strong>, <strong>Updated</strong>, <strong>Blocked By</strong>, <strong>Blocks</strong> and <strong>Rank</strong>—to arrange the table and outline order. Give each status choice a category; the first choice in each category is its default.</p>
 </li>
 <li>
 <p><strong>Schema → Sections</strong> defines the headings and writing prompts
 under <code>sections</code>.</p>
 </li>
 <li>
-<p><strong>Agents</strong> lets you edit <code>user-instructions.md</code>.
-Choose <strong>Open in New Tab</strong> for a Markdown editor with an
-outline. Under <strong>Optional reading</strong>, open the
-<a href="#agent-integration-guide">Agent Integration Guide</a>
-for a scheduling example or the <strong>Auftrag spec</strong> for the
-read-only reference.</p>
+<p><strong>Agents</strong> lets you edit <code>user-instructions.md</code> directly or
+click the expand icon in the editor’s top-right corner to edit the
+draft in its own Markdown tab. Under <strong>Optional reading</strong>, open
+the <a href="#agent-integration-guide">Agent Integration Guide</a>
+for runner and scheduling setup, or open <strong>Agent context</strong> to
+preview the live guidance, schema rules, tracker identity and any
+restricted permissions that <code>auft context --json</code> delivers on
+this computer—formatted as readable <strong>Prose</strong> with a toggle to
+syntax-highlighted <strong>JSON</strong> and <strong>Copy JSON</strong>.</p>
 </li>
 <li>
 <p><strong>Rank</strong> sets the <code>rank</code> rules for open issues.</p>
+</li>
+<li>
+<p><strong>Revisions</strong> manages optional local <a href="#revision-history">revision history</a>, unrecorded external edits and full-revision reverts.</p>
 </li>
 <li>
 <p><strong>Sync</strong> selects a <code>remote</code> and schedules exchanges. Choose one
@@ -692,8 +774,9 @@ destination at a time. Select <strong>Local only</strong> to disconnect.</p>
 declarations. Use the client matching an older format until
 conversion. Omit <code>fields</code> for a formatting-only project.</p>
 <h3 id="change-a-tracker-already-in-use"><a id="change-a-project-already-in-use" href="#change-a-tracker-already-in-use">Change a tracker already in use</a></h3>
-<p>Suppose you replace <code>domain: a</code> with <code>domain: import</code>.
-Rename the choice in <strong>Fields</strong>. If you edit the YAML and
+<p>Suppose you replace <code>Domain: A</code> with <code>Domain: import</code>.
+Edits that affect no existing issues save immediately. When open
+or archived issues are affected, rename the choice in <strong>Fields</strong>—or, if you edit the YAML and
 Auftrag asks whether a change is a rename or a deletion,
 choose the matching action. Every status choice has a category. Renaming it preserves that behavior.</p>
 <p>Review the affected open and archived issues, including
@@ -737,7 +820,7 @@ Turn it on to allow a list of distinct choices, such as
 <li>
 <p><strong>Default</strong> (<code>default</code>) fills in a new draft. Use one choice
 or a list for a multi-choice field. Omit it or use <code>null</code>
-to start empty on an optional field. New issues start at the first unstarted choice. An optional multi-choice field can
+to start empty on an optional field. New issues start at the first <code>backlog</code> choice. An optional multi-choice field can
 also hold an empty list.</p>
 </li>
 <li>
@@ -790,14 +873,17 @@ a five-category workflow with fields for potential data loss
 and the areas affected.</p>
 <pre><code class="language-yaml">version: 1
 project_name: Photo Library
+contributors: [Jack]
 fields:
   status:
     choices:
-      unstarted: {category: unstarted}
+      draft: {category: backlog}
       ready: {category: ready}
       work: {category: work}
       completed: {category: completed}
       not_planned: {category: not_planned}
+  assignee: {}
+  reviewer: {}
   risk_to_originals:
     description: Could this change destroy an original?
     instructions: Choose No only after checking both photos.
@@ -892,6 +978,49 @@ are scanned recursively, skipping hidden folders, <code>node_modules</code>,
 the rendered document and give the same result on a second
 pass. It names files it cannot safely format and leaves
 them alone.</p>
+<a class="back-to-topics" href="#topics">Back to topics ↑</a>
+</section>
+<section aria-labelledby="revision-history">
+<h2 id="revision-history"><a href="#revision-history">Revision history</a></h2>
+<p>Open <strong>Tracker Settings → Revisions</strong> to record local snapshots of
+issues, comments, attachments and settings in a tracker-owned Git
+repository. Local-only trackers start with recording off; connecting
+or joining a <a href="#git-sync">Git remote</a> or
+<a href="#github-issues">GitHub Issues</a> tracker enables recording
+automatically when no Git repository exists yet.</p>
+<p>Recording consent is stored inside the tracker’s local
+<code>.git/auftrag-revision-consent</code> metadata so the desktop app and
+sandboxed <code>auft</code> runners sharing that folder honor the same
+setting—and CLI writes fail safely with
+<code>REVISION_CONSENT_MISSING</code> rather than writing unrecorded edits if
+a copied repository lacks consent for the current folder or branch.</p>
+<h3 id="inspect-attribute-and-restore"><a href="#inspect-attribute-and-restore">Inspect, attribute and restore</a></h3>
+<ul>
+<li>
+<p><strong>Contributor attribution.</strong> Saves made through <code>auft</code> record
+the listed contributor handle from <code>--as</code> or
+<code>AUFTRAG_ACTOR</code> in an <code>Auftrag-Contributor</code> trailer, so
+<strong>Revisions</strong> and per-issue <strong>History</strong> show which agent or
+teammate made each change even when several runners share one OS
+Git account.</p>
+</li>
+<li>
+<p><strong>Review external edits.</strong> Direct file edits made outside
+Auftrag wait under <strong>Unrecorded changes</strong>. Refresh, inspect the
+diffs and choose <strong>Record selected</strong> (or use
+<code>auft history review</code> and <code>auft history record</code>).</p>
+</li>
+<li>
+<p><strong>Copy, restore or revert.</strong> Click any revision row to read
+syntax-highlighted diffs inline or choose <strong>Copy this version</strong>.
+On an issue, choose <strong>Restore as new edit</strong> to recover a deleted
+issue, a past body or a single field without overwriting later
+changes elsewhere on the page. In <strong>Revisions</strong>, expand a row and
+choose <strong>Revert revision…</strong> to preview and undo an entire
+multi-file revision as a new <code>Revert "…"</code> commit while keeping
+earlier history intact.</p>
+</li>
+</ul>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="choosing-a-sync-mode">
@@ -1048,7 +1177,10 @@ and choose a new or empty folder. For a public repository,
 you can choose <strong>Join Tracker</strong> without signing in and read
 issues offline after they download.</p>
 <p>For a private repository or to contribute, choose <strong>Sign in
-with GitHub</strong>. Enter the code from Auftrag in your browser.
+with GitHub</strong> to authorize in your browser (with automatic
+device-code fallback if needed). Auftrag remembers your GitHub
+account across trackers so you can search repositories by owner or
+name directly in the picker.
 If prompted, choose <strong>Grant repository access</strong> and select
 the repository on GitHub. An organization owner may need to
 approve the request. Choose <strong>Check again</strong> after approval,
@@ -1081,20 +1213,22 @@ a file on disk, review the edit and save it in Auftrag before
 sending it to GitHub.</p>
 <p>Changes to different fields can coexist. If two people change
 the same field, compare the local draft with GitHub. Make the
-values agree, then sync again. Signing out pauses sync and
-keeps pending work on disk. Sign in with the same account to
+values agree, then sync again. Choosing <strong>Pause access for this
+tracker</strong> pauses sync for that copy and
+keeps pending work on disk. Reapply access with the same account to
 resume. Use a separate folder for another account.</p>
 <h3 id="connect-an-existing-tracker"><a href="#connect-an-existing-tracker">Connect an existing tracker</a></h3>
 <p>A repository owner or an owner of its organization can share
-an existing tracker. This requires <strong>Two-way sync</strong> and write
+an existing tracker through a guided mapping wizard. This requires <strong>Two-way sync</strong> and write
 access to Issues and Contents. Start with an empty issue list
 or a repository whose issues Auftrag can match to yours.
 A matching title or number alone is insufficient.</p>
 <ol>
 <li>
-<p>In <strong>Tracker Settings → Sync</strong>, choose <strong>GitHub Issues</strong>.
-If you use Git sync, choose <strong>Local only</strong> and save first.
-Enter the repository and sign in with GitHub.</p>
+<p>In <strong>Tracker Settings → Sync</strong>, choose <strong>GitHub Issues</strong>,
+sign in with GitHub and pick or enter the repository. If the
+tracker is connected to a Git remote, your existing connection
+stays active until <strong>Connect and sync</strong> succeeds.</p>
 </li>
 <li>
 <p>Choose where each field goes. For example, map <strong>Priority</strong>
@@ -1125,7 +1259,7 @@ again. Use <strong>Resume publication and sync</strong> to continue.
 Disconnecting leaves published data on GitHub.</p>
 <h3 id="github-issue-forms"><a href="#github-issue-forms">GitHub issue forms</a></h3>
 <p>When the tracker has sections, Auftrag automatically includes
-a <strong>Auftrag issue</strong> form in the connection preview. Review the
+an <strong>Auftrag issue</strong> form in the connection preview. Review the
 questions before publishing. You can omit optional questions.
 Required sections stay on the form. Omitting a question leaves
 existing issue content visible.</p>
@@ -1272,16 +1406,21 @@ GitHub. Check what arrived before retrying.</p>
 a container, <a href="../#cli-downloads">download the standalone CLI</a>.
 Extract it and put the executable on the runner’s <code>PATH</code>.
 The CLI works without a display, license or activation.</p>
-<p>From the code project, bind the tracker as the runner’s user.
-Git worktrees share a binding. Set one actor per runner.</p>
-<pre><code class="language-sh">auft tracker bind photos --folder /path/to/tracker
-export AUFTRAG_ACTOR=codex
+<p>Select the tracker folder with <code>--tracker-dir FOLDER</code> on each
+command or set <code>AUFTRAG_TRACKER_DIR</code> once per runner. All local Git
+worktrees share one tracker folder in the main checkout unless
+you isolate a copy deliberately. Set a listed contributor handle
+with <code>AUFTRAG_ACTOR</code> or <code>--as HANDLE</code>.</p>
+<pre><code class="language-sh">export AUFTRAG_TRACKER_DIR=/path/to/tracker
+export AUFTRAG_ACTOR=Codex
 auft doctor
 auft context --json
 </code></pre>
-<p>Use <code>--as HANDLE</code> for a single call. If both settings are present,
-they must agree. <code>@me</code> in a role argument resolves to this handle.
-It grants no permissions. Check the delivery account separately
+<p>If both path or actor settings are supplied,
+they must agree. <code>@me</code> in a role filter resolves to this handle.
+Handles are self-reported and grant no permissions, though
+contributions require a handle listed in the tracker’s
+contributors. Check the delivery account separately
 and authorize any action that can send changes externally.</p>
 <h3 id="give-an-agent-one-issue"><a href="#give-an-agent-one-issue">Give an agent one issue</a></h3>
 <ol>
@@ -1309,38 +1448,50 @@ Report what you tried and mention @Jack if you need a decision.</p>
 <p>Open the issue to see the result. If the agent mentioned you,
 the comment also appears in your <a href="#comments-and-inbox">Inbox</a>.</p>
 <h3 id="agent-instruction-files"><a href="#agent-instruction-files">Where to put your instructions</a></h3>
-<p>Keep project rules in <strong>Tracker Settings → Agents</strong>.
-Auftrag refreshes its generated guide when you open the
-tracker. Add this short prompt to the code project’s agent
-instructions.</p>
+<p>Keep project rules in <strong>Tracker Settings → Agents</strong> and preview
+what agents see in <strong>Agent context</strong>. Beside <strong>Tracker folder</strong> in
+<strong>General</strong>, open the info button and click <strong>Copy example</strong> to
+paste a link to the tracker’s generated <code>AGENTS.md</code> into your code
+repository’s root <code>AGENTS.md</code>. When machines use different paths
+and set <code>AUFTRAG_TRACKER_DIR</code> per runner instead, add this prompt
+to the code project’s agent instructions.</p>
 <pre><code>Use auft for all tracker operations. Start with
-auft context --json and follow the project instructions.
-If the CLI is missing, report the missing dependency and stop
-tracker work. Do not modify tracker files directly.</code></pre>
+auft context --json. Follow the Auftrag guidance,
+project instructions and field and section rules. If setup
+fails, report the problem and stop tracker work. Never
+read or edit tracker data directly.</code></pre>
 <h3 id="schedule-an-agent"><a href="#schedule-an-agent">Let an agent pick up work on a schedule</a></h3>
-<p>Have the scheduler check <code>auft issue list --my-turn --json</code>
-first and act on any pending question, review request, reply or
-Ready assignment. If no turn is pending, run
-<code>auft issue next --limit 1 --json</code> (add <code>--mine</code> to
-restrict that fallback to assigned work), or stop when both queries
-are empty. For a Ready issue, read <code>issue show UUID --discussion</code>
-and pass the returned version to <code>issue start UUID --if-match VERSION</code>.</p>
-<p>Use <code>issue status UUID... --json</code> to refresh several issues.
-Compare both versions to detect replies even if the issue date
-has not changed. Move an issue into Review to open it for
-feedback. Select reviewers to put the issue in each person's
+<p>Scheduled runners poll in two steps. First run
+<code>auft issue list --my-turn --json</code> and act on any pending
+question (<code>answer</code>), review request (<code>review</code>), reply handoff
+(<code>resume</code>) or eligible assigned Ready issue (<code>start</code>). If no turn
+is pending, run <code>auft issue next --limit 1 --json</code> (add
+<code>--mine</code> to restrict that fallback to assigned work), or end the
+run when both queries are empty. For a Ready issue, read
+<code>issue show UUID --discussion</code> and pass the returned version to
+<code>issue start UUID --if-match VERSION</code>. Local writes coordinate
+through <code>.git/auftrag.lock</code> (or <code>.auftrag.lock</code>) inside the
+tracker folder across the desktop app, sandboxes and containers.</p>
+<p>Use <code>issue status UUID... --json</code> to refresh several issues and
+compare <code>discussion_version</code> to detect replies even when issue
+dates are unchanged. When blocked on a person in a tracker with a
+<code>waiting</code> status, move the issue to that status with
+<code>--waiting-for HANDLE</code> and ask in a comment; once answered,
+<code>--my-turn</code> signals <code>resume</code>. Move finished work into Review
+and select reviewers to put the issue in each person’s
 <strong>Inbox → Waiting for you</strong>.</p>
-<h3 id="older-agent-instructions"><a href="#older-agent-instructions">Opening an older tracker</a></h3>
-<p>When Auftrag recognizes the old starter introduction and
-generated reference, it moves your instructions into
-<code>user-instructions.md</code> before installing the spec in
-<code>AGENTS.md</code>. If the two copies of your instructions differ,
-reconcile them and reopen the tracker.</p>
-<p>Auftrag preserves a handwritten <code>AGENTS.md</code>. Add the
-<a href="#agent-instruction-files">prompt above</a> or move project
+<h3 id="keep-the-guide-current"><a id="older-agent-instructions" href="#keep-the-guide-current">Keep the generated guide current</a></h3>
+<p>Agents entering the tracker folder read its generated
+<code>AGENTS.md</code> (imported by <code>CLAUDE.md</code>), which instructs them to
+run <code>auft --tracker-dir FOLDER context --json</code> so they always
+receive the installed CLI’s bundled <code>auftrag_guidance</code> together
+with your saved <code>user-instructions.md</code> and schema rules. Opening
+a tracker in Auftrag refreshes the generated <code>AGENTS.md</code> in the
+background without touching your instructions.</p>
+<p>Auftrag preserves a handwritten <code>AGENTS.md</code>. Include the
+<code>auft context --json</code> reading order in it, or move your project
 rules into Tracker Settings, move the handwritten file aside
-and run <code>auft tracker refresh-guide</code> in the bound project.
-Use the matching client for older workflows. Review each closing outcome before conversion.</p>
+and run <code>auft --tracker-dir FOLDER tracker refresh-guide</code>.</p>
 <a class="back-to-topics" href="#topics">Back to topics ↑</a>
 </section>
 <section aria-labelledby="reading-and-editing">
@@ -1436,8 +1587,11 @@ Move with the arrows or <kbd>Ctrl+N</kbd> and <kbd>Ctrl+P</kbd>.
 <kbd>Enter</kbd> opens the result and <kbd>Esc</kbd> dismisses the palette.</p>
 </li>
 <li>
-<p><strong>Find</strong> (<kbd>Ctrl+F</kbd> or <code>/</code> in a document) highlights matches
-and shows your position in the results. Use <kbd>Enter</kbd> and
+<p><strong>Find</strong> (<kbd>Ctrl+F</kbd>, or <code>/</code> in a document) searches the
+active tab—including Markdown documents, the issue table and
+Archive, <strong>Lanes</strong> cards, <strong>Inbox</strong>, <strong>Tracker Settings</strong> and
+notes—highlighting matches
+and showing your position in the results. Use <kbd>Enter</kbd> and
 <kbd>Shift+Enter</kbd> or the down and up arrows to cycle through
 them. Press <kbd>Esc</kbd> to close Find. In Issues, <code>/</code> focuses
 the <a href="#filtering-and-sorting">list filter</a>.</p>
@@ -1540,7 +1694,7 @@ the project’s field and section rules.</p>
 the list names the file and what needs attention. An issue
 with a usable ID, title and prerequisite list can still
 appear with a warning. Scanning leaves its text intact.</p>
-<p>Use <code>auft tracker check</code> for the bound tracker or
+<p>Use <code>auft tracker check</code> for the whole tracker or
 <code>auft issue check ID</code> for one issue by number or UUID.
 Look for duplicate IDs, incorrect filenames, invalid
 choices, missing required content and dependency errors.
@@ -1564,20 +1718,23 @@ auftrag-gui ROADMAP.md
 printf '# Report\n\nBoth photos survived.\n' | auftrag-gui -
 </code></pre>
 <h3 id="work-with-a-contributor-or-agent"><a href="#work-with-a-contributor-or-agent">Work with a contributor or agent</a></h3>
-<p>Use <code>auft tracker init FOLDER</code> for a new tracker.
-<a href="#agent-integration-guide">Bind it to the project</a> and
-set the actor. Use <code>--help</code> on any command and <code>--json</code>
-for automation. Run these examples in the project.</p>
-<pre><code class="language-sh">auft schema status
-auft issue list --my-turn
+<p>Use <code>auft --as Jack tracker init FOLDER</code> for a new tracker.
+<a href="#agent-integration-guide">Select the tracker folder</a> with
+<code>AUFTRAG_TRACKER_DIR</code> (or <code>--tracker-dir</code>) and
+set <code>AUFTRAG_ACTOR</code> (or <code>--as</code>). Use <code>--help</code> on any command and <code>--json</code>
+for automation. Run these examples against the tracker.</p>
+<pre><code class="language-sh">auft context --json
+auft schema status
+auft issue list --my-turn --json
 auft issue list --scope all --search camera
 auft issue next --limit 5 --why
 auft issue show 2 --discussion --json
 auft issue start 2 --if-match "$version"
 auft issue edit 2 --if-match "$new_version" \
-  --status review --reviewer claude
+  --status "In Review" --reviewer Claude
 auft comment add 2 --text "Both photos open."
 auft attachment add 2 report.md
+auft history status
 auft issue check 2
 </code></pre>
 <p>Supply the latest version for each change. On a stale version,
