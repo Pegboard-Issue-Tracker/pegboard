@@ -1820,19 +1820,25 @@ changes (checking <code>auft conflict list</code> afterward).</p>
 
 <h3 id="early-access"><a href="#early-access">Early Access and licensing</a></h3>
 <p><code>auftrag-gui</code> is a proprietary desktop application
-currently free during Early Access. Each desktop build includes a
-one-month Early Access license and renews itself automatically from this
-site whenever a license is missing, expired or within 24 hours of
-expiry—no account or manual renewal required while Early Access
-continues.</p>
+currently free during Early Access. The current signed license expires
+at <time datetime="2027-02-15T00:00:00+03:00">00:00 Istanbul time on
+15 February 2027</time> for everyone. Downloading the app again does
+not extend this date.</p>
+<p>The bundled license works offline until it expires. On startup the
+desktop checks online if a license is missing, expired or has less
+than 24 hours left. Renewal requires a new signed file with a later
+expiry. If the check fails, you can keep working until expiry. After
+that, the desktop locks until it receives a valid license. Copy any
+unsaved work before quitting.</p>
 <p>When Early Access concludes, automatic free renewals will end and
 paid desktop licenses will be offered. Regardless of license status,
 every issue, comment and attachment remains on disk as plain files in
 the folder you chose. Check your current expiration date in
-<strong>File → License</strong>; if offline or behind a firewall when a
-renewal is due, download the
+<strong>File → License</strong>. To renew manually, download the
 <a href="../license/early-access-license.json" download>signed Early Access license file</a>
-and choose <strong>Import license</strong> on the lock screen. The
+on a connected device once a later license is available. Transfer it
+to the offline computer and choose <strong>Import license…</strong>
+on the lock screen. The
 <code>auft</code> CLI is permanently free to use without a license or
 activation.</p>
 </section>
@@ -1842,7 +1848,6 @@ activation.</p>
   <footer class="shell site-footer">
     <a class="brand" href="../"><img src="../icon.svg" width="24" height="24" alt="">Auftrag</a>
     <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/issues/new">Report a bug or request a feature</a>
-    <a href="mailto:hello@auftrag.example">hello@auftrag.example</a>
   </footer>
 </body>
 </html>
