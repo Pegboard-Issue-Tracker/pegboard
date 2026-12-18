@@ -302,6 +302,7 @@
       <!-- Keep the same asset names on each release so these URLs always fetch the latest build. -->
       <div class="platforms">
         <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auftrag-macos-arm64.tar.gz"
+           data-download="macos-desktop"
            aria-label="Download Auftrag for macOS (Apple silicon, .tar.gz)">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
             <path d="M16.1 8c-.2-3.5 2.7-6.8 6.2-7-.1 3.5-2.8 6.8-6.2 7ZM24.5 17.1c0-2.6 1.3-4.7 3.4-6.1-1.6-2.2-3.8-3.3-6.3-3.3-2.4 0-4.2 1.5-5.6 1.5-1.5 0-3.3-1.4-5.3-1.4-4.1 0-7.8 3.4-7.8 9.1 0 5.6 4.6 13.6 8 13.6 1.9 0 2.8-1.3 5.4-1.3 2.5 0 3.2 1.3 5.3 1.3 2.8 0 5.6-4.9 6.9-7.8-2.5-1.1-4-3-4-5.6Z"/>
@@ -309,6 +310,7 @@
           <span>macOS<small>Apple silicon · .tar.gz</small></span>
         </a>
         <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auftrag-windows-x86_64.zip"
+           data-download="windows-desktop"
            aria-label="Download Auftrag for Windows (x86-64, .zip)">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
             <path d="M2 2h13v13H2zm15 0h13v13H17zM2 17h13v13H2zm15 0h13v13H17z"/>
@@ -316,6 +318,7 @@
           <span>Windows<small>x86-64 · .zip</small></span>
         </a>
         <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auftrag-linux-x86_64.tar.gz"
+           data-download="linux-desktop"
            aria-label="Download Auftrag for Linux (x86-64, .tar.gz)">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
             <path fill-rule="evenodd" d="M16 1c-4.7 0-7 3.3-7 8 0 4-5 7.2-5.3 13.2L2 24.5l-.5 3.2c-.1 1.1.5 1.6 1.7 1.8l6.1 1.2c2 .4 3.1-.2 3.9-1.6h5.6c.8 1.4 1.9 2 3.9 1.6l6.1-1.2c1.2-.2 1.8-.7 1.7-1.8l-.5-3.2-1.7-2.3C28 16 23 13 23 9c0-4.7-2.3-8-7-8Zm-3.6 11.7 3.6 2 3.6-2c2.2 2.2 4 5.4 4 9-2-1.5-3.1-.5-4.8 5a10 10 0 0 1-5.6 0c-1.7-5.5-2.8-6.5-4.8-5 0-3.6 1.8-6.8 4-9ZM11.7 8a1.8 2.5 0 1 1 3.6 0 1.8 2.5 0 1 1-3.6 0Zm5 0a1.8 2.5 0 1 1 3.6 0 1.8 2.5 0 1 1-3.6 0ZM13 11.3l3-1.4 3 1.4-3 1.7Z"/>
@@ -324,6 +327,10 @@
           <span>Linux<small>x86-64 · .tar.gz</small></span>
         </a>
       </div>
+      <p class="feedback">SHA-256 checksums for
+      <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auftrag-macos-arm64.tar.gz.sha256">macOS</a>,
+      <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auftrag-windows-x86_64.zip.sha256">Windows</a> and
+      <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auftrag-linux-x86_64.tar.gz.sha256">Linux</a></p>
       <hr class="download-divider">
       <h2 id="cli-downloads">Download the standalone CLI</h2>
       <p>Run <a href="docs/#command-line-and-agents">tracker commands</a>
@@ -332,6 +339,7 @@
       <code>auftrag-gui</code> and <code>auft</code>.</p>
       <div class="platforms">
         <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auft-macos-arm64.tar.gz"
+           data-download="macos-cli"
            aria-label="Download Auftrag CLI for macOS (Apple silicon, .tar.gz)">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
             <path d="M16.1 8c-.2-3.5 2.7-6.8 6.2-7-.1 3.5-2.8 6.8-6.2 7ZM24.5 17.1c0-2.6 1.3-4.7 3.4-6.1-1.6-2.2-3.8-3.3-6.3-3.3-2.4 0-4.2 1.5-5.6 1.5-1.5 0-3.3-1.4-5.3-1.4-4.1 0-7.8 3.4-7.8 9.1 0 5.6 4.6 13.6 8 13.6 1.9 0 2.8-1.3 5.4-1.3 2.5 0 3.2 1.3 5.3 1.3 2.8 0 5.6-4.9 6.9-7.8-2.5-1.1-4-3-4-5.6Z"/>
@@ -339,6 +347,7 @@
           <span>macOS CLI<small>Apple silicon · .tar.gz</small></span>
         </a>
         <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auft-windows-x86_64.zip"
+           data-download="windows-cli"
            aria-label="Download Auftrag CLI for Windows (x86-64, .zip)">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
             <path d="M2 2h13v13H2zm15 0h13v13H17zM2 17h13v13H2zm15 0h13v13H17z"/>
@@ -346,6 +355,7 @@
           <span>Windows CLI<small>x86-64 · .zip</small></span>
         </a>
         <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/releases/latest/download/auft-linux-x86_64.tar.gz"
+           data-download="linux-cli"
            aria-label="Download Auftrag CLI for Linux (x86-64, .tar.gz)">
           <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
             <path fill-rule="evenodd" d="M16 1c-4.7 0-7 3.3-7 8 0 4-5 7.2-5.3 13.2L2 24.5l-.5 3.2c-.1 1.1.5 1.6 1.7 1.8l6.1 1.2c2 .4 3.1-.2 3.9-1.6h5.6c.8 1.4 1.9 2 3.9 1.6l6.1-1.2c1.2-.2 1.8-.7 1.7-1.8l-.5-3.2-1.7-2.3C28 16 23 13 23 9c0-4.7-2.3-8-7-8Zm-3.6 11.7 3.6 2 3.6-2c2.2 2.2 4 5.4 4 9-2-1.5-3.1-.5-4.8 5a10 10 0 0 1-5.6 0c-1.7-5.5-2.8-6.5-4.8-5 0-3.6 1.8-6.8 4-9ZM11.7 8a1.8 2.5 0 1 1 3.6 0 1.8 2.5 0 1 1-3.6 0Zm5 0a1.8 2.5 0 1 1 3.6 0 1.8 2.5 0 1 1-3.6 0ZM13 11.3l3-1.4 3 1.4-3 1.7Z"/>
@@ -371,5 +381,125 @@
     <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/issues/new">Report a bug or request a feature</a>
     <a href="mailto:hello@auftrag.example">hello@auftrag.example</a>
   </footer>
+  <dialog class="download-modal" id="download-modal" tabindex="-1" aria-label="First-run instructions">
+    <div class="download-modal-card">
+      <div class="download-modal-top">
+        <p class="eyebrow" id="download-modal-eyebrow">Your download has started</p>
+        <button type="button" class="download-modal-close" data-close-modal aria-label="Close instructions">×</button>
+      </div>
+
+      <div class="download-guide" data-guide="macos-desktop" hidden>
+        <h2>Before you open Auftrag on macOS</h2>
+        <p class="download-guide-lead">Includes the desktop app (<code>auftrag-gui</code>), the command-line client (<code>auft</code>) and bundled Git for Apple silicon (macOS 15+).</p>
+        <ol>
+          <li><strong>Extract the whole archive.</strong> Double-click <code>auftrag-macos-arm64.tar.gz</code> and keep <code>auftrag-gui</code>, <code>auft</code> and the <code>git</code> folder together in the same folder.</li>
+          <li><strong>First launch (Early Access build, not notarized yet).</strong> Double-click <code>auftrag-gui</code>. When macOS says <em>“auftrag-gui” Not Opened</em>, click <strong>Done</strong> (do not click <em>Move to Trash</em>).</li>
+          <li><strong>Allow once in System Settings.</strong> Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down to <strong>Security</strong>, click <strong>Open Anyway</strong> next to <code>auftrag-gui</code> and confirm. After this one-time step, Auftrag opens normally.</li>
+        </ol>
+        <p class="download-guide-tip"><strong>Terminal shortcut:</strong> run <code>xattr -dr com.apple.quarantine &lt;extracted-folder&gt;</code> before first open to clear the browser quarantine flag from <code>auftrag-gui</code>, <code>auft</code> and <code>git</code> at once. Put <code>auft</code> on your <code>PATH</code> so terminals and coding agents can run it.</p>
+      </div>
+
+      <div class="download-guide" data-guide="windows-desktop" hidden>
+        <h2>Before you open Auftrag on Windows</h2>
+        <p class="download-guide-lead">Includes the desktop app (<code>auftrag-gui.exe</code>), the command-line client (<code>auft.exe</code>) and bundled Git for Windows x86-64.</p>
+        <ol>
+          <li><strong>Extract all files first.</strong> Right-click <code>auftrag-windows-x86_64.zip</code> and choose <strong>Extract All…</strong> (do not run <code>auftrag-gui.exe</code> from inside Explorer’s unextracted ZIP preview—it needs the adjacent <code>git</code> folder).</li>
+          <li><strong>First launch (Early Access build, unsigned).</strong> Double-click <code>auftrag-gui.exe</code>. When blue <strong>Windows protected your PC</strong> (Microsoft Defender SmartScreen) appears, click <strong>More info</strong> and then <strong>Run anyway</strong>.</li>
+          <li><strong>If Windows reports a missing <code>VCRUNTIME140</code> file.</strong> Most PCs already have it; on a fresh Windows install, download Microsoft’s <a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170" target="_blank" rel="noopener">Visual C++ Redistributable (x64)</a>.</li>
+        </ol>
+        <p class="download-guide-tip"><strong>Using the CLI:</strong> add the extracted folder to your <code>PATH</code> so PowerShell, Command Prompt and coding agents can run <code>auft</code>.</p>
+      </div>
+
+      <div class="download-guide" data-guide="linux-desktop" hidden>
+        <h2>Before you open Auftrag on Linux</h2>
+        <p class="download-guide-lead">Built on Ubuntu 24.04 LTS (<code>glibc 2.39+</code>, x86-64). Includes both the desktop app (<code>auftrag-gui</code>) and the command-line client (<code>auft</code>).</p>
+        <ol>
+          <li><strong>Extract the archive.</strong> Run <code>tar -xzf auftrag-linux-x86_64.tar.gz</code> in a folder of your choice.</li>
+          <li><strong>Launch the app and CLI.</strong> Run <code>./auftrag-gui</code> for the desktop app, and copy or symlink <code>auft</code> onto your <code>PATH</code> (for example <code>~/.local/bin/auft</code>) for terminals and coding agents.</li>
+          <li><strong>Git for history and sync.</strong> Ensure system <code>git</code> is installed (<code>sudo apt install git</code>) if you use local revision history or Git sync.</li>
+        </ol>
+      </div>
+
+      <div class="download-guide" data-guide="macos-cli" hidden>
+        <h2>Setting up <code>auft</code> CLI on macOS</h2>
+        <p class="download-guide-lead">Standalone command-line client for Apple silicon (macOS 15+)—free to use without a license or activation.</p>
+        <ol>
+          <li><strong>Extract and clear quarantine.</strong> In Terminal, run <code>tar -xzf auft-macos-arm64.tar.gz &amp;&amp; xattr -d com.apple.quarantine auft</code> (or if blocked by Gatekeeper, allow <code>auft</code> once in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>).</li>
+          <li><strong>Put on <code>PATH</code>.</strong> Move <code>auft</code> to a directory on your <code>PATH</code> (such as <code>~/.local/bin</code> or <code>/usr/local/bin</code>) and verify with <code>auft --help</code>.</li>
+        </ol>
+      </div>
+
+      <div class="download-guide" data-guide="windows-cli" hidden>
+        <h2>Setting up <code>auft</code> CLI on Windows</h2>
+        <p class="download-guide-lead">Standalone command-line client for Windows x86-64—free to use without a license or activation.</p>
+        <ol>
+          <li><strong>Extract the archive.</strong> Right-click <code>auft-windows-x86_64.zip</code> → <strong>Extract All…</strong> (or run <code>Expand-Archive auft-windows-x86_64.zip</code> in PowerShell).</li>
+          <li><strong>Add to <code>PATH</code> and verify.</strong> Add the folder to your <code>PATH</code> and run <code>.\auft.exe --help</code> in PowerShell or Command Prompt (if SmartScreen prompts, choose <strong>More info → Run anyway</strong>). On a fresh Windows install missing <code>VCRUNTIME140.dll</code>, install Microsoft’s <a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170" target="_blank" rel="noopener">Visual C++ Redistributable (x64)</a>.</li>
+        </ol>
+      </div>
+
+      <div class="download-guide" data-guide="linux-cli" hidden>
+        <h2>Setting up <code>auft</code> CLI on Linux</h2>
+        <p class="download-guide-lead">Standalone command-line client for Linux x86-64 (Ubuntu 24.04+ / <code>glibc 2.39+</code>)—free to use without a license or activation.</p>
+        <ol>
+          <li><strong>Extract the archive.</strong> Run <code>tar -xzf auft-linux-x86_64.tar.gz</code>.</li>
+          <li><strong>Install on <code>PATH</code>.</strong> Run <code>install -Dm755 auft ~/.local/bin/auft</code> and check <code>auft --help</code>. Install system <code>git</code> if you use revision history or Git sync.</li>
+        </ol>
+      </div>
+
+      <div class="download-modal-footer">
+        <p class="download-modal-links">
+          Didn’t start? <a id="download-modal-retry" href="#downloads">Download again</a>
+          · <a id="download-modal-sha" href="#downloads">SHA-256</a>
+          · <a href="guide/">Quickstart Guide</a>
+        </p>
+        <button type="button" class="action download-modal-done" data-close-modal>Got it</button>
+      </div>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const modal = document.getElementById("download-modal");
+      if (!modal || typeof modal.showModal !== "function") return;
+      const guides = modal.querySelectorAll("[data-guide]");
+      const retry = document.getElementById("download-modal-retry");
+      const sha = document.getElementById("download-modal-sha");
+      const eyebrow = document.getElementById("download-modal-eyebrow");
+      const labels = {
+        "macos-desktop": "Your download has started · macOS (Apple silicon)",
+        "windows-desktop": "Your download has started · Windows (x86-64)",
+        "linux-desktop": "Your download has started · Linux (x86-64)",
+        "macos-cli": "Your download has started · macOS CLI",
+        "windows-cli": "Your download has started · Windows CLI",
+        "linux-cli": "Your download has started · Linux CLI"
+      };
+      document.querySelectorAll("[data-download]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const key = link.getAttribute("data-download");
+          let matched = false;
+          guides.forEach((guide) => {
+            const active = guide.getAttribute("data-guide") === key;
+            guide.hidden = !active;
+            if (active) matched = true;
+          });
+          if (!matched) return;
+          eyebrow.textContent = labels[key] || "Your download has started";
+          retry.href = link.href;
+          sha.href = link.href + ".sha256";
+          if (!modal.open) {
+            modal.showModal();
+            if (event.detail > 0) modal.focus();
+          }
+        });
+      });
+      modal.querySelectorAll("[data-close-modal]").forEach((button) => {
+        button.addEventListener("click", () => modal.close());
+      });
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) modal.close();
+      });
+    })();
+  </script>
 </body>
 </html>

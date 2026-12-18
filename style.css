@@ -710,7 +710,7 @@ code {
 @media print {
   .site-header { position: static; }
   .guide { display: block; }
-  .desktop-topics, .mobile-topics, .back-to-topics, .guide-top { display: none; }
+  .desktop-topics, .mobile-topics, .back-to-topics, .guide-top, .download-modal { display: none; }
   .guide pre { white-space: pre-wrap; }
   .guide :is(h2, h3) { break-after: avoid; }
 }
@@ -805,4 +805,162 @@ code {
   .hero { padding-top: 0.4rem; }
   .hero-copy > p { margin-top: 0.7rem; }
   .invitation { gap: 0.35rem; padding-block: 0.46rem; font-size: 0.88rem; line-height: 1.32; }
+}
+
+.download > .feedback + .feedback { margin-top: 0.45rem; }
+
+.download-modal {
+  width: min(calc(100% - 2rem), 39rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #bfcab9;
+  border-radius: 0.65rem;
+  background: var(--background);
+  color: var(--ink);
+  box-shadow: 0 1.25rem 3.5rem rgba(24, 34, 28, 0.24);
+}
+
+.download-modal:focus {
+  outline: none;
+}
+
+.download-modal::backdrop {
+  background: rgba(24, 34, 28, 0.46);
+  backdrop-filter: blur(2px);
+}
+
+.download-modal-card {
+  padding: clamp(1.25rem, 3.5vw, 1.9rem);
+  text-align: left;
+}
+
+.download-modal-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.download-modal-top .eyebrow {
+  margin: 0.25rem 0 0;
+}
+
+.download-modal-close {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.25rem -0.25rem 0 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.download-modal-close:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.download-modal-close:focus-visible,
+.download-modal-done:focus-visible {
+  outline: 2px solid #9c4c26;
+  outline-offset: 3px;
+}
+
+.download-guide h2 {
+  font-size: clamp(1.65rem, 4vw, 2.2rem);
+  margin-bottom: 0.65rem;
+}
+
+.download-guide-lead {
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  margin-bottom: 1.1rem;
+}
+
+.download-guide ol {
+  margin: 0 0 1.15rem;
+  padding-left: 1.35rem;
+  font-size: 0.96rem;
+  line-height: 1.58;
+}
+
+.download-guide li + li {
+  margin-top: 0.65rem;
+}
+
+.download-guide li::marker {
+  color: var(--green);
+  font-weight: 650;
+}
+
+.download-guide code {
+  padding: 0.1em 0.28em;
+  border-radius: 0.25rem;
+  color: var(--green);
+  background: var(--wash);
+  font: 0.87em/1.45 ui-monospace, "Liberation Mono", monospace;
+}
+
+.download-guide-tip {
+  margin: 0 0 1.15rem;
+  padding: 0.75rem 0.95rem;
+  border-left: 3px solid #7e937f;
+  border-radius: 0 0.35rem 0.35rem 0;
+  background: var(--wash);
+  font-size: 0.9rem;
+  line-height: 1.52;
+}
+
+.download-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.download-modal-links {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.download-modal-links a {
+  white-space: nowrap;
+}
+
+button.download-modal-done {
+  border: 0;
+  padding: 0.6rem 1.15rem;
+  border-radius: 0.38rem;
+  background: var(--green);
+  color: var(--background);
+  font: 650 0.94rem/1.35 var(--sans);
+  cursor: pointer;
+}
+
+button.download-modal-done:hover {
+  background: var(--green-hover);
+}
+
+@media (max-width: 34rem) {
+  .download-modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  button.download-modal-done {
+    width: 100%;
+  }
 }
