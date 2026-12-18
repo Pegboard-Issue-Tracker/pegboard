@@ -50,22 +50,24 @@
       <tbody>
         <tr>
           <th scope="row">Ubuntu 24.04<small>x86-64 · .tar.gz</small></th>
-          <td data-asset="auftrag-linux-x86_64.tar.gz">In review</td>
-          <td data-asset="auft-linux-x86_64.tar.gz">In review</td>
+          <td data-asset="auftrag-linux-x86_64.tar.gz">In review<small>29.4 MB</small></td>
+          <td data-asset="auft-linux-x86_64.tar.gz">In review<small>3.0 MB</small></td>
         </tr>
         <tr>
           <th scope="row">Windows<small>x86-64 · .zip</small></th>
-          <td data-asset="auftrag-windows-x86_64.zip">Pending</td>
-          <td data-asset="auft-windows-x86_64.zip">Pending</td>
+          <td data-asset="auftrag-windows-x86_64.zip">In review<small>81.1 MB</small></td>
+          <td data-asset="auft-windows-x86_64.zip">In review<small>2.7 MB</small></td>
         </tr>
         <tr>
           <th scope="row">macOS 15+<small>Apple silicon · .tar.gz</small></th>
-          <td data-asset="auftrag-macos-arm64.tar.gz">Pending</td>
-          <td data-asset="auft-macos-arm64.tar.gz">Pending</td>
+          <td data-asset="auftrag-macos-arm64.tar.gz">In review<small>37.6 MB</small></td>
+          <td data-asset="auft-macos-arm64.tar.gz">In review<small>2.6 MB</small></td>
         </tr>
       </tbody>
     </table>
     <p class="feedback">Downloads will appear here after review.</p>
+    <p class="feedback" data-source="mingit-2.56.1.2-sources.tar">MinGit
+    sources for Windows desktop · In review</p>
 
     <h2 id="setup">First run</h2>
     <ol>
@@ -91,6 +93,12 @@
       the entire hash with the one in <code>FILE.sha256</code>.</p>
     </details>
     <h2>What to expect</h2>
+    <p>Both Windows programs are unsigned. If Windows reports a
+    missing <code>VCRUNTIME</code> file, see Microsoft’s
+    <a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170">Visual C++ Redistributable</a>
+    for x64. The Mac programs have ad hoc signatures and have not been
+    notarized. If your system blocks a program, stop and report the
+    warning.</p>
     <p>Windows and Mac desktop packages include Git. Keep the
     <code>git</code> folder beside the app. Ubuntu and standalone CLI
     users need installed Git for revision history and Git sync.
