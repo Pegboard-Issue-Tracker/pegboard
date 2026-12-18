@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Auftrag · Mission command for people and agents</title>
-  <meta name="description" content="Mission command for people and AI agents. Work with agents and teammates without reading every chat, trace dependencies, and stay in charge of your project on plain local Markdown files.">
+  <meta name="description" content="Everyone is selling you an agent army. Nobody built a proper briefing room. Auftrag is a desktop issue tracker on plain local Markdown files—mission command for people and AI agents.">
   <link rel="canonical" href="https://auftrag-issue-tracker.github.io/auftrag/">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="icon" href="./icon.png" type="image/png">
@@ -27,24 +27,66 @@
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Mission Command<br>for People and Agents.</h1>
-        <p>Work with AI agents and teammates without reading every chat—or losing command of your project.</p>
-        <p><em>Auftrag</em> (<code>OWF-trahk</code>, German for <em>mission</em>) is a desktop issue tracker built on plain files in a folder you choose.</p>
+        <p class="hero-lead">Everyone is selling you an agent army. Nobody built a proper briefing room.</p>
+      </div>
+      <div class="hero-manifesto">
+        <p>Before coding agents existed, keeping a growing software
+        project coherent was already hard. Managing tangled dependencies,
+        shifting priorities and hidden blockers was why large teams
+        needed discipline—and why people reported progress, trade-offs
+        and blockers in an issue tracker so the person steering the
+        project could understand what was happening without sitting in
+        every room or reading every raw diff.</p>
+        <p>Parallel AI coding agents multiplied that dependency complexity
+        and broke the reporting rhythm. One person can now put ten agents
+        to work at once and face team-scale coordination problems
+        alone—and ten agents without discipline isn’t an army, it’s a
+        mob. Existing tools either give you a cockpit of live terminal
+        tabs, a headless task database built only for machines, or a
+        cloud tracker treated as a dumb queue: pull a flat ticket, spawn
+        an isolated workspace and dump a pull request. Reviewing ten
+        parallel pull request diffs in the morning is forensic
+        archaeology, not project management.</p>
+        <p><em>Auftrag</em> (<code>OWF-trahk</code>, German for
+        <em>mission</em>) is a desktop issue tracker built on plain
+        Markdown files in a folder you choose. <strong>Auftrag understands
+        the work; your runner understands the worker</strong>—pairing any
+        local agent loop or overnight factory with a calm morning control
+        room. Set standing orders, wire dependencies in Auftrag’s Lanes
+        and rank priorities before you step away. While agents work
+        through the local <code>auft</code>
+        CLI—with no cloud SaaS dispatch queue in the middle—they explain
+        their decisions on the same readable issue pages people use,
+        ready to sync over Git or GitHub Issues when collaborators join.
+        When you sit back down, one window answers what needs your call
+        in Inbox, what was decided and why, and where the project is
+        actually stuck.</p>
+        <div class="hero-links">
+          <a href="manifesto/#what-delegation-takes-away">Continue reading in the Manifesto →</a>
+          <a href="compare/">How Auftrag differs →</a>
+        </div>
+      </div>
+      <div class="hero-solution">
+        <img src="./icon.svg" width="120" height="120" alt="Auftrag">
       </div>
       <ul class="promises">
         <li>
           <a href="#your-files">Work locally</a>
           <p>Each issue is a plain Markdown file in your own folder.
-          Work offline, nothing to export.</p>
+          Work offline with nothing to export, or sync via Git and
+          GitHub Issues when others join.</p>
         </li>
         <li>
           <a href="#your-work">Trace dependencies</a>
-          <p>Map blockers, rank what unlocks the most work and find the
-          one change holding up five issues.</p>
+          <p>Map blockers visually in Lanes, rank what unlocks the most
+          work first, and trace a stalled release back to the one change
+          holding up five issues.</p>
         </li>
         <li>
           <a href="#your-agents">Set rules for agents</a>
-          <p>People and agents work on the same issues.
-          Require plain summaries and review before sync.</p>
+          <p>Define standing orders once. Agents pick up ranked work via
+          <code>auft</code>, explain decisions on the issue page, and
+          hand choices back to your Inbox.</p>
         </li>
       </ul>
       <div class="invitation">
@@ -216,7 +258,7 @@
         into a <a href="docs/#github-issue-forms">GitHub issue form</a>.
         Someone reports a bug under <strong>Problem</strong> on GitHub.
         Your team sees the answer under <strong>Problem</strong> in Auftrag.</p>
-        <p>Read <a href="manifesto/">why we work this way</a>,
+        <p>Read <a href="manifesto/">the manifesto</a>,
         adapt the template or start with a blank one.</p>
       </section>
       <section aria-labelledby="licensing">
@@ -276,6 +318,7 @@
           <span>Linux<small>x86-64 · .tar.gz</small></span>
         </a>
       </div>
+      <hr class="download-divider">
       <h2 id="cli-downloads">Download the standalone CLI</h2>
       <p>Run <a href="docs/#command-line-and-agents">tracker commands</a>
       on a server or agent runner without a display. The CLI is free

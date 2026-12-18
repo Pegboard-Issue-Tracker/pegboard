@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Auftrag is different · Auftrag</title>
+  <meta name="description" content="How Auftrag differs from terminal cockpits, headless agent graphs like Beads, cloud agent trackers like Linear for Agents, and parallel orchestrators like Symphony.">
+  <link rel="canonical" href="https://auftrag-issue-tracker.github.io/auftrag/compare/">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="compare-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../" aria-label="Auftrag home"><img src="../icon.svg" width="32" height="32" alt=""><span>Auftrag</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../manifesto/">Manifesto</a>
+        <a href="../guide/">Guide</a>
+        <a href="../docs/">Docs</a>
+        <a href="../#downloads">Downloads</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <article class="shell manifesto article">
+      <header>
+        <p class="eyebrow">Comparison</p>
+        <h1>How Auftrag is different</h1>
+      </header>
+      <p>Plenty of tools now promise “mission control” for AI coding
+      agents. When you look past the label, almost all of them build one
+      of three things: a cockpit of live terminal panes, a cloud ticket
+      queue, or a headless task database meant only for machines.</p>
+      <p>None of those answer the questions a person steering a fast
+      project wakes up with: <em>what needs my judgment right now, what
+      was decided while I was away and why, and where is the release
+      actually stuck?</em></p>
+      <p>Here is how Auftrag draws the boundary—which tools it pairs
+      with directly, and how it differs from neighboring agent trackers.</p>
+
+      <h2>Complements versus alternatives</h2>
+      <p>Auftrag is built around one division of responsibility:
+      <strong>Auftrag understands the work; your runner understands the
+      worker.</strong></p>
+      <p>Auftrag never spawns processes, wraps terminal panes or locks
+      you into a single model vendor. That means coding harnesses
+      (Claude Code, Codex), Git-worktree managers and polling
+      orchestrators (such as OpenAI Symphony) are <strong>complements,
+      not competitors</strong>. You keep your preferred way of running
+      agents and point them at the local <code>auft</code> CLI.</p>
+      <p>Where Auftrag differs sharply is in how the project itself is
+      recorded, ordered and briefed back to you.</p>
+
+      <div class="compare-table-wrap" role="region" aria-label="Comparison across agent tool categories" tabindex="0">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Dimension</th>
+              <th scope="col">Worker cockpits<small>Conductor, Vibe Kanban, terminal dashboards</small></th>
+              <th scope="col">Cloud agent trackers<small>Linear for Agents, GitHub Agent HQ</small></th>
+              <th scope="col">Headless agent graphs<small>Steve Yegge’s Beads (<code>bd</code>), MCP task stores</small></th>
+              <th scope="col">Auftrag<small>Desktop app + free <code>auft</code> CLI</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Primary job</th>
+              <td>Watch active sessions, worktrees and live diffs</td>
+              <td>Dispatch cloud tickets and stream agent activity logs</td>
+              <td>Persist machine-to-machine task memory across sessions</td>
+              <td>Brief people and agents on intent, blockers and decisions</td>
+            </tr>
+            <tr>
+              <th scope="row">Where data lives</th>
+              <td>Ephemeral session state and local Git branches</td>
+              <td>Proprietary cloud SaaS database</td>
+              <td>Local <code>.beads/</code> JSONL, SQLite or Dolt SQL database</td>
+              <td>Plain Markdown files in a folder you choose</td>
+            </tr>
+            <tr>
+              <th scope="row">Human room</th>
+              <td>Multi-pane terminals, permission prompts and diff views</td>
+              <td>Web board, activity feed and pull requests</td>
+              <td>None built in (CLI output or community viewers)</td>
+              <td>Native desktop app: <strong>Lanes</strong>, <strong>Rank</strong>, <strong>Inbox</strong>, <strong>Revisions</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">Agent interface</th>
+              <td>Wrapped CLI processes inside the app</td>
+              <td>Cloud webhooks, APIs and MCP bridges</td>
+              <td>Local <code>bd</code> CLI (<code>--json</code>)</td>
+              <td>Free, ungated local <code>auft</code> CLI (<code>--json</code>, <code>--if-match</code>)</td>
+            </tr>
+            <tr>
+              <th scope="row">How you catch up</th>
+              <td>Inspect terminal logs and ten worktree diffs</td>
+              <td>Scroll <code>thought / action</code> streams and draft PRs</td>
+              <td>Query machine tasks from a terminal</td>
+              <td>Read maintained <strong>Decisions</strong> &amp; <strong>Where we stand</strong>; answer <strong>Inbox</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">Team &amp; public sync</th>
+              <td>Single developer machine</td>
+              <td>Cloud workspace seats</td>
+              <td>Collaborators must adopt <code>bd</code> / Dolt</td>
+              <td>Local first, Git sync, plus two-way <strong>GitHub Issues</strong> sync</td>
+            </tr>
+            <tr>
+              <th scope="row">Fit with Auftrag</th>
+              <td><strong>Pairs with Auftrag</strong> on the worker side</td>
+              <td>Alternative tracker</td>
+              <td>Alternative task store</td>
+              <td><strong>The briefing room</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="beads">Headless task graphs (Steve Yegge’s Beads and MCP stores)</h2>
+      <p>If you have looked at Steve Yegge’s <strong>Beads</strong>
+      (<code>bd</code>) or MCP task-graph servers, part of Auftrag will
+      look immediately familiar. Both projects started from the same
+      diagnosis of what breaks when coding agents work from freeform
+      <code>TODO.md</code> or <code>PLAN.md</code> scratchpads:</p>
+      <ul>
+        <li>Agents append blindly to giant Markdown plans until stale
+        guesses and current reality blur together.</li>
+        <li>Every fresh context window starts with amnesia.</li>
+        <li>Tasks need a real local dependency graph so an agent can ask
+        a CLI for the next unblocked piece of work (<code>bd ready</code>
+        in Beads, <code>auft issue next</code> in Auftrag) instead of
+        guessing.</li>
+      </ul>
+      <p>Yes—Beads’s task graph and Auftrag’s
+      <a href="../docs/#dependencies-and-lanes">Lanes</a> and
+      <a href="../docs/#rank-and-next-steps">Rank</a> model the same
+      underlying dependency problem. From that shared starting point,
+      the two tools make four opposite choices:</p>
+      <ol>
+        <li><strong>Solving Markdown instead of abandoning it for a SQL
+        database.</strong> Because freehand agent edits corrupt big
+        <code>PLAN.md</code> files, Beads moved task storage into
+        <code>.beads/</code> JSONL, SQLite and a Dolt SQL database.
+        Auftrag kept plain Markdown and fixed the structure instead:
+        each issue is its own atomic <code>.md</code> file governed by
+        <code>auftrag.yaml</code>, with named sections, separate
+        append-friendly discussion storage and serialized
+        <code>--if-match</code> writes through <code>auft</code>. You
+        need no database server, and if you stop using Auftrag tomorrow,
+        every issue is still clean prose in your folder.</li>
+        <li><strong>A native room for the person steering, not just
+        machine memory.</strong> Beads deliberately ships without a
+        native human user interface, leaving humans to run CLI queries
+        or install third-party community viewers just to see the dependency
+        tree. Auftrag pairs <code>auft</code> with a fast desktop app
+        where you can trace blockers visually in <strong>Lanes</strong>,
+        filter custom risk fields in one click and inspect local
+        <a href="../docs/#revision-history">revision history</a>.</li>
+        <li><strong>Maintained human briefings versus eighty machine
+        micro-tasks.</strong> Giving agents an external scratchpad stops
+        them from forgetting sub-tasks, yet a human returning to dozens
+        of machine-generated nodes still lacks a clear account of
+        product choices. Auftrag’s starter sections—<strong>Problem</strong>,
+        <strong>Proposed solution</strong>, <strong>Done when</strong>,
+        <strong>Where we stand</strong> and <strong>Decisions</strong>—ask
+        every contributor to keep one page understandable to a reader
+        who missed the session.</li>
+        <li><strong>Explicit human turns and outside collaborators.</strong>
+        When an agent hits a judgment call in Auftrag, it marks the
+        issue waiting on you; answering in
+        <a href="../docs/#comments-and-inbox">Inbox → Waiting for you</a>
+        hands the turn back automatically. And when teammates or public
+        users need to participate without touching a CLI, Auftrag syncs
+        over Git or two-way with
+        <a href="../docs/#github-issues">GitHub Issues</a>.</li>
+      </ol>
+
+      <h2 id="cockpits">Worker cockpits (Conductor, Vibe Kanban and terminal dashboards)</h2>
+      <p>Tools like Conductor, Vibe Kanban and open-source “Mission
+      Control” dashboards solve a real execution headache: isolating
+      parallel agents into separate Git worktrees, showing which
+      sessions are still running and forwarding permission prompts.</p>
+      <p>That is valuable cockpit instrumentation—for the
+      <em>workers</em>. By itself, though, a screen of ten terminal tabs
+      and ten worktree diffs still leaves project comprehension in your
+      head. When a session closes, the reasoning behind a trade-off
+      disappears into chat logs or commit diffs.</p>
+      <p>You do not have to choose between a worktree runner and
+      Auftrag. Let your runner isolate workspaces and manage live
+      sessions; require each session to claim work, record decisions and
+      request review through <code>auft</code> against one shared local
+      tracker.</p>
+
+      <h2 id="cloud-trackers">Cloud SaaS agent control planes (Linear for Agents, GitHub Agent HQ)</h2>
+      <p>Cloud trackers have added agent assignment, webhook sessions
+      and live <code>thought / action</code> activity feeds. For large
+      organizations standardized on cloud seats and remote sandboxes,
+      that fits their existing pipeline.</p>
+      <p>For solo builders and small fast-moving teams running local
+      agents, routing local work through a cloud SaaS queue has two
+      costs:</p>
+      <ul>
+        <li><strong>A cloud middleman between your disk and your local
+        agents.</strong> Coordinating two local coding agents on your
+        own machine should not depend on a SaaS account, webhook tunnels
+        or remote rate limits. In Auftrag, <code>auft</code> reads and
+        writes plain files directly on disk.</li>
+        <li><strong>Activity streams instead of a standing record.</strong>
+        Streaming every tool call and intermediate plan onto a ticket
+        turns the issue into another chat transcript. Auftrag keeps the
+        current state in <strong>Where we stand</strong> and
+        <strong>Decisions</strong>, with test reports attached as
+        evidence when you want to look closer.</li>
+      </ul>
+      <p>When you <em>do</em> want a public bug tracker or collaborators
+      on GitHub, Auftrag’s optional
+      <a href="../docs/#choosing-a-sync-mode">Git and GitHub Issues sync</a>
+      lets you publish and receive issues without using GitHub as your
+      local agent dispatch queue.</p>
+
+      <h2 id="orchestrators">Overnight factories (OpenAI Symphony and polling runners)</h2>
+      <p>Specifications like OpenAI Symphony (<code>SPEC.md</code>) and
+      Kata Symphony formalize the <strong>overnight factory</strong>: a
+      polling loop that queries an issue tracker adapter, creates
+      isolated workspaces, runs coding agents and reconciles state.</p>
+      <p>Symphony’s architecture proves why the tracker boundary
+      matters. Plug an overnight factory into a flat ticket queue and
+      you wake up to ten disconnected pull requests—forensic
+      archaeology. Pair your agent loop with Auftrag and you set
+      standing orders (<code>auftrag.yaml</code>, <strong>Done
+      when</strong>, <strong>Lanes</strong>, <strong>Rank</strong>)
+      before you step away, then return to a calm <strong>morning
+      control room</strong> where unanswered questions, autonomous
+      decisions and release bottlenecks are already sorted.</p>
+    </article>
+    <div class="shell closing compare-closing">
+      <p class="closing-action"><a class="action" href="../#downloads">Download Auftrag</a></p>
+      <p>Read <a href="../manifesto/">the manifesto</a> or
+      explore the <a href="../docs/#command-line-and-agents">CLI and agent guide</a>.</p>
+    </div>
+  </main>
+  <footer class="shell site-footer">
+    <a class="brand" href="../"><img src="../icon.svg" width="24" height="24" alt="">Auftrag</a>
+    <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/issues/new">Report a bug or request a feature</a>
+    <a href="mailto:hello@auftrag.example">hello@auftrag.example</a>
+  </footer>
+</body>
+</html>
