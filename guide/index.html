@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide · Auftrag</title>
+  <meta name="description" content="Get started with Auftrag: download the app, set up a local Markdown tracker, connect your codebase, manage and filter issues, trace blockers in Lanes, and coordinate AI coding agents.">
+  <link rel="canonical" href="https://auftrag-issue-tracker.github.io/auftrag/guide/">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="guide-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../" aria-label="Auftrag home"><img src="../icon.svg" width="32" height="32" alt=""><span>Auftrag</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../guide/" aria-current="page">Guide</a>
+        <a href="../docs/">Docs</a>
+        <a href="../manifesto/">Manifesto</a>
+        <a href="../#downloads">Downloads</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell guide">
+    <nav class="topics desktop-topics" aria-label="Walkthrough steps">
+      <p class="eyebrow">Walkthrough</p>
+      <ul>
+        <li><a href="#install-and-create-a-tracker">1. Set up your tracker</a></li>
+        <li><a href="#file-and-connect-issues">2. File &amp; link issues</a></li>
+        <li><a href="#explore-and-filter-the-table">3. Spot patterns &amp; filter</a></li>
+        <li><a href="#trace-lanes-and-rank">4. Trace blockers in Lanes</a></li>
+        <li><a href="#work-with-agents">5. Delegate to agents</a></li>
+        <li><a href="#catch-up-in-inbox">6. Review in Inbox &amp; History</a></li>
+        <li><a href="#sync-when-ready">7. Sync when others join</a></li>
+      </ul>
+    </nav>
+    <article class="guide-body">
+      <header>
+        <p class="eyebrow">Onboarding guide</p>
+        <h1>First hour with Auftrag</h1>
+        <p>Follow a small project—<strong>Photo Library</strong>, built by
+        Jack with his teammate Jane and two local coding agents, Codex and
+        Claude—from downloading Auftrag to triaging data-loss bugs, mapping
+        release blockers and reviewing agent decisions. Each step links to
+        the <a href="../docs/">Docs</a> for full reference details.</p>
+        <details class="mobile-topics" id="topics">
+          <summary>Jump to a step (7 steps)</summary>
+          <nav class="topics" aria-label="Walkthrough steps">
+            <p class="eyebrow">Walkthrough</p>
+            <ul>
+              <li><a href="#install-and-create-a-tracker">1. Set up your tracker</a></li>
+              <li><a href="#file-and-connect-issues">2. File &amp; link issues</a></li>
+              <li><a href="#explore-and-filter-the-table">3. Spot patterns &amp; filter</a></li>
+              <li><a href="#trace-lanes-and-rank">4. Trace blockers in Lanes</a></li>
+              <li><a href="#work-with-agents">5. Delegate to agents</a></li>
+              <li><a href="#catch-up-in-inbox">6. Review in Inbox &amp; History</a></li>
+              <li><a href="#sync-when-ready">7. Sync when others join</a></li>
+            </ul>
+          </nav>
+        </details>
+      </header>
+
+      <section aria-labelledby="install-and-create-a-tracker">
+        <h2 id="install-and-create-a-tracker"><a href="#install-and-create-a-tracker">1. Install and set up your tracker</a></h2>
+        <p><a href="../#downloads">Download Auftrag</a> for macOS, Windows
+        or Linux and extract the archive. Inside you get two binaries:
+        <code>auftrag-gui</code> (the desktop app, with an auto-renewing
+        free Early Access license) and <code>auft</code> (the free command-line
+        client your coding agents use). Put <code>auft</code> on your
+        <code>PATH</code> so local terminals and agents can reach it.</p>
+        <p>Launch Auftrag and click <strong>New Tracker</strong> on the
+        welcome screen:</p>
+        <ol>
+          <li>
+            <p><strong>Pick a dedicated folder.</strong> Jack creates an
+            <code>issues/</code> folder inside his
+            <code>photo-library</code> repository and adds
+            <code>/issues/</code> to the code project’s
+            <code>.gitignore</code> so tracker edits and code branches
+            never collide. (A standalone folder outside the repo works just
+            as well.)</p>
+          </li>
+          <li>
+            <p><strong>Name the tracker and contributors.</strong> Enter
+            <code>Photo Library</code>, check <strong>Your handle</strong>
+            (<code>Jack</code>), and leave <strong>Sync destination</strong>
+            on <strong>Local only</strong>. After clicking <strong>Create
+            Tracker</strong>, open <strong>Tracker Settings →
+            General</strong> (<kbd>Ctrl+Shift+S</kbd>) to list the people
+            and agents working on the project—<code>Jack</code>,
+            <code>Jane</code>, <code>Codex</code> and <code>Claude</code>—and
+            optionally enable local snapshots under
+            <strong>Revisions</strong>.</p>
+          </li>
+          <li>
+            <p><strong>Tailor your schema if needed.</strong> The Starter
+            template already gives you <strong>Status</strong>,
+            <strong>Priority</strong>, <strong>Type</strong>,
+            <strong>Assignee</strong>, <strong>Reviewer</strong> and five
+            structured body sections. Because Photo Library handles user
+            originals, Jack opens <strong>Schema → Fields → + Add
+            Field</strong> and adds one custom field—<strong>Risk To
+            Originals</strong> (<code>Yes</code>, <code>No</code>,
+            <code>Unknown</code>)—so risky bugs stand out immediately.</p>
+          </li>
+        </ol>
+        <figure class="screenshot"><a href="../screenshots/tracker-general.png"><img src="../screenshots/tracker-general.png" alt="Tracker Settings General tab showing the tracker folder path, Jack selected as Your handle, and contributors Jack, Jane, Codex and Claude" width="944" height="715" loading="lazy"></a></figure>
+        <h3>Connect your codebase</h3>
+        <p>Still in <strong>Tracker Settings → General</strong>, click the
+        <strong>ⓘ</strong> button next to <strong>Tracker folder</strong>
+        and click <strong>Copy example</strong>. Paste that three-line
+        pointer into your code repository’s root <code>AGENTS.md</code>
+        (and import or mirror it in <code>CLAUDE.md</code> if needed):</p>
+        <pre><code class="language-markdown">Before working on issues, read and follow the
+[tracker instructions](issues/AGENTS.md).
+
+If you use Git worktrees, resolve this link from the main
+checkout listed first by `git worktree list`. If you cannot
+find the tracker, ask the owner for its location.</code></pre>
+        <p>Any coding agent working in your repository—even from a separate
+        Git worktree—now knows where the tracker lives and runs
+        <code>auft context --json</code> before touching an issue.</p>
+        <p class="feedback">Full reference:
+        <a href="../docs/#issue-trackers">Issue trackers</a> ·
+        <a href="../docs/#tracker-settings">Tracker settings</a> ·
+        <a href="../docs/#custom-fields-and-sections">Custom fields and sections</a> ·
+        <a href="../docs/#agent-integration-guide">Agent Integration Guide</a></p>
+        <a class="back-to-topics" href="#topics">Back to steps ↑</a>
+      </section>
+
+      <section aria-labelledby="file-and-connect-issues">
+        <h2 id="file-and-connect-issues"><a href="#file-and-connect-issues">2. File issues and create dependent tasks</a></h2>
+        <p>Back in the tracker tab, press <kbd>Ctrl+N</kbd> (or click
+        <strong>+</strong> next to <strong>Filter issues…</strong>) to file
+        your first issue. Only a title and <strong>Problem</strong> are
+        required to capture work; you can fill in <strong>Proposed
+        solution</strong> and <strong>Done when</strong> checklists now or
+        as the investigation unfolds. Press <kbd>Ctrl+S</kbd> to save—Auftrag
+        writes a plain Markdown file such as
+        <code>1-name-imported-files-without.md</code> directly into your
+        tracker folder.</p>
+        <p>Jack files <code>#1 Name imported files without collisions</code>
+        after discovering a nasty bug: two different cameras both save a
+        photo named <code>IMG_0001.JPG</code>, and importing the second
+        photo overwrites the first. Instead of wiring prerequisite numbers
+        by hand, he creates follow-up work straight from the table:</p>
+        <ul>
+          <li>
+            <p><strong>Right-click for instant edits and dependents.</strong>
+            Right-click row <code>#1</code> in the table to change any
+            field (<strong>Status</strong>, <strong>Priority</strong>,
+            <strong>Assignee</strong>, <strong>Risk To Originals</strong>)
+            with a single auto-saved click—or choose <strong>New dependent
+            issue…</strong> to open a draft for <code>#2 Second camera
+            erases the first photo</code> with <strong>Blocked By:
+            #1</strong> already filled in.</p>
+          </li>
+          <li>
+            <p><strong>Multi-select for batch updates or release
+            gates.</strong> Drag across rows, <kbd>Ctrl</kbd>-drag to add
+            another range, or <kbd>Ctrl</kbd>-middle-click individual rows
+            (<kbd>Cmd</kbd> on macOS) to pick several prerequisites at
+            once—such as <code>#2</code>, <code>#3 Skip exact duplicates on
+            import</code> and <code>#6 Thumbnails load slowly in large
+            albums</code>—then right-click the selection to update a field
+            in bulk or choose <strong>New dependent issue…</strong> to
+            create <code>#7 Release 1.0</code> blocked by all three.</p>
+          </li>
+        </ul>
+        <figure class="screenshot"><a href="../screenshots/table-context-menu.png"><img src="../screenshots/table-context-menu.png" alt="Right-clicking issue #1 in the table opens quick field menus alongside New dependent issue and Delete" width="1112" height="545" loading="lazy"></a></figure>
+        <p class="feedback">Full reference:
+        <a href="../docs/#issues">Issues</a> ·
+        <a href="../docs/#update-the-list-directly">Context menu &amp; batch selection</a> ·
+        <a href="../docs/#fields-and-sections">Fields and sections</a></p>
+        <a class="back-to-topics" href="#topics">Back to steps ↑</a>
+      </section>
+
+      <section aria-labelledby="explore-and-filter-the-table">
+        <h2 id="explore-and-filter-the-table"><a href="#explore-and-filter-the-table">3. Spot patterns with the outline and filter fast</a></h2>
+        <p>Once nine open issues are on the board, Jack wants quick answers
+        without losing his place. Open the right-hand
+        <strong>Outline</strong> (<kbd>Ctrl+Shift+O</kbd>) to use three
+        fast table gestures:</p>
+        <ul>
+          <li>
+            <p><strong>Hover in the outline to spotlight matches.</strong>
+            Move your pointer over <strong>Yes</strong> under <strong>Risk
+            To Originals</strong> (or over an assignee or status bar) in
+            the outline. Auftrag immediately highlights the three matching
+            rows in the table without changing your filter or hiding the
+            surrounding context.</p>
+          </li>
+          <li>
+            <p><strong>Click or <kbd>Ctrl</kbd>-right-click to
+            filter.</strong> Click that <strong>Yes</strong> bar in the
+            outline to narrow the table to those three issues—or
+            <kbd>Ctrl</kbd>-right-click (<kbd>Cmd</kbd>-right-click on
+            macOS) any value directly inside a table cell (such as
+            <code>Critical</code> or <code>Codex</code>) to toggle that
+            value in the filter on the spot. Right-click any column header
+            for numeric comparisons (<code>Blocked By &gt; 0</code>,
+            <code>Rank ≤ 5</code>) or date filters, or press
+            <code>/</code> to type a query into <strong>Filter
+            issues…</strong> (<kbd>Esc</kbd> returns focus to the table
+            while keeping your filter active; <strong>×</strong> clears
+            it).</p>
+          </li>
+          <li>
+            <p><strong>Save views you check every day.</strong> Click the
+            chevron at the right end of <strong>Filter issues…</strong> and
+            choose <strong>Save current filter…</strong> to store
+            <code>"Risk To Originals":Yes</code> as <em>Photo loss
+            risk</em>. Whenever that filter is active, it highlights in
+            green inside the dropdown for one-click reuse.</p>
+          </li>
+        </ul>
+        <figure class="screenshot"><a href="../screenshots/outline-hover.png"><img src="../screenshots/outline-hover.png" alt="Hovering over Yes under Risk To Originals in the right-hand outline highlights issues #1, #2 and #8 in the table" width="1112" height="545" loading="lazy"></a></figure>
+        <p class="feedback">Full reference:
+        <a href="../docs/#filtering-and-sorting">Filtering and sorting</a> ·
+        <a href="../docs/#saved-filters">Saved filters</a> ·
+        <a href="../docs/#statistics">Statistics</a></p>
+        <a class="back-to-topics" href="#topics">Back to steps ↑</a>
+      </section>
+
+      <section aria-labelledby="trace-lanes-and-rank">
+        <h2 id="trace-lanes-and-rank"><a href="#trace-lanes-and-rank">4. Trace blockers in Lanes and let Rank order the queue</a></h2>
+        <p>Jane asks whether Photo Library 1.0 can ship on Friday. Press
+        <kbd>Ctrl+Shift+L</kbd> (or click the graph icon in the toolbar) to
+        switch from the table to <strong>Lanes</strong>.</p>
+        <p>Auftrag automatically groups connected issues into dependency
+        lanes and places unconnected tasks under <strong>Independent
+        issues</strong>. Following the arrows up from <code>#7 Release
+        1.0</code> shows three blockers (<code>#2</code>, <code>#3</code>
+        and <code>#6</code>), two of which trace straight back to
+        <code>#1 Name imported files without collisions</code>:</p>
+        <figure class="screenshot"><a href="../screenshots/lanes.png"><img src="../screenshots/lanes.png" alt="Lane A dependency graph showing Release 1.0 waiting on issues #2, #3 and #6, with #2 and #3 depending on #1" width="1104" height="560" loading="lazy"></a></figure>
+        <p>Hover over any card to highlight its incoming and outgoing
+        arrows, hover over values in the outline to spotlight matching
+        cards across the graph, or tick outline checkboxes to display extra
+        fields (such as <strong>Priority</strong> or the
+        <strong>Rank</strong> crown) on every card.</p>
+        <p>Because <code>#1</code> has zero open prerequisites
+        (<code>⇠ 0</code>), carries <code>Critical</code> priority and
+        unblocks five downstream issues (<code>⇢ 5</code>), Auftrag’s
+        <strong>Rank</strong> rules automatically place it at rank
+        <code>1</code>—so neither teammates nor agents waste time starting
+        blocked downstream work first.</p>
+        <p class="feedback">Full reference:
+        <a href="../docs/#dependencies-and-lanes">Dependencies and lanes</a> ·
+        <a href="../docs/#rank-and-next-steps">Rank and next steps</a></p>
+        <a class="back-to-topics" href="#topics">Back to steps ↑</a>
+      </section>
+
+      <section aria-labelledby="work-with-agents">
+        <h2 id="work-with-agents"><a href="#work-with-agents">5. Delegate work to coding agents</a></h2>
+        <p>Before letting Codex and Claude pick up ranked work, Jack sets
+        one project-wide rule in <strong>Tracker Settings →
+        Agents</strong>:</p>
+        <blockquote>
+          <p>Assume the next reader has only this issue. Explain what you
+          decided and why. Say what you checked and what still needs an
+          answer.</p>
+        </blockquote>
+        <p>Clicking <strong>Agent context</strong> under <strong>Tracker
+        Settings → Agents</strong> opens a live read-only preview—in
+        readable <strong>Prose</strong> or raw <strong>JSON</strong>—of the
+        exact guidance, schema rules and contributor identity that
+        <code>auft context --json</code> hands to an agent.</p>
+        <p>From a terminal or runner loop, an agent queries ready work,
+        claims an issue atomically and records its findings:</p>
+        <pre><code class="language-sh">export AUFTRAG_TRACKER_DIR=/path/to/photo-library/issues
+export AUFTRAG_ACTOR=Codex
+auft context --json
+auft issue list --my-turn --json
+auft issue next --limit 1 --why --json
+</code></pre>
+        <p>Working on <code>#2 Second camera erases the first photo</code>,
+        Codex verifies the collision suffix on macOS, attaches
+        <code>Import report.md</code>, ticks the first outcome in
+        <strong>Done when</strong>, records the standing policy in
+        <strong>Decisions</strong>, and hits a product judgment call:
+        <em>what if the two files with the same name are byte-for-byte
+        identical?</em> Codex sets Status to <strong>Waiting</strong> with
+        <strong>Waiting For: Jack</strong> and posts the question on the
+        issue.</p>
+        <figure class="screenshot"><a href="../screenshots/issue-page.png"><img src="../screenshots/issue-page.png" alt="Issue #2 in Waiting status with Waiting For set to Jack, showing Problem, Proposed solution, Done when checklist, Where we stand, Decisions, attached Import report.md and History in the outline" width="984" height="945" loading="lazy"></a></figure>
+        <p class="feedback">Full reference:
+        <a href="../docs/#agent-integration-guide">Agent Integration Guide</a> ·
+        <a href="../docs/#command-line-and-agents">Command line</a> ·
+        <a href="../docs/#attachments">Attachments</a></p>
+        <a class="back-to-topics" href="#topics">Back to steps ↑</a>
+      </section>
+
+      <section aria-labelledby="catch-up-in-inbox">
+        <h2 id="catch-up-in-inbox"><a href="#catch-up-in-inbox">6. Answer handoffs in Inbox and verify in History</a></h2>
+        <p>When Jack sits back down, he presses <kbd>Ctrl+Shift+I</kbd> to
+        open <strong>Inbox</strong>. Without reading a single raw agent
+        transcript, two tabs organize everything needing his attention in
+        <strong>Rank</strong> order:</p>
+        <ul>
+          <li>
+            <p><strong>Waiting for you</strong> splits live action items
+            into <strong>To answer</strong> (Codex’s question on
+            <code>#2</code>), <strong>To review</strong> (Claude’s finished
+            thumbnail optimization on <code>#6</code>) and <strong>To
+            do</strong> (unblocked assignments and answered handoffs).</p>
+          </li>
+          <li>
+            <p><strong>Mentions</strong>, <strong>New issues</strong> and
+            <strong>Other comments</strong> track unread @mentions—such as
+            Jane asking about Friday’s release on <code>#7</code>—and
+            recent activity across the tracker.</p>
+          </li>
+        </ul>
+        <figure class="screenshot"><a href="../screenshots/inbox-waiting.png"><img src="../screenshots/inbox-waiting.png" alt="Inbox Waiting for you tab showing To answer (1) and To review (1) queues with issue #2 ranked and waiting on Jack" width="944" height="580" loading="lazy"></a></figure>
+        <p>Jack opens <code>#2</code>, glances at the attached
+        <code>Import report.md</code>, and posts his answer
+        (<kbd>Ctrl+Enter</kbd>). Because Jack was listed in <strong>Waiting
+        For</strong>, his reply automatically clears the wait on him and
+        hands the turn back to <code>Codex</code>—so Codex’s next
+        <code>auft issue list --my-turn</code> check immediately sees
+        <code>turn: "resume"</code>.</p>
+        <p>Whenever Jack wants to inspect what changed on disk or undo a
+        mistake, he clicks <strong>History</strong> at the bottom of an
+        issue’s outline (or opens <strong>Tracker Settings →
+        Revisions</strong>) to read syntax-highlighted diffs attributed to
+        each contributor handle, restore a single issue or field, or
+        revert an entire multi-file revision cleanly.</p>
+        <p class="feedback">Full reference:
+        <a href="../docs/#comments-and-inbox">Comments and inbox</a> ·
+        <a href="../docs/#revision-history">Revision history</a> ·
+        <a href="../docs/#archive">Archive</a></p>
+        <a class="back-to-topics" href="#topics">Back to steps ↑</a>
+      </section>
+
+      <section aria-labelledby="sync-when-ready">
+        <h2 id="sync-when-ready"><a href="#sync-when-ready">7. Share over Git or GitHub Issues when ready</a></h2>
+        <p>Every tracker starts as plain files on your own computer with no
+        account required. When Jane or external users join, open
+        <strong>Tracker Settings → Sync</strong> (<kbd>Ctrl+Shift+S</kbd>)
+        and pick the mode that matches how you collaborate:</p>
+        <ul>
+          <li>
+            <p><strong>Git</strong> syncs the full Auftrag tracker
+            (including custom fields, notes, roadmap, agent instructions
+            and attachments) across devices and teammates with automatic
+            merges—either by signing in with GitHub to pick or create a
+            repository, or via any custom HTTPS/SSH Git URL.</p>
+          </li>
+          <li>
+            <p><strong>GitHub Issues</strong> connects directly to a
+            public or private GitHub repository (with generated GitHub
+            issue forms matching your sections, or read-only offline
+            browsing on any public repo without signing in)—or pair a fast
+            team Git tracker with <code>auftrag-bridge</code> when you want
+            both.</p>
+          </li>
+        </ul>
+        <p class="feedback">Full reference:
+        <a href="../docs/#choosing-a-sync-mode">Choosing a sync mode</a> ·
+        <a href="../docs/#git-sync">Git sync</a> ·
+        <a href="../docs/#github-issues">GitHub Issues</a></p>
+      </section>
+
+      <p class="guide-top"><a href="#main">Back to the top ↑</a></p>
+    </article>
+  </main>
+  <footer class="shell site-footer">
+    <a class="brand" href="../"><img src="../icon.svg" width="24" height="24" alt="">Auftrag</a>
+    <a href="https://github.com/Auftrag-Issue-Tracker/auftrag/issues/new">Report a bug or request a feature</a>
+    <a href="mailto:hello@auftrag.example">hello@auftrag.example</a>
+  </footer>
+</body>
+</html>

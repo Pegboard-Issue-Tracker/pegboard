@@ -16,7 +16,8 @@
     <div class="shell header-inner">
       <a class="brand" href="./" aria-label="Auftrag home"><img src="./icon.svg" width="32" height="32" alt=""><span>Auftrag</span></a>
       <nav aria-label="Main navigation">
-        <a href="features/">Features</a>
+        <a href="guide/">Guide</a>
+        <a href="docs/">Docs</a>
         <a href="manifesto/">Manifesto</a>
         <a href="#downloads">Downloads</a>
       </nav>
@@ -58,8 +59,8 @@
         </div>
       </div>
       <figure class="hero-shot screenshot">
-        <a href="screenshots/inbox.png"><img src="screenshots/inbox.png" alt="Jane asks Jack whether they can ship on Friday. Codex asks whether to keep duplicate photos. Claude asks Jack to try the largest album on Windows." width="944" height="568" fetchpriority="high"></a>
-        <figcaption>Jack’s teammate Jane and his two AI agents, Codex and Claude, reach him through the same <a href="features/#comments-and-inbox">Inbox</a>.</figcaption>
+        <a href="screenshots/inbox.png"><img src="screenshots/inbox.png" alt="Jane asks Jack whether they can ship on Friday. Codex asks whether to keep duplicate photos. Claude asks Jack to try the largest album on Windows." width="944" height="580" fetchpriority="high"></a>
+        <figcaption>Jack’s teammate Jane and his two AI agents, Codex and Claude, reach him through the same <a href="docs/#comments-and-inbox">Inbox</a>.</figcaption>
       </figure>
     </section>
     <div class="shell article">
@@ -70,26 +71,26 @@
         interdependent tasks, shifting blockers and open decisions every
         day, without wanting enterprise software or cloud lock-in.</p>
         <p><strong>Can we ship Photo Library 1.0 on Friday?</strong></p>
-        <p>To answer Jane, Jack opens <a href="features/#dependencies-and-lanes">Lanes</a>
+        <p>To answer Jane, Jack opens <a href="docs/#dependencies-and-lanes">Lanes</a>
         and follows the arrows back from the release. Three issues
         are holding it up. Two of them depend on the same change
         to how the app names files.</p>
         <figure class="screenshot">
-          <a href="screenshots/lanes.png"><img src="screenshots/lanes.png" alt="Release 1.0 depends on the camera fix, duplicate detection and faster thumbnails. The first two depend on issue 1." width="1096" height="551" loading="lazy"></a>
+          <a href="screenshots/lanes.png"><img src="screenshots/lanes.png" alt="Release 1.0 depends on the camera fix, duplicate detection and faster thumbnails. The first two depend on issue 1." width="1104" height="560" loading="lazy"></a>
           <figcaption>Follow issues 2 and 3 back to issue 1. Fixing the way files get their names lets both move ahead.</figcaption>
         </figure>
         <p><strong>Where should the team start?</strong>
-        <a href="features/#rank-and-next-steps">Rank</a> puts
+        <a href="docs/#rank-and-next-steps">Rank</a> puts
         prerequisites first and uses your rules to order the rest.
         The naming change comes first here. Five other issues depend
         on it.</p>
         <p><strong>Could anyone lose a photo?</strong> Jack clicks
         <strong>Yes</strong> under <strong>Risk To Originals</strong>
-        in the <a href="features/#filtering-and-sorting">table outline</a>.
+        in the <a href="docs/#filtering-and-sorting">table outline</a>.
         That narrows nine open issues to three, and he can save that
         filter in the toolbar dropdown to check it again in one click.</p>
         <figure class="screenshot">
-          <a href="screenshots/issues-list.png"><img src="screenshots/issues-list.png" alt="All nine issues before filtering. Three have Yes in the Risk To Originals column. The file naming change ranks first." width="1112" height="475" loading="lazy"></a>
+          <a href="screenshots/issues-list.png"><img src="screenshots/issues-list.png" alt="All nine issues before filtering. Three have Yes in the Risk To Originals column. The file naming change ranks first." width="1112" height="545" loading="lazy"></a>
           <figcaption>Before filtering, Jack can see all nine issues. Three could put original photos at risk.</figcaption>
         </figure>
         <p>Jack replies to Jane on the release issue. “Let’s wait
@@ -107,13 +108,13 @@
         another app. If you leave Auftrag, there’s nothing to export.</p>
         <p>New trackers start local-only on your computer. When you
         want to share work across devices, agents or a small team,
-        choose the sync model that fits: <a href="features/#git-sync">Git</a>
+        choose the sync model that fits: <a href="docs/#git-sync">Git</a>
         gives you the fastest sync, the fewest conflicts and guided
-        conflict review, while direct <a href="features/#github-issues">GitHub
+        conflict review, while direct <a href="docs/#github-issues">GitHub
         Issues</a> sync lets you take public reports or include
         collaborators who don’t install Auftrag. Need both? Keep Git
         as your fast hub and connect GitHub Issues through the bridge.
-        <a href="features/#choosing-a-sync-mode">Compare sync modes</a>.</p>
+        <a href="docs/#choosing-a-sync-mode">Compare sync modes</a>.</p>
         <p>Auftrag is built for solo builders, coding agents and small
         teams, rather than hundred-person concurrent human editing.</p>
         <h3 id="github-issues">Try it with GitHub Issues</h3>
@@ -133,7 +134,7 @@
         <p>Without signing in, you get a local read-only copy you can
         search and read offline without changing anything on GitHub.</p>
         <p>Auftrag isn’t limited to reading. Sign in with GitHub and
-        <a href="features/#choose-what-goes-back-to-github">choose what to send</a>:
+        <a href="docs/#choose-what-goes-back-to-github">choose what to send</a>:
         comment on existing issues, open new ones or enable full two-way
         sync to edit issues and dependencies from the desktop, subject
         to your repository permissions.</p>
@@ -161,12 +162,12 @@
         identical photos. He can do all that without reading a
         single agent chat.</p>
         <figure class="screenshot">
-          <a href="screenshots/issue-page.png"><img src="screenshots/issue-page.png" alt="Issue 2 shows how to preserve both photos, one completed check, a question for Jack and the decision to protect originals even if the import takes longer." width="984" height="920" loading="lazy"></a>
+          <a href="screenshots/issue-page.png"><img src="screenshots/issue-page.png" alt="Issue 2 shows how to preserve both photos, one completed check, a question for Jack and the decision to protect originals even if the import takes longer." width="984" height="945" loading="lazy"></a>
           <figcaption>The issue shows what changed, which check passed and what Jack still needs to decide. The import report is attached.</figcaption>
         </figure>
         <p>When Jane takes over, she can start from that same
         page. So can an agent starting a fresh session.</p>
-        <p>In <a href="features/#comments-and-inbox">Inbox → Waiting for you</a>,
+        <p>In <a href="docs/#comments-and-inbox">Inbox → Waiting for you</a>,
         Jack sees questions to answer, finished work to review and ready
         assignments in rank order. When he replies on a waiting issue,
         Auftrag hands the turn back to its assignees automatically. He
@@ -175,9 +176,9 @@
         <p>On a server, install the
         <a href="#cli-downloads">standalone CLI</a>. Agents use
         <code>auft</code> for every tracker operation, and
-        <a href="features/#revision-history">revision history</a>
+        <a href="docs/#revision-history">revision history</a>
         attributes each CLI change to the contributor’s handle.</p>
-        <p>The <a href="features/#agent-integration-guide">Agent Integration Guide</a>
+        <p>The <a href="docs/#agent-integration-guide">Agent Integration Guide</a>
         shows how to give an agent its first issue and how to
         schedule regular work.</p>
       </section>
@@ -190,12 +191,12 @@
           what you decided and why. Say what you checked and what
           still needs an answer.</p>
         </blockquote>
-        <p>Our <a href="features/#the-five-starter-sections">starter template</a>
+        <p>Our <a href="docs/#the-five-starter-sections">starter template</a>
         gives the answers a place on the issue. <strong>Decisions</strong>
         holds the choices that still apply. <strong>Done when</strong>
         is a checklist. <strong>Where we stand</strong> tells the next
         person or agent where to pick up.</p>
-        <p>Open <a href="features/#tracker-settings">Tracker Settings</a>
+        <p>Open <a href="docs/#tracker-settings">Tracker Settings</a>
         to choose fields, sections and ranking. Under
         <strong>Agents</strong>, you can give your agents the same
         instructions you give your teammates and open
@@ -212,7 +213,7 @@
         a section required so every open issue has an answer.
         You judge whether the explanation makes sense.</p>
         <p>If you own the repository, you can turn your issue sections
-        into a <a href="features/#github-issue-forms">GitHub issue form</a>.
+        into a <a href="docs/#github-issue-forms">GitHub issue form</a>.
         Someone reports a bug under <strong>Problem</strong> on GitHub.
         Your team sees the answer under <strong>Problem</strong> in Auftrag.</p>
         <p>Read <a href="manifesto/">why we work this way</a>,
@@ -241,7 +242,7 @@
         your tracker to a public or private GitHub repository and
         keep managing your issues directly on GitHub Issues without
         losing your history. See
-        <a href="features/#early-access">Early Access details</a>
+        <a href="docs/#early-access">Early Access details</a>
         for offline checks and manual import.</p>
       </section>
     </div>
@@ -276,7 +277,7 @@
         </a>
       </div>
       <h2 id="cli-downloads">Download the standalone CLI</h2>
-      <p>Run <a href="features/#command-line-and-agents">tracker commands</a>
+      <p>Run <a href="docs/#command-line-and-agents">tracker commands</a>
       on a server or agent runner without a display. The CLI is free
       to use without activation. Desktop packages include both
       <code>auftrag-gui</code> and <code>auft</code>.</p>
