@@ -412,11 +412,11 @@
 
       <div class="download-guide" data-guide="linux-desktop" hidden>
         <h2>Before you open Auftrag on Linux</h2>
-        <p class="download-guide-lead">Built on Ubuntu 24.04 LTS (<code>glibc 2.39+</code>, x86-64). Includes both the desktop app (<code>auftrag-gui</code>) and the command-line client (<code>auft</code>).</p>
+        <p class="download-guide-lead">Built on Ubuntu 24.04 LTS (<code>glibc 2.39+</code>, x86-64). Includes the desktop app (<code>auftrag-gui</code>), the command-line client (<code>auft</code>) and bundled Git.</p>
         <ol>
-          <li><strong>Extract the archive.</strong> Run <code>tar -xzf auftrag-linux-x86_64.tar.gz</code> in a folder of your choice.</li>
+          <li><strong>Extract the whole archive.</strong> Run <code>tar -xzf auftrag-linux-x86_64.tar.gz</code> and keep <code>auftrag-gui</code>, <code>auft</code> and the <code>git</code> folder together in the same folder.</li>
           <li><strong>Launch the app and CLI.</strong> Run <code>./auftrag-gui</code> for the desktop app, and copy or symlink <code>auft</code> onto your <code>PATH</code> (for example <code>~/.local/bin/auft</code>) for terminals and coding agents.</li>
-          <li><strong>Git for history and sync.</strong> Ensure system <code>git</code> is installed (<code>sudo apt install git</code>) if you use local revision history or Git sync.</li>
+          <li><strong>Git works out of the box.</strong> Auftrag uses your system <code>git</code> when available and falls back to the bundled <code>git</code> folder automatically (including the <code>libsecret</code> credential helper for GNOME Keyring / KWallet).</li>
         </ol>
       </div>
 
